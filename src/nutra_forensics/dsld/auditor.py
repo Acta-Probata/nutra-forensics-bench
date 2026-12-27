@@ -6,8 +6,13 @@ Each detector is a stated rule over the label JSON, with an explicit role:
   blend row carrying no quantified mass;
 * ``unstandardized_extraction_ratio`` (AP-M07) — violation indicator: an ``X:1`` ratio with no
   quantified marker titre in the same row;
-* ``capsule_capacity_breach`` (AP-M02) — violation indicator: a capsule label whose counted powder
-  mass per capsule exceeds the fill window of a size 00 capsule at 0.80 g/mL (760 mg);
+* ``descriptive_exceeds_size_00_standard_cap`` (AP-M02) — **descriptive only**: a capsule label whose
+  counted powder mass per capsule is above 760 mg, the top of the size 00 window at 0.80 g/mL. The label
+  does not print the capsule size nor the tapped density, so the figure can be legitimate in a size 000
+  capsule or with a dense mineral powder;
+* ``hard_capsule_physical_breach`` (AP-M02) — violation indicator: a capsule label whose counted powder
+  mass per capsule exceeds 1370 mg, the capacity of a size 000 two-piece capsule (1.37 mL) even at a
+  bulk density of 1.00 g/mL;
 * ``descriptive_high_percent_dv`` (AP-M35) — **descriptive only**: an ingredient row at or above
   1000% of the daily value. AP-M35 shows that a high percentage is not a violation in itself
   (vitamin B12 has no upper level, 1000% of vitamin D3 stays below the EFSA upper level);
@@ -101,7 +106,8 @@ STRATA = [
 DETECTOR_META = {
     "proprietary_blend": {"spec": "AP-M01", "role": "violation_indicator"},
     "unstandardized_extraction_ratio": {"spec": "AP-M07", "role": "violation_indicator"},
-    "capsule_capacity_breach": {"spec": "AP-M02", "role": "violation_indicator"},
+    "descriptive_exceeds_size_00_standard_cap": {"spec": "AP-M02", "role": "descriptive_only"},
+    "hard_capsule_physical_breach": {"spec": "AP-M02", "role": "violation_indicator"},
     "descriptive_high_percent_dv": {"spec": "AP-M35", "role": "descriptive_only"},
     "exceeds_efsa_ul_adult": {"spec": "AP-M35", "role": "toxicological_reference_exceedance"},
     "exceeds_us_nams_ul_adult": {"spec": "AP-M35", "role": "toxicological_reference_exceedance"},
@@ -337,12 +343,17 @@ def detect_extraction_ratio(label: dict) -> bool:
 
 
 def capsule_mass_per_capsule(label: dict):
+    """Mass per unit of a two-piece hard capsule. Softgels and liquids are excluded: the AP-M02 fill
+    window describes a hard shell, not a soft gelatin or starch shell."""
     state = ((label.get("physicalState") or {}).get("langualCodeDescription") or "").lower()
-    if "capsule" not in state:
+    if "capsule" not in state or "softgel" in state:
         return None
     servings = label.get("servingSizes") or []
     capsules_per_serving = None
     if servings and isinstance(servings[0], dict):
+        unit = str(servings[0].get("unit") or "").lower()
+        if "softgel" in unit or "liquid" in unit:
+            return None
         capsules_per_serving = servings[0].get("minQuantity") or servings[0].get("maxQuantity")
     if not capsules_per_serving:
         return None
@@ -356,16 +367,32 @@ def capsule_mass_per_capsule(label: dict):
     return total / float(capsules_per_serving)
 
 
-def detect_capsule_breach(label: dict) -> bool:
-    """Size 00 capsule at the top of the standard density band: 0.95 mL x 0.80 g/mL = 760 mg."""
+SIZE_00_STANDARD_CAP_MG = 760.0  # 0.95 mL x 0.80 g/mL, top of the standard density band
+SIZE_000_HARD_CAP_MG = 1370.0  # 1.37 mL x 1.00 g/mL, absolute capacity of a size 000 two-piece capsule
+
+
+def detect_capsule_above_size_00_cap(label: dict) -> bool:
+    """Descriptive only: above 760 mg per capsule, which the label cannot justify without its size and density."""
     per_capsule = capsule_mass_per_capsule(label)
-    return bool(per_capsule is not None and per_capsule > 760.0)
+    return bool(per_capsule is not None and per_capsule > SIZE_00_STANDARD_CAP_MG)
+
+
+def detect_hard_capsule_breach(label: dict) -> bool:
+    """Above the physical capacity of a size 000 capsule at 1.00 g/mL: impossible as declared."""
+    per_capsule = capsule_mass_per_capsule(label)
+    return bool(per_capsule is not None and per_capsule > SIZE_000_HARD_CAP_MG)
+
+
+def detect_capsule_breach(label: dict) -> bool:
+    """Backward-compatible alias of the hard physical breach."""
+    return detect_hard_capsule_breach(label)
 
 
 DETECTORS = {
     "proprietary_blend": detect_proprietary_blend,
     "unstandardized_extraction_ratio": detect_extraction_ratio,
-    "capsule_capacity_breach": detect_capsule_breach,
+    "descriptive_exceeds_size_00_standard_cap": detect_capsule_above_size_00_cap,
+    "hard_capsule_physical_breach": detect_hard_capsule_breach,
     "descriptive_high_percent_dv": detect_descriptive_high_percent_dv,
     "exceeds_efsa_ul_adult": detect_exceeds_efsa_ul,
     "exceeds_us_nams_ul_adult": detect_exceeds_us_ul,
@@ -537,7 +564,8 @@ def write_report(summary: dict, out_dir: str, meta: dict | None = None):
         columns = [
             "proprietary_blend",
             "unstandardized_extraction_ratio",
-            "capsule_capacity_breach",
+            "descriptive_exceeds_size_00_standard_cap",
+            "hard_capsule_physical_breach",
             "descriptive_high_percent_dv",
             "exceeds_efsa_ul_adult",
             "mineral_salt_weight_undisclosed",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T20:09:33Z",
+  "generated_at": "2026-12-27T20:49:00Z",
   "source": "NIH Office of Dietary Supplements \u2014 Dietary Supplement Label Database (DSLD) API v9",
   "source_url": "https://api.ods.od.nih.gov/dsld/v9/",
   "license_note": "Public domain data published by NIH ODS; aggregated statistics only, no brand named.",
@@ -56,7 +56,11 @@
       "spec": "AP-M07",
       "role": "violation_indicator"
     },
-    "capsule_capacity_breach": {
+    "descriptive_exceeds_size_00_standard_cap": {
+      "spec": "AP-M02",
+      "role": "descriptive_only"
+    },
+    "hard_capsule_physical_breach": {
       "spec": "AP-M02",
       "role": "violation_indicator"
     },
@@ -103,12 +107,22 @@
       "spec": "AP-M07",
       "role": "violation_indicator"
     },
-    "capsule_capacity_breach": {
-      "hits": 25,
-      "prevalence": 0.050100200400801605,
+    "descriptive_exceeds_size_00_standard_cap": {
+      "hits": 21,
+      "prevalence": 0.04208416833667335,
       "ci95": [
-        0.0342,
-        0.0729
+        0.0277,
+        0.0635
+      ],
+      "spec": "AP-M02",
+      "role": "descriptive_only"
+    },
+    "hard_capsule_physical_breach": {
+      "hits": 5,
+      "prevalence": 0.01002004008016032,
+      "ci95": [
+        0.0043,
+        0.0232
       ],
       "spec": "AP-M02",
       "role": "violation_indicator"
@@ -330,12 +344,22 @@
         "spec": "AP-M07",
         "role": "violation_indicator"
       },
-      "capsule_capacity_breach": {
-        "hits": 8,
-        "prevalence": 0.08,
+      "descriptive_exceeds_size_00_standard_cap": {
+        "hits": 4,
+        "prevalence": 0.04,
         "ci95": [
-          0.0411,
-          0.15
+          0.0157,
+          0.0984
+        ],
+        "spec": "AP-M02",
+        "role": "descriptive_only"
+      },
+      "hard_capsule_physical_breach": {
+        "hits": 1,
+        "prevalence": 0.01,
+        "ci95": [
+          0.0018,
+          0.0545
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"
@@ -413,12 +437,22 @@
         "spec": "AP-M07",
         "role": "violation_indicator"
       },
-      "capsule_capacity_breach": {
+      "descriptive_exceeds_size_00_standard_cap": {
         "hits": 4,
         "prevalence": 0.04,
         "ci95": [
           0.0157,
           0.0984
+        ],
+        "spec": "AP-M02",
+        "role": "descriptive_only"
+      },
+      "hard_capsule_physical_breach": {
+        "hits": 0,
+        "prevalence": 0.0,
+        "ci95": [
+          0.0,
+          0.037
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"
@@ -496,12 +530,22 @@
         "spec": "AP-M07",
         "role": "violation_indicator"
       },
-      "capsule_capacity_breach": {
+      "descriptive_exceeds_size_00_standard_cap": {
         "hits": 6,
         "prevalence": 0.06,
         "ci95": [
           0.0278,
           0.1248
+        ],
+        "spec": "AP-M02",
+        "role": "descriptive_only"
+      },
+      "hard_capsule_physical_breach": {
+        "hits": 1,
+        "prevalence": 0.01,
+        "ci95": [
+          0.0018,
+          0.0545
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"
@@ -579,12 +623,22 @@
         "spec": "AP-M07",
         "role": "violation_indicator"
       },
-      "capsule_capacity_breach": {
+      "descriptive_exceeds_size_00_standard_cap": {
         "hits": 2,
         "prevalence": 0.02,
         "ci95": [
           0.0055,
           0.07
+        ],
+        "spec": "AP-M02",
+        "role": "descriptive_only"
+      },
+      "hard_capsule_physical_breach": {
+        "hits": 1,
+        "prevalence": 0.01,
+        "ci95": [
+          0.0018,
+          0.0545
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"
@@ -662,12 +716,22 @@
         "spec": "AP-M07",
         "role": "violation_indicator"
       },
-      "capsule_capacity_breach": {
+      "descriptive_exceeds_size_00_standard_cap": {
         "hits": 5,
         "prevalence": 0.05,
         "ci95": [
           0.0215,
           0.1118
+        ],
+        "spec": "AP-M02",
+        "role": "descriptive_only"
+      },
+      "hard_capsule_physical_breach": {
+        "hits": 2,
+        "prevalence": 0.02,
+        "ci95": [
+          0.0055,
+          0.07
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"

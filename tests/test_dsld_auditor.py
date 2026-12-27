@@ -2,10 +2,14 @@ from nutra_forensics.dsld.auditor import (
     DETECTORS,
     DETECTOR_META,
     EFSA_UL_ADULT,
+    SIZE_000_HARD_CAP_MG,
+    SIZE_00_STANDARD_CAP_MG,
     audit_label,
     audit_labels,
     capsule_mass_per_capsule,
+    detect_capsule_above_size_00_cap,
     detect_capsule_breach,
+    detect_hard_capsule_breach,
     detect_descriptive_high_percent_dv,
     detect_exceeds_efsa_ul,
     detect_exceeds_us_ul,
@@ -62,13 +66,34 @@ def test_extraction_ratio_detected_without_titre():
     assert detect_extraction_ratio(_label([_row("Magnesium bisglycinate", 400)])) is False
 
 
-def test_capsule_capacity_breach_uses_the_760_mg_ceiling():
+def test_capsule_indicators_are_split_between_descriptive_and_physical():
+    assert SIZE_00_STANDARD_CAP_MG == 760.0
+    assert SIZE_000_HARD_CAP_MG == 1370.0
+    assert DETECTOR_META["descriptive_exceeds_size_00_standard_cap"]["role"] == "descriptive_only"
+    assert DETECTOR_META["hard_capsule_physical_breach"]["role"] == "violation_indicator"
+
+    # 1200 mg per capsule: above the size 00 standard cap, inside the physical capacity of a size 000 capsule
     heavy = _label([_row("Magnesium bisglycinate", 1200), _row("Vitamin C", 1200)], capsules_per_serving=2)
     assert capsule_mass_per_capsule(heavy) == 1200.0
-    assert detect_capsule_breach(heavy) is True
+    assert detect_capsule_above_size_00_cap(heavy) is True
+    assert detect_hard_capsule_breach(heavy) is False
+
+    # 1500 mg per capsule: above 1370 mg, impossible for any two-piece capsule at 1.00 g/mL
+    impossible = _label([_row("Magnesium bisglycinate", 3000)], capsules_per_serving=2)
+    assert detect_hard_capsule_breach(impossible) is True
+    assert detect_capsule_breach(impossible) is True
+
     # 700 mg per capsule sits inside the size 00 standard window (522.5 to 760 mg)
-    assert detect_capsule_breach(_label([_row("Magnesium bisglycinate", 1400)], capsules_per_serving=2)) is False
-    assert detect_capsule_breach(_label([_row("Magnesium", 2000)], state="Tablet or Pill")) is False
+    assert detect_capsule_above_size_00_cap(_label([_row("Magnesium bisglycinate", 1400)], capsules_per_serving=2)) is False
+    # a softgel is not a two-piece capsule: no fill verdict applies to the soft shell
+    softgel = _label([_row("Fish oil", 2100)], capsules_per_serving=1, state="Softgel Capsule")
+    softgel["servingSizes"][0]["unit"] = "Softgel(s)"
+    assert capsule_mass_per_capsule(softgel) is None
+    assert detect_capsule_above_size_00_cap(softgel) is False
+    assert detect_hard_capsule_breach(softgel) is False
+    # a tablet is not a hard capsule
+    assert detect_capsule_above_size_00_cap(_label([_row("Magnesium", 3000)], state="Tablet or Pill")) is False
+    assert detect_hard_capsule_breach(_label([_row("Magnesium", 3000)], state="Tablet or Pill")) is False
 
 
 def test_high_percent_dv_is_descriptive_only():
@@ -153,7 +178,7 @@ def test_audit_label_fields():
     assert audit["label_id"] == 1
     assert audit["ingredient_rows"] == 1
     assert set(audit["flags"]) == set(DETECTORS)
-    assert len(DETECTORS) == 8
+    assert len(DETECTORS) == 9
     assert "efsa_exceedances" in audit and "us_exceedances" in audit
 
 

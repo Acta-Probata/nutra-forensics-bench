@@ -105,19 +105,24 @@ coverage stays visible.
 ## NIH DSLD macro-audit
 
 `nfb audit-dsld` reads the public NIH Office of Dietary Supplements DSLD API v9 with an explicit
-User-Agent, a disk cache, a polite throttle and exponential backoff, and applies eight stated
+User-Agent, a disk cache, a polite throttle and exponential backoff, and applies nine stated
 detectors. Each carries an explicit role, so that a descriptive count is never read as a violation:
 
 | Detector | Role | Spec | Rule |
 | --- | --- | --- | --- |
 | `proprietary_blend` | violation indicator | AP-M01 | a blend row named as such, or a blend without a quantified mass |
 | `unstandardized_extraction_ratio` | violation indicator | AP-M07 | an `X:1` ratio with no quantified marker titre |
-| `capsule_capacity_breach` | violation indicator | AP-M02 | capsule powder mass above 760 mg per capsule (size 00 at 0.80 g/mL) |
+| `descriptive_exceeds_size_00_standard_cap` | descriptive only | AP-M02 | capsule powder mass above 760 mg per capsule (size 00 at 0.80 g/mL) |
+| `hard_capsule_physical_breach` | violation indicator | AP-M02 | capsule powder mass above 1370 mg per capsule (size 000 at 1.00 g/mL) |
 | `descriptive_high_percent_dv` | descriptive only | AP-M35 | an ingredient at or above 1000% of the daily value |
 | `exceeds_efsa_ul_adult` | toxicological reference exceedance | AP-M35 | daily amount above the EFSA v11 adult upper level |
 | `exceeds_us_nams_ul_adult` | toxicological reference exceedance | AP-M35 | daily amount above the US NAM/IOM upper level |
 | `mineral_salt_weight_undisclosed` | documentary indicator | AP-M03 | a salt is named, the elemental amount is printed, the compound mass is not |
 | `mineral_stoichiometry_breach` | arithmetic breach | AP-M03, AP-M08 | compound and elemental mass both printed, ratio above the salt ceiling beyond 15% |
+
+The capsule pair matters because a DSLD label prints neither the capsule size nor the tapped density:
+760 mg per capsule is only the top of the size 00 window and can be legitimate in a size 000 capsule
+or with a dense mineral powder, whereas 1370 mg per capsule exceeds 1.37 mL at 1.00 g/mL.
 
 A high percentage of the daily value is not a safety finding: vitamin B12 has no upper level and
 1000% of vitamin D3 stays below the EFSA upper level. The report therefore separates the descriptive
