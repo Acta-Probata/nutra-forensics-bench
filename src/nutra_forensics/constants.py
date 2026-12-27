@@ -170,6 +170,7 @@ EFSA_UL = {
     "folate": 1000.0,
     "vitamin_b12": None,
     "vitamin_a": 3000.0,
+    "beta_carotene": None,  # provitamin A: no EFSA UL and never counted against the retinol UL
     "zinc": 25.0,
     "magnesium": 250.0,
     "selenium": 255.0,
@@ -185,6 +186,7 @@ NUTRIENT_UNITS = {
     "folate": "ug",
     "vitamin_b12": "ug",
     "vitamin_a": "ug RE",
+    "beta_carotene": "mg",
     "zinc": "mg",
     "magnesium": "mg",
     "selenium": "ug",
@@ -210,14 +212,14 @@ NATIONAL_LIMITS = {
     "fr": {
         "label": "France (DGCCRF sanitary recommendations CA_Internet_RS_Nutriments.pdf; the Arrêté du 9 mai 2006 is partially annulled by Conseil d'État n° 295235 of 27 April 2011)",
         "binding": False,
-        "values": {"vitamin_c": 1000.0, "vitamin_d": 50.0, "vitamin_k": None, "vitamin_b6": 12.5, "folate": 500.0, "vitamin_a": 1000.0, "zinc": 15.0, "magnesium": 360.0, "selenium": 150.0, "iron": 14.0},
+        "values": {"vitamin_c": 1000.0, "vitamin_d": 50.0, "vitamin_k": None, "vitamin_b6": 12.5, "folate": 500.0, "vitamin_a": 1000.0, "beta_carotene": 7.0, "zinc": 15.0, "magnesium": 360.0, "selenium": 150.0, "iron": 14.0},
         "quantum_satis": ["vitamin_k"],  # Group A low risk, mandatory advice on anticoagulant therapy
         "notes": "Vitamin K is quantum satis (Group A); the 25 ug ceiling of the 2006 order was annulled in 2011. B6 at 12.5 mg is superseded by the EFSA upper level of 12 mg (2023).",
     },
     "de": {
         "label": "Germany (BfR 006/2024 scientific recommendation)",
         "binding": False,
-        "values": {"vitamin_c": 250.0, "vitamin_d": 20.0, "vitamin_k": 25.0, "vitamin_b6": 0.9, "folate": 200.0, "vitamin_a": 1000.0, "zinc": 6.5, "magnesium": 250.0, "selenium": 40.0, "iron": 6.0},
+        "values": {"vitamin_c": 250.0, "vitamin_d": 20.0, "vitamin_k": 25.0, "vitamin_b6": 0.9, "folate": 200.0, "vitamin_a": 200.0, "zinc": 6.5, "magnesium": 250.0, "selenium": 40.0, "iron": 6.0},
     },
     "lu": {
         "label": "Luxembourg (binding statutory maximum, August 2026)",
@@ -227,9 +229,19 @@ NATIONAL_LIMITS = {
     "ch": {
         "label": "Switzerland (binding statutory maximum, VNem RS 817.022.14)",
         "binding": True,
-        "values": {"vitamin_c": 750.0, "vitamin_d": 70.0, "vitamin_k": 225.0, "vitamin_b6": 15.0, "folate": 750.0, "vitamin_a": 0.0, "zinc": 5.3, "magnesium": 375.0, "selenium": 165.0, "iron": 21.0},
+        "values": {"vitamin_c": 750.0, "vitamin_d": 70.0, "vitamin_k": 225.0, "vitamin_b6": 15.0, "folate": 750.0, "vitamin_a": 0.0, "beta_carotene": 8.16, "zinc": 5.3, "magnesium": 375.0, "selenium": 165.0, "iron": 21.0},
     },
 }
+
+# Vitamin A / provitamin A: vitamin_a is preformed retinol only (1 IU = 0.3 ug RE). Beta-carotene is a
+# provitamin A carotenoid: it has no EFSA UL, is never counted against the 3 000 ug RE retinol UL nor against
+# the Swiss retinol prohibition, and accepts only mass units (mg / ug), never IU (RE and RAE factors vary by matrix).
+GENERIC_VITAMIN_A_IU_NOTE = (
+    "Generic 'Vitamin A' in IU assumed as preformed retinol (1 IU = 0.3 ug RE). Provitamin A carotenoids (beta-carotene) "
+    "are excluded from the EFSA 3,000 ug RE retinol UL — enter beta-carotene separately in mg or ug."
+)
+BETA_CAROTENE_FRANCE_REFERENCE_MG = 7.0
+BETA_CAROTENE_SWITZERLAND_REFERENCE_MG = 8.16  # 1 360 ug RE equivalent
 
 # Unit conversions (EFSA / Regulation (EU) No 1169/2011 practice)
 IU_PER_UG_VITAMIN_D = 40.0
