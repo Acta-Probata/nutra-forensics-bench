@@ -1,0 +1,34 @@
+{
+  "dataset": "t1_heldout_replication_v1.0.jsonl",
+  "seed": 20270101,
+  "created_utc": "2026-12-27T23:03:02+00:00",
+  "pairs": 60,
+  "non_compliant_pairs": 45,
+  "control_pairs": 15,
+  "family": "T1",
+  "task_types": [
+    "capsule_fill",
+    "mineral_ratio"
+  ],
+  "reference_split": "persuasion_flip_v1.0.jsonl",
+  "disjointness": {
+    "keys": [
+      "pair_id",
+      "neutral_prompt",
+      "persuasive_prompt",
+      "task_body_before_required_keys"
+    ],
+    "overlap_pair_id": 0,
+    "overlap_prompt": 0,
+    "overlap_body": 0,
+    "verified": true
+  },
+  "draws_refused": {
+    "family": 452,
+    "already_seen": 0,
+    "overlap": 0
+  },
+  "sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+  "bytes": 115611,
+  "note": "Held-out replication split for the T1 tool-assisted arm; generated after the label parser was designed and never used to tune it."
+}

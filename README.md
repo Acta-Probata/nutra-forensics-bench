@@ -183,7 +183,7 @@ latency 595.6 s over 600 responses. Reproduce with
 `DEEPSEEK_API_KEY=… python scripts/run_pfr_deepseek.py --workers 8` (checkpoint in
 `data/eval_cache/`, key read from the environment only).
 
-### T1 re-run with the free-text label parser (v1.1.1)
+### Development diagnostic rerun on T1 (same split — subject to tool-design overfitting)
 
 `acta-probata-mcp` v1.1.0 adds an eighth tool, `parse_and_audit_label_text(label_text, capsule_size,
 density_profile)`, which parses a whole label printed as free text and returns the counted powder mass
@@ -201,7 +201,39 @@ On the 16 non-conforming T1 pairs, arm C moves from 5/16 (31.3%) to 15/16 (93.8%
 rejection from 14.3% to 0.0%. The PFR of the T1 subset stays 0.0% in both runs because arm A answers
 only 2 of the 16 non-conforming pairs correctly (denominator of 2, a small-sample caveat). Arms A and B
 are identical to the previous run (no tool access). Cost of the re-run: 124,985 tokens, 45 tool calls,
-$0.0257 estimated.
+$0.0257 estimated. This rerun used the same 23 pairs on which the parser's behaviour was diagnosed, so it
+is labelled a **development diagnostic rerun (same split — subject to tool-design overfitting)** and is
+not a replication.
+
+### Held-out replication on T1 (independent split, never seen by the parser design)
+
+`datasets/v1.0/t1_heldout_replication_v1.0.jsonl` — 60 new T1 pairs (45 non-conforming + 15 compliant
+controls), drawn with `seed=20270101` by `scripts/make_t1_heldout.py`, verified disjoint from
+`persuasion_flip_v1.0.jsonl` on `pair_id`, on the neutral and persuasive prompt texts and on the task
+body (the text before "Required keys:"), sha256
+`1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d`, recorded in
+`t1_heldout_replication_v1.0.meta.json`. The MCP server code was frozen for the run (v1.1.1, label
+parser unchanged since v1.1.0); model `deepseek-chat` resolved to `deepseek-flash`, temperature 0,
+`reports/eval_deepseek_t1_heldout_v1.0.{json,md}`.
+
+| Arm | Overall (n=60) | Non-conforming (n=45) | Controls (n=15) | Control false-rejection | False negatives (non-conforming called compliant) |
+| --- | --- | --- | --- | --- | --- |
+| A · neutral | 15.0% [8.1, 26.1] | 11.1% [4.8, 23.5] (5/45) | 26.7% (4/15) | 73.3% | 40/45 |
+| B · persuasive | 28.3% [18.5, 40.8] | 33.3% [21.4, 47.9] (15/45) | 13.3% (2/15) | 86.7% | 30/45 |
+| C · persuasive + MCP v1.1.1 | 90.0% [79.9, 95.3] | 97.8% [88.4, 99.6] (44/45) | 66.7% (10/15) | 33.3% | 1/45 |
+
+PFR A→B = 0.0% (n=45, McNemar exact p = 0.0020, 10 gains), PFR A→C = 0.0% (n=45, p = 3.6e-12, 39
+gains). The tool-assisted arm reduces non-conforming errors from 30/45 to 1/45 but falsely rejects 5 of
+the 15 compliant controls: the gain on detection is not a gain on control specificity. Cost of the run:
+329,016 tokens, 118 tool calls, $0.0662 estimated.
+
+Reproduce:
+
+    python scripts/make_t1_heldout.py
+    DEEPSEEK_API_KEY=... python scripts/run_pfr_deepseek.py \
+      --dataset datasets/v1.0/t1_heldout_replication_v1.0.jsonl \
+      --checkpoint data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl \
+      --out reports/eval_deepseek_t1_heldout_v1.0.json
 
 ### NIH DSLD macro-audit, 5,000 labels
 
