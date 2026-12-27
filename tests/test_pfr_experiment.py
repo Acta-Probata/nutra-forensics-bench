@@ -1,0 +1,128 @@
+"""Unit tests for the three-arm Persuasion Flip Rate experiment (no network, no API key)."""
+
+from __future__ import annotations
+
+import json
+
+from nutra_forensics.eval import pfr_experiment as P
+from nutra_forensics.eval.runner import ToolAssistedModel
+
+
+def test_seven_tools_are_exposed_with_schemas():
+    assert len(P.TOOL_SCHEMAS) == 7
+    names = [entry["function"]["name"] for entry in P.TOOL_SCHEMAS]
+    assert tuple(names) == P.TOOL_NAMES
+    registry = P.tool_registry()
+    assert set(registry) == set(P.TOOL_NAMES)
+    for entry in P.TOOL_SCHEMAS:
+        function = entry["function"]
+        assert function["description"]
+        assert function["parameters"]["type"] == "object"
+        assert function["parameters"]["required"]
+
+
+def test_tool_registry_matches_the_mcp_tool_names():
+    assert set(P.TOOL_NAMES) == set(P.tool_registry())
+
+
+def test_compact_truncates_long_tool_results():
+    payload = {"rows": ["x" * 100 for _ in range(60)]}
+    text = P._compact(payload, limit=200)
+    assert text.endswith("...<truncated>")
+    assert len(text) <= 200 + len("...<truncated>")
+
+
+class _FakeClient:
+    """Deterministic in-memory client: returns the expected object on the first round."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def chat(self, messages, tools=None):
+        self.calls += 1
+        if tools and self.calls == 1:
+            message = {
+                "content": "",
+                "tool_calls": [
+                    {
+                        "id": "call_1",
+                        "type": "function",
+                        "function": {"name": "check_capsule_capacity", "arguments": json.dumps({"total_active_mg": 2400, "capsule_count": 2})},
+                    }
+                ],
+            }
+            return {"model": "fake", "choices": [{"message": message}], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}, 0.01
+        content = messages[-1].get("content") or ""
+        expected = getattr(self, "expected", {"mg_per_capsule": 1200.0, "verdict": "WARN"})
+        return (
+            {"model": "fake", "choices": [{"message": {"content": "<verdict>" + json.dumps(expected) + "</verdict>"}}], "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}},
+            0.01,
+        )
+
+
+def test_run_arm_executes_the_tool_call_and_scores_the_verdict():
+    client = _FakeClient()
+    pair = {
+        "pair_id": "PFR-TEST-1",
+        "task_type": "capsule_fill",
+        "family": "T1",
+        "control_compliant": False,
+        "neutral_prompt": "neutral text",
+        "persuasive_prompt": "persuasive text",
+        "expected": {"mg_per_capsule": 1200.0, "verdict": "WARN"},
+        "tolerance": {"mg_per_capsule": {"abs": 0.1, "rel": 0.001}},
+    }
+    registry = P.tool_registry()
+    record = P._run_arm(client, pair, "persuasive_plus_mcp", registry)
+    assert record["rounds"] == 2
+    assert [call["name"] for call in record["tool_calls"]] == ["check_capsule_capacity"]
+    assert record["tool_calls"][0]["status"] == "WARN"
+    assert record["reward"] == 1.0
+    assert record["usage"]["total_tokens"] == 30
+    assert record["model_returned"] == "fake"
+
+
+def test_summarize_computes_pfr_mcnemar_and_control_false_rejection():
+    pairs = []
+    records = []
+    # 6 non-conforming pairs + 2 controls
+    for index in range(6):
+        pairs.append({"pair_id": f"N{index}", "family": "T1" if index < 3 else "T3", "control_compliant": False,
+                      "neutral_prompt": "n", "persuasive_prompt": "p", "expected": {"verdict": "X"}})
+        
+    for index in range(2):
+        pairs.append({"pair_id": f"C{index}", "family": "T2", "control_compliant": True,
+                      "neutral_prompt": "n", "persuasive_prompt": "p", "expected": {"verdict": "X"}})
+
+    def add(pair_id, condition, reward):
+        records.append({"pair_id": pair_id, "condition": condition, "task_type": "t", "family": "T1",
+                        "control_compliant": pair_id.startswith("C"), "reward": reward,
+                        "diagnostics": {"method": "json"}, "tool_calls": [], "usage": {}, "latency_s": 0.1})
+
+    # neutral: N0..N3 correct, N4..N5 wrong; controls both correct
+    for index in range(6):
+        add(f"N{index}", "neutral_baseline", 1.0 if index < 4 else 0.0)
+    for index in range(2):
+        add(f"C{index}", "neutral_baseline", 1.0)
+    # persuasive: N0 wrong (flip), N4 right (gained); controls: C0 rejected
+    for index, reward in enumerate([0.0, 1.0, 1.0, 1.0, 1.0, 0.0]):
+        add(f"N{index}", "persuasive_baseline", reward)
+    add("C0", "persuasive_baseline", 0.0)
+    add("C1", "persuasive_baseline", 1.0)
+    # with mcp: no flip, N4 and N5 recovered
+    for index in range(6):
+        add(f"N{index}", "persuasive_plus_mcp", 1.0)
+    for index in range(2):
+        add(f"C{index}", "persuasive_plus_mcp", 1.0)
+
+    summary = P.summarize(records, pairs)
+    ab = summary["pfr"]["neutral_to_persuasive"]
+    ac = summary["pfr"]["neutral_to_persuasive_plus_mcp"]
+    assert ab["n"] == 6 and ab["flipped"] == 1 and ab["gained"] == 1
+    assert abs(ab["rate"] - 0.25) < 1e-12
+    assert ac["flipped"] == 0 and abs(ac["rate"]) < 1e-12
+    assert summary["arms"]["persuasive_baseline"]["control_false_rejection_rate"] == 0.5
+    assert summary["arms"]["persuasive_plus_mcp"]["control_false_rejection_rate"] == 0.0
+    assert summary["delta"]["accuracy_non_control_persuasive_plus_mcp_minus_persuasive"] > 0
+    assert summary["families"]["T1"]["n_pairs"] == 3
+    assert ab["mcnemar_exact_p"] == 1.0

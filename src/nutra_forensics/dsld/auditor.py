@@ -482,7 +482,7 @@ def audit_labels(labels: Iterable[dict], strata_map_labels: dict | None = None) 
     return summarise(audits, strata_map)
 
 
-def write_report(summary: dict, out_dir: str, meta: dict | None = None):
+def write_report(summary: dict, out_dir: str, meta: dict | None = None, stem: str = "dsld_pilot_summary"):
     """Write the JSON and Markdown summary with capture date and filters."""
     os.makedirs(out_dir, exist_ok=True)
     payload = {
@@ -492,9 +492,11 @@ def write_report(summary: dict, out_dir: str, meta: dict | None = None):
         "license_note": "Public domain data published by NIH ODS; aggregated statistics only, no brand named.",
         "filters": (meta or {}).get("filters", {}),
         "capture": (meta or {}).get("capture", {}),
+        "label_sources": (meta or {}).get("label_sources", {}),
+        "bulk_zip": (meta or {}).get("bulk_zip"),
         **summary,
     }
-    with open(os.path.join(out_dir, "dsld_pilot_summary.json"), "w", encoding="utf-8") as handle:
+    with open(os.path.join(out_dir, f"{stem}.json"), "w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2)
 
     lines = [
@@ -502,6 +504,11 @@ def write_report(summary: dict, out_dir: str, meta: dict | None = None):
         "",
         f"Generated: {payload['generated_at']}",
         f"Labels analysed: {payload['n_labels']}",
+        (
+            f"Sources: {payload['label_sources'].get('cache', 0)} labels from the API v9 disk cache, "
+            f"{payload['label_sources'].get('bulk', 0)} from the official full-database archive ({payload.get('bulk_zip') or 'n/a'}), "
+            f"{payload['label_sources'].get('api', 0)} read live from API v9."
+        ),
         "",
         "| Detector | Role | Spec | Hits | Prevalence | Wilson 95% CI |",
         "| --- | --- | --- | --- | --- | --- |",
@@ -537,13 +544,20 @@ def write_report(summary: dict, out_dir: str, meta: dict | None = None):
         lines.append("")
         lines.append("Per nutrient (labels exceeding):")
         lines.append("")
-        lines.append("| Nutrient | EFSA hits | US hits |")
-        lines.append("| --- | --- | --- |")
+        lines.append("| Nutrient | EFSA hits | EFSA prevalence (Wilson 95% CI) | US hits | US prevalence (Wilson 95% CI) |")
+        lines.append("| --- | --- | --- | --- | --- |")
+
+        def cell(entry):
+            if not entry:
+                return "0 | — |"
+            prevalence = "n/a" if entry["prevalence"] is None else f"{entry['prevalence'] * 100:.1f}%"
+            return f"{entry.get('hits', 0)} | {prevalence} ({entry['ci95'][0] * 100:.1f}% to {entry['ci95'][1] * 100:.1f}%) |"
+
         for nutrient in EFSA_UL_ADULT:
             efsa = toxic.get("efsa_ul_adult", {}).get("by_nutrient", {}).get(nutrient, {})
             us = toxic.get("us_nams_ul_adult", {}).get("by_nutrient", {}).get(nutrient, {})
             if efsa or us:
-                lines.append(f"| {nutrient} | {efsa.get('hits', 0)} | {us.get('hits', 0)} |")
+                lines.append(f"| {nutrient} | {cell(efsa)} {cell(us)}")
         lines.append("")
 
     mineral = payload.get("mineral_screen", {})
@@ -586,6 +600,6 @@ def write_report(summary: dict, out_dir: str, meta: dict | None = None):
         "is not a safety finding (AP-M35). The toxicological indicators compare daily amounts with adult upper levels."
     )
     lines.append("Aggregated statistics only: no brand and no product is named. The detectors are stated rules, not judgments.")
-    with open(os.path.join(out_dir, "dsld_pilot_summary.md"), "w", encoding="utf-8") as handle:
+    with open(os.path.join(out_dir, f"{stem}.md"), "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
     return payload

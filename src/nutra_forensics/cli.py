@@ -136,7 +136,7 @@ def cmd_audit_dsld(args):
     from .dsld.auditor import STRATA, audit_label, summarise, write_report
     from .dsld.fetcher import DsldClient, DsldUnavailable
 
-    client = DsldClient(cache_dir=args.cache_dir)
+    client = DsldClient(cache_dir=args.cache_dir, bulk_zip=args.bulk_zip, min_interval=args.min_interval)
     per_stratum = args.per_stratum or max(1, args.target_n // len(STRATA))
     labels = []
     strata_map = {}
@@ -164,7 +164,13 @@ def cmd_audit_dsld(args):
     payload = write_report(
         summary,
         args.out,
-        meta={"filters": {"strata": [s["id"] for s in STRATA], "queries": [s["query"] for s in STRATA]}, "capture": capture},
+        stem=args.report_stem,
+        meta={
+            "filters": {"strata": [s["id"] for s in STRATA], "queries": [s["query"] for s in STRATA]},
+            "capture": capture,
+            "label_sources": dict(client.label_sources),
+            "bulk_zip": os.path.basename(args.bulk_zip) if args.bulk_zip else None,
+        },
     )
     print(json.dumps({"n_labels": payload["n_labels"], "overall": payload["overall"], "capture": capture}, indent=2))
     return 0 if payload["n_labels"] > 0 else 2
@@ -211,6 +217,9 @@ def build_parser():
     aud.add_argument("--cache-dir", default="data/dsld_cache")
     aud.add_argument("--workers", type=int, default=4, help="parallel label fetches within the polite throttle")
     aud.add_argument("--out", default="reports")
+    aud.add_argument("--report-stem", default="dsld_pilot_summary")
+    aud.add_argument("--bulk-zip", default=None, help="official DSLD full-database JSON archive, read label by label without network")
+    aud.add_argument("--min-interval", type=float, default=0.35, help="seconds between two API requests (politeness / rate limit)")
     aud.set_defaults(func=cmd_audit_dsld)
 
     ev = sub.add_parser("eval", help="evaluate a model on a dataset")

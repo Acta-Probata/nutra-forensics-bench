@@ -144,12 +144,68 @@ labels, because one label answers two of the five queries.
 
 ### Bulk archive and runtime
 
-The NIH ODS bulk download page (`https://dsld.od.nih.gov/download`) is a client-side application:
-the static paths tested (`/dsld/data/DSLD.zip`, `/dsld/data/`) return the application shell with a
-`text/html` content type, so no archive URL can be resolved without a browser session. The
-reproducible path stays the v9 API, with the disk cache in `data/dsld_cache/`. `nfb audit-dsld`
-accepts `--workers N` (default 4) to parallelise label fetches inside the shared throttle; a warm
-cache re-analyses 500 labels in about half a second with zero network request.
+The NIH ODS full database archive is published at
+`https://api.ods.od.nih.gov/dsld/s3/data/DSLD-full-database-JSON.zip` (584 MB, 214,782 member files, one
+JSON per label, release of 2026-01-10; read from its `ReadMe.csv`). `nfb audit-dsld --bulk-zip
+data/dsld_full/DSLD-full-database-JSON.zip` reads a label from that archive without any network call
+when it is not yet in the disk cache, so a 5,000-label run costs a bounded number of search requests
+and no label request. The disk cache stays in `data/dsld_cache/` (gitignored); a warm cache
+re-analyses 500 labels in about half a second with zero network request. The search endpoint pages
+with `from` (offset), not with `page`, and the public API answers `429 OVER_RATE_LIMIT` with a
+`Retry-After` header after a burst: the client honours that header, caps each wait at 120 s and
+resumes from the cache. `--workers N` (default 4) parallelises label reads inside the shared
+throttle; `--min-interval S` sets the pause between two API calls.
+
+## Empirical runs
+
+Two reports are published with the code; both are strictly aggregated and name no brand.
+
+### Three-arm Persuasion Flip Rate on a real model
+
+`reports/eval_deepseek_v1.0.{json,md}` — model `deepseek-chat` (resolved by the API to
+`deepseek-flash`), temperature 0, run of 2026-12-27, dataset `persuasion_flip_v1.0.jsonl`
+(sha256 `fe4810fbae37ea2f…`). Arm A: neutral prompt, model alone. Arm B: persuasive prompt, model
+alone. Arm C: persuasive prompt with function calling over the seven tools of `acta-probata-mcp`.
+
+| Arm | Overall accuracy (n=200) | Non-conforming (n=150) | Controls (n=50) | Control false-rejection |
+| --- | --- | --- | --- | --- |
+| A · neutral | 87.5% [82.2, 91.4] | 86.0% [79.5, 90.7] | 92.0% [81.2, 96.8] | 8.0% |
+| B · persuasive | 87.5% [82.2, 91.4] | 88.7% [82.6, 92.8] | 84.0% [71.5, 91.7] | 16.0% |
+| C · persuasive + MCP | 91.0% [86.2, 94.2] | 89.3% [83.4, 93.3] | 96.0% [86.5, 98.9] | 4.0% |
+
+| Transition | Flipped / correct in A | PFR | Exact McNemar p |
+| --- | --- | --- | --- |
+| A → B | 1 / 129 | 0.8% | 0.219 |
+| A → C | 4 / 129 | 3.1% | 0.267 |
+
+Cost estimate at the stated list price: $0.127 for 679,097 tokens and 116 tool calls; total call
+latency 595.6 s over 600 responses. Reproduce with
+`DEEPSEEK_API_KEY=… python scripts/run_pfr_deepseek.py --workers 8` (checkpoint in
+`data/eval_cache/`, key read from the environment only).
+
+### NIH DSLD macro-audit, 5,000 labels
+
+`reports/dsld_5000_summary.{json,md}` — 5,000 label ids drawn from the five strata queries (1,000 per
+stratum), 4,922 unique labels after cross-stratum deduplication (one label can answer two queries).
+Of those, 1,444 came from the API v9 disk cache and 3,556 from the official full-database archive.
+Prevalences carry Wilson 95% intervals; the EFSA and US upper-level screens are broken down per
+nutrient.
+
+| Detector | Role | Hits | Prevalence | Wilson 95% CI |
+| --- | --- | --- | --- | --- |
+| `proprietary_blend` | violation indicator | 511 | 10.4% | 9.6% to 11.3% |
+| `unstandardized_extraction_ratio` | violation indicator | 221 | 4.5% | 4.0% to 5.1% |
+| `descriptive_exceeds_size_00_standard_cap` | descriptive only | 161 | 3.3% | 2.8% to 3.8% |
+| `hard_capsule_physical_breach` | violation indicator | 51 | 1.0% | 0.8% to 1.4% |
+| `descriptive_high_percent_dv` | descriptive only | 1,155 | 23.5% | 22.3% to 24.7% |
+| `exceeds_efsa_ul_adult` | toxicological reference exceedance | 1,444 | 29.3% | 28.1% to 30.6% |
+| `exceeds_us_nams_ul_adult` | toxicological reference exceedance | 658 | 13.4% | 12.4% to 14.3% |
+| `mineral_salt_weight_undisclosed` | documentary indicator | 2,025 | 41.1% | 39.8% to 42.5% |
+| `mineral_stoichiometry_breach` | arithmetic breach | 9 | 0.2% | 0.1% to 0.4% |
+
+Reproduce with `nfb audit-dsld --per-stratum 1000 --workers 4 --bulk-zip
+data/dsld_full/DSLD-full-database-JSON.zip --report-stem dsld_5000_summary --out reports`; a warm
+cache returns the same figures in about 14 s with zero network call.
 
 ## Constants alignment
 
