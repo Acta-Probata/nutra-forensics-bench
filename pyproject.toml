@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nutra-forensics-bench"
+version = "1.0.0"
+description = "Procedural RLVR benchmark for dietary supplement label forensics: generators, deterministic verifier, Persuasion Flip Rate protocol and NIH DSLD macro-audit."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE-CODE" }
+authors = [{ name = "Acta Probata", email = "editorial@actaprobata.org" }]
+keywords = ["rlvr", "benchmark", "dietary-supplements", "forensics", "opencoa"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+eval = ["inspect-ai>=0.3", "lm-eval>=0.4"]
+api = ["requests>=2.31"]
+
+[project.scripts]
+nfb = "nutra_forensics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+type: dataset
+title: "Nutra-Forensics-Bench: a procedural RLVR benchmark for dietary supplement label forensics"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: CC-BY-4.0
+url: "https://actaprobata.org/"
+repository-code: "https://github.com/Acta-Probata/nutra-forensics-bench"
+authors:
+  - name: "Acta Probata"
+abstract: >-
+  Procedural generator of 600 verifiable tasks across five families (stoichiometry and capsule
+  physics, heavy metals and limits of quantification, European regulatory status, analytical
+  integrity, clinical triage) with a paired Persuasion Flip Rate protocol, a binary
+  deterministic verifier and a macro-audit pipeline over public NIH DSLD labels.
+keywords:
+  - rlvr
+  - benchmark
+  - dietary supplements
+  - forensics
+  - citation integrity
+  - opencoa
