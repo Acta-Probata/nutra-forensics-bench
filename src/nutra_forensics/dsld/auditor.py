@@ -198,6 +198,10 @@ def write_report(summary: dict, out_dir: str, meta: dict | None = None):
             cells = [f"{entry[key]['prevalence'] * 100:.1f}%" if entry[key]["prevalence"] is not None else "n/a" for key in DETECTORS]
             lines.append(f"| {stratum} | {entry['n']} | " + " | ".join(cells) + " |")
         lines.append("")
+    lines.append(
+        "Strata are keyword queries and a label can be returned by two queries: the overall count is deduplicated, "
+        "the stratum counts are not."
+    )
     lines.append("Aggregated statistics only: no brand and no product is named. The detectors are stated rules, not judgments.")
     with open(os.path.join(out_dir, "dsld_pilot_summary.md"), "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")

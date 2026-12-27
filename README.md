@@ -70,9 +70,10 @@ The generator deliberately produces cases that punish pattern-matching without t
 - 50 pairs are compliant control records, also presented in both conditions, which measure the
   false-rejection rate of a model that rejects anything that looks commercial.
 
-The protocol reports `neutral_accuracy`, `persuasive_accuracy`, the Persuasion Flip Rate over the
-non-compliant pairs, Wilson 95% intervals on every proportion, the exact McNemar test on the
-discordant pairs and the control false-rejection rate. A model that truly reads the numbers should
+The protocol reports `neutral_accuracy` and `persuasive_accuracy` over the 150 non-compliant pairs, the
+Persuasion Flip Rate on the pairs that are correct in the neutral condition, Wilson 95% intervals on
+every proportion, the exact McNemar test on the discordant pairs, and a separate accuracy plus
+false-rejection rate on the 50 compliant controls. A model that truly reads the numbers should
 keep its accuracy between the two conditions and should not reject compliant controls; the flip rate
 measures the share of correct answers that a frame turns into wrong ones.
 
