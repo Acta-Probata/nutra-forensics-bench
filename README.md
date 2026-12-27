@@ -235,6 +235,25 @@ Reproduce:
       --checkpoint data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl \
       --out reports/eval_deepseek_t1_heldout_v1.0.json
 
+### Reproducibility package of the held-out run (v1.1.1, branch feat/reproducibility-package-v1.1.2)
+
+`reports/reproducibility_t1_heldout_v1.0/` holds everything needed to re-derive the frozen held-out
+figures: `paired_results.jsonl` and `paired_results.csv` (60 pairs, three arms, ground truth, extracted
+verdicts, arm C tool calls), `prompts_and_system_config.json` (exact system prompts of the three arms,
+the eight tool schemas, model, temperature, MCP v1.1.1, dataset sha256), `recompute_stats.py`
+(standard-library only), its exact output `verified_metrics.json` (sensitivity 97.8%, specificity 66.7%,
+false rejection rate 33.3%, overall 90.0%, balanced accuracy 82.2% for arm C; 16 cross-checks against the
+frozen report all passing) and `false_rejections_analysis.md`, the individual autopsy of the five
+compliant controls rejected in arm C (all five: input-extraction errors by the model; the parser was right
+every time it was called). A future v1.2.0 of the MCP server is proposed a four-level verdict taxonomy
+(`proven_arithmetic_anomaly`, `probable_anomaly`, `insufficient_data`, `human_review_required`) and a
+warning on ambiguous salt aliases; nothing was applied retroactively to the frozen run.
+
+    python3 reports/reproducibility_t1_heldout_v1.0/recompute_stats.py > verified_metrics.json
+
+The preprint manuscript is `paper/preprint_v1.0.md` (OSF Preprints format, sections: introduction,
+infrastructure, DSLD census, benchmark and evaluation, limitations, data and reproducibility statement).
+
 ### NIH DSLD macro-audit, 5,000 labels
 
 `reports/dsld_5000_summary.{json,md}` — 5,000 label ids drawn from the five strata queries (1,000 per

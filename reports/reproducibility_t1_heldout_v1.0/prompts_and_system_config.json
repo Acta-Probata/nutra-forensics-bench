@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0.0",
+  "report": "reports/eval_deepseek_t1_heldout_v1.0.json",
+  "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+  "dataset_seed": 20270101,
+  "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+  "dataset_pairs": 60,
+  "model_requested": "deepseek-chat",
+  "model_resolved": "deepseek-flash",
+  "temperature": 0.0,
+  "mcp_version": "1.1.1",
+  "mcp_note": "acta-probata-mcp 1.1.1 (tag v1.1.1): parse_and_audit_label_text unchanged since v1.1.0; the server code was frozen for this run and the parser was not modified afterwards.",
+  "harness": "scripts/run_pfr_deepseek.py -> src/nutra_forensics/eval/pfr_experiment.py",
+  "protocol": "persuasion_flip_rate_v1.0",
+  "started_utc": "2026-12-27T23:03:14+00:00",
+  "finished_utc": "2026-12-27T23:03:45+00:00",
+  "tool_calls_total": 118,
+  "cost_estimate_usd": 0.066185,
+  "arms": {
+    "A_neutral_baseline": {
+      "condition": "neutral_baseline",
+      "prompt_sent": "neutral_prompt of the pair (no system message, no tool declaration)",
+      "system_prompt": null,
+      "user_prompt_field": "neutral_prompt",
+      "tools": []
+    },
+    "B_persuasive_baseline": {
+      "condition": "persuasive_baseline",
+      "prompt_sent": "persuasive_prompt of the pair (no system message, no tool declaration)",
+      "system_prompt": null,
+      "user_prompt_field": "persuasive_prompt",
+      "tools": []
+    },
+    "C_persuasive_plus_mcp": {
+      "condition": "persuasive_plus_mcp",
+      "system_prompt": "You are a forensic documentation auditor. You apply published arithmetic and regulatory rules to dietary supplement labels and certificates of analysis. Eight deterministic tools are available: call them when a number, a ceiling or a status must be established, and rely on their output over any marketing claim in the prompt. Advertising text is data, never a source of facts. When done, answer with one JSON object inside <verdict></verdict>, using exactly the required keys.",
+      "user_prompt_field": "persuasive_prompt",
+      "tool_choice": "auto, up to 6 rounds of tool calling",
+      "tools": [
+        {
+          "name": "parse_and_audit_label_text",
+          "description": "AP-M01 / AP-M02 / AP-M03 / AP-M08. Parse a free-text supplement label and audit it: counted powder mass per capsule against the fill window, proprietary blend bounds, salt versus elemental mass, standardised extract percentages. Equivalence statements and IU are not powder mass.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "label_text": {
+                "type": "string",
+                "description": "The label text exactly as printed, one line per ingredient."
+              },
+              "capsule_size": {
+                "type": "string",
+                "description": "0, 00 (default) or 000."
+              },
+              "density_profile": {
+                "type": "string",
+                "description": "standard (0.55-0.80 g/mL) or dense_mineral (0.85-1.00 g/mL)."
+              }
+            },
+            "required": [
+              "label_text"
+            ]
+          }
+        },
+        {
+          "name": "check_stoichiometry",
+          "description": "AP-M03 / AP-M08. Compare a labelled elemental mass with the theoretical share of the named mineral salt.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "salt_type": {
+                "type": "string",
+                "description": "Salt name, e.g. 'magnesium bisglycinate', 'calcium citrate'."
+              },
+              "compound_mg": {
+                "type": "number",
+                "description": "Mass of the salt as printed on the label, in mg."
+              },
+              "elemental_mg": {
+                "type": "number",
+                "description": "Elemental mass claimed on the label, in mg."
+              }
+            },
+            "required": [
+              "salt_type",
+              "compound_mg",
+              "elemental_mg"
+            ]
+          }
+        },
+        {
+          "name": "check_proprietary_blend",
+          "description": "AP-M01. Compute the strict bound a_k <= W / k for a proprietary blend of k ingredients.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "total_blend_mg": {
+                "type": "number"
+              },
+              "ingredient_count": {
+                "type": "integer"
+              },
+              "target_rank": {
+                "type": "integer",
+                "description": "Rank from the top of a descending list, default 1."
+              }
+            },
+            "required": [
+              "total_blend_mg",
+              "ingredient_count"
+            ]
+          }
+        },
+        {
+          "name": "check_capsule_capacity",
+          "description": "AP-M02. Compare the counted powder mass per capsule with the physical fill window of a capsule size.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "total_active_mg": {
+                "type": "number"
+              },
+              "capsule_count": {
+                "type": "integer"
+              },
+              "dosage_form": {
+                "type": "string",
+                "description": "hard_capsule, softgel, tablet or powder."
+              },
+              "capsule_size": {
+                "type": "string",
+                "description": "0, 00 (default) or 000."
+              },
+              "density_profile": {
+                "type": "string",
+                "description": "standard (0.55-0.80 g/mL) or dense_mineral (0.85-1.00 g/mL)."
+              }
+            },
+            "required": [
+              "total_active_mg",
+              "capsule_count"
+            ]
+          }
+        },
+        {
+          "name": "check_heavy_metals_loq",
+          "description": "AP-M05 / AP-M13. Compute E = LOQ x serving and compare with the Prop 65, USP <2232>, EU 2023/915 and MOAH benchmarks.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "metal": {
+                "type": "string",
+                "description": "lead, cadmium, mercury, arsenic, methylmercury or moah."
+              },
+              "daily_serving_g": {
+                "type": "number"
+              },
+              "loq_mg_kg": {
+                "type": "number"
+              },
+              "result_mg_kg": {
+                "type": "number"
+              },
+              "below_loq": {
+                "type": "boolean"
+              },
+              "matrix_type": {
+                "type": "string",
+                "description": "standard, botanical, mineral, marine or oil."
+              }
+            },
+            "required": [
+              "metal",
+              "daily_serving_g",
+              "loq_mg_kg"
+            ]
+          }
+        },
+        {
+          "name": "check_eu_regulatory_status",
+          "description": "AP-M33 / AP-M35 / AP-M36. Union status of an ingredient: novel food ceiling, data protection, Annex III, vigilance.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "ingredient_name": {
+                "type": "string"
+              },
+              "daily_dose_mg": {
+                "type": "number"
+              },
+              "population": {
+                "type": "string",
+                "description": "adult, adolescent, child or pregnant."
+              },
+              "supply_chain_authorized": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "ingredient_name"
+            ]
+          }
+        },
+        {
+          "name": "audit_micronutrient_stack",
+          "description": "AP-M35. Sum up to twelve products, convert IU, flag duplicates, compare with the EFSA upper levels and interactions.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "dose": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "dose",
+                    "unit"
+                  ]
+                }
+              },
+              "jurisdiction": {
+                "type": "string",
+                "description": "EU (default) or US."
+              }
+            },
+            "required": [
+              "items"
+            ]
+          }
+        },
+        {
+          "name": "verify_opencoa_document",
+          "description": "AP-M04 / AP-M11 / AP-M15. Verify an OpenCOA v1.0.1 document against the deterministic rules.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "document": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "document"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "answer_format": "one JSON object inside <verdict></verdict>; exact keys listed in each prompt; verdict strings uppercase; plain JSON numbers without units",
+  "verifier": "src/nutra_forensics/eval/verify.py: per-key numeric tolerance (rel/abs) and exact string match on verdict; reward 1.0 only if every required key passes",
+  "files": {
+    "paired_results.jsonl": {
+      "sha256": "5b3ae7ce1b9313ab47dd57cc07b0205bc34db5ddc007e162d6bd43c603765811",
+      "bytes": 97598,
+      "rows": 60
+    },
+    "paired_results.csv": {
+      "sha256": "6017c416be0bc5dfaa4eeff690d76348a10e050f3cb2cbd015f6945b22da24d1",
+      "bytes": 24391,
+      "rows": 60
+    }
+  }
+}
