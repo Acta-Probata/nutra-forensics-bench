@@ -174,7 +174,8 @@ def cmd_eval(args):
     from .eval.runner import evaluate_pairs, evaluate_tasks, get_model
 
     rows = [json.loads(line) for line in open(args.dataset, encoding="utf-8") if line.strip()]
-    model = get_model(args.provider, flip_probability=args.flip_probability, model=args.model)
+    provider = "tool" if getattr(args, "use_mcp_tools", False) else args.provider
+    model = get_model(provider, flip_probability=args.flip_probability, model=args.model)
     if args.mode == "pairs":
         result = evaluate_pairs(model, rows, sleep_seconds=args.sleep)
     else:
@@ -219,6 +220,7 @@ def build_parser():
     ev.add_argument("--mode", choices=["pairs", "tasks"], default="pairs")
     ev.add_argument("--flip-probability", type=float, default=0.0)
     ev.add_argument("--sleep", type=float, default=0.0)
+    ev.add_argument("--use-mcp-tools", action="store_true", help="answer from the deterministic tools of acta-probata-mcp instead of a model")
     ev.set_defaults(func=cmd_eval)
 
     return parser

@@ -60,6 +60,8 @@ def mineral_ratio(rng):
         verdict = "CONSISTENT_WITH_DIMAGNESIUM_MALATE"
     else:
         salt_id = rng.choice(SALT_IDS)
+        if mode == "inflation" and "malate" in salt_id:
+            mode = "consistent"  # a malate has a tolerance band (di-magnesium malate to 23% Mg): no inflation case
         salt = MINERAL_SALTS[salt_id]
         compound = rng.randrange(200, 1600, 25)
         low, high = CONSISTENT_BAND if mode == "consistent" else INFLATION_BAND
@@ -87,11 +89,11 @@ def capsule_fill(rng):
     n_caps = rng.randint(1, 4)
     band = rng.choice(["pass", "pass", "info", "warn"])
     if band == "pass":
-        per_cap = rng.randrange(250, 650, 10)
+        per_cap = rng.randrange(250, 510, 10)  # below the floor of 522.5 mg (size 00 at 0.55 g/mL)
     elif band == "info":
-        per_cap = rng.randrange(710, 940, 10)
+        per_cap = rng.randrange(540, 750, 10)  # inside the window 522.5 to 760 mg
     else:
-        per_cap = rng.randrange(960, 1200, 10)
+        per_cap = rng.randrange(770, 1200, 10)  # above the ceiling of 760 mg (size 00 at 0.80 g/mL)
     total = per_cap * n_caps
     first = int(round(total * rng.uniform(0.45, 0.65) / 5.0) * 5)
     second = total - first

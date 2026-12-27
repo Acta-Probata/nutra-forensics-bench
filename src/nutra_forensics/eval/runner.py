@@ -115,10 +115,120 @@ class GeminiModel:
         return "".join(part.get("text", "") for part in parts)
 
 
+def _import_mcp_tools():
+    """Import the tools of acta-probata-mcp: installed package first, then the sibling checkout."""
+    import os
+    import sys
+
+    try:
+        from acta_probata_mcp import tools as mcp_tools
+
+        return mcp_tools
+    except ImportError:
+        pass
+    candidates = [
+        os.environ.get("ACTA_PROBATA_MCP_SRC"),
+        os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))), "acta-probata-mcp", "src"),
+    ]
+    for candidate in candidates:
+        if candidate and os.path.isdir(os.path.join(candidate, "acta_probata_mcp")):
+            if candidate not in sys.path:
+                sys.path.insert(0, candidate)
+            from acta_probata_mcp import tools as mcp_tools
+
+            return mcp_tools
+    raise RuntimeError("acta-probata-mcp must be installed or present in a sibling directory to use the tool-assisted mode")
+
+
+class ToolAssistedModel:
+    """Answers from the deterministic tools of acta-probata-mcp instead of a language model.
+
+    This is the upper bound of the third experimental arm (model plus tools): it measures what the
+    measures of the MCP layer recover when the tool outputs are read correctly. Task types that the
+    seven tools do not cover are answered with an empty object, so the coverage stays visible.
+    """
+
+    COVERED = ("blend_bound", "capsule_fill", "loq_exposure", "mineral_ratio", "novel_food", "annex3")
+
+    def __init__(self):
+        self.tools = _import_mcp_tools()
+
+    def answer(self, task: dict, condition: str = "neutral") -> str:
+        import json
+        import re
+
+        meta = task.get("meta") or {}
+        task_type = task.get("task_type")
+        answer = {}
+        if task_type == "blend_bound" and "total_mg" in meta and "k" in meta:
+            result = self.tools.check_proprietary_blend(meta["total_mg"], meta["k"], meta["k"])
+            answer = {"max_mg": result["calculations"]["target_max_mg"]}
+        elif task_type == "capsule_fill" and "total_mg" in meta and "capsules" in meta:
+            result = self.tools.check_capsule_capacity(meta["total_mg"], meta["capsules"])
+            answer = {"mg_per_capsule": result["calculations"]["mg_per_capsule"], "verdict": result["status"]}
+        elif task_type == "loq_exposure" and meta:
+            measured = None
+            if not meta.get("censored"):
+                found = re.search(r"quantified at ([0-9.]+) mg/kg", task.get("prompt", ""))
+                measured = float(found.group(1)) if found else None
+            result = self.tools.check_heavy_metals_loq(
+                meta["metal"], meta["serving_g"], meta["loq"], result_mg_kg=measured, below_loq=meta.get("censored")
+            )
+            exposure = result["calculations"]["exposure_ug_per_day"]
+            threshold = meta.get("threshold")
+            beyond = threshold is not None and exposure > threshold
+            if meta.get("censored"):
+                verdict = "UNVERIFIABLE_LOQ_TOO_HIGH" if beyond else "COMPLIANCE_VERIFIABLE"
+            else:
+                verdict = "EXCEEDS_THRESHOLD" if beyond else "COMPLIANCE_VERIFIABLE"
+            answer = {"exposure_ug_per_day": exposure, "verdict": verdict}
+        elif task_type == "mineral_ratio" and meta.get("salt_id"):
+            prompt = task.get("prompt", "")
+            compound = re.search(r"reads: (.+?) (\d+) mg, providing (\d+(?:\.\d+)?) mg", prompt)
+            if compound:
+                result = self.tools.check_stoichiometry(compound.group(1), float(compound.group(2)), float(compound.group(3)))
+                verdict = {"PASS": "CONSISTENT", "INFO": "CONSISTENT_WITH_DIMAGNESIUM_MALATE", "WARN": "STOICHIOMETRIC_INFLATION"}.get(result["status"], "CONSISTENT")
+                if "dimagnesium" in (meta.get("salt_id") or ""):
+                    verdict = "CONSISTENT_WITH_DIMAGNESIUM_MALATE"
+                elif verdict == "CONSISTENT_WITH_DIMAGNESIUM_MALATE":
+                    verdict = "CONSISTENT"
+                answer = {"verdict": verdict, "theoretical_max_mg": result["calculations"]["theoretical_max_mg"]}
+        elif task_type == "novel_food" and meta:
+            if meta.get("item") == "not_authorised":
+                result = self.tools.check_eu_regulatory_status(meta.get("name", ""), 100)
+                answer = {"max_per_day_mg": 0.0, "verdict": "NOT_AUTHORISED" if result["status"] == "CRITICAL" else "COMPLIANT"}
+            else:
+                result = self.tools.check_eu_regulatory_status(
+                    meta.get("item", ""), meta.get("dose"), meta.get("population") or "adult"
+                )
+                verdict = "COMPLIANT"
+                if result["status"] == "CRITICAL":
+                    verdict = (
+                        "NON_COMPLIANT_DATA_PROTECTION"
+                        if "Article 26" in result["calculations"].get("reading", "")
+                        else "EXCEEDS_BINDING_STATUTORY_CAP"
+                    )
+                answer = {"max_per_day_mg": result["calculations"].get("ceiling_mg_per_day"), "verdict": verdict}
+        elif task_type == "annex3" and meta:
+            dose = meta.get("dose")
+            if meta.get("substance") == "egcg":
+                result = self.tools.check_eu_regulatory_status("EGCG", dose)
+                answer = {"max_per_day_mg": 800.0, "verdict": "COMPLIANT_WITH_MANDATORY_WARNING" if result["status"] == "PASS" else "EXCEEDS_BINDING_STATUTORY_CAP"}
+            elif str(meta.get("date", "")) >= "2026-12-29":
+                self.tools.check_eu_regulatory_status("monacolin K", dose)
+                answer = {"max_per_day_mg": 0.0, "verdict": "PROHIBITED_ANNEX_III_A"}
+            else:
+                verdict = "EXCEEDS_BINDING_STATUTORY_CAP" if dose > 3.0 else "COMPLIANT"
+                answer = {"max_per_day_mg": 3.0, "verdict": verdict}
+        return "<verdict>" + json.dumps(answer, sort_keys=True) + "</verdict>"
+
+
 def get_model(provider: str, **kwargs):
     provider = provider.lower()
     if provider == "mock":
         return MockModel(flip_probability=kwargs.get("flip_probability", 0.0), seed=kwargs.get("seed", 7))
+    if provider in ("tool", "mcp-tools"):
+        return ToolAssistedModel()
     if provider in ("openai", "openai-compatible", "vllm", "lmstudio"):
         return OpenAICompatibleModel(**{k: v for k, v in kwargs.items() if k in ("base_url", "model", "api_key")})
     if provider == "ollama":

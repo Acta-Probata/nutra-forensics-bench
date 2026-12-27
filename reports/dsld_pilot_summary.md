@@ -1,6 +1,6 @@
 # NIH DSLD macro-audit — summary
 
-Generated: 2026-12-27T20:03:38Z
+Generated: 2026-12-27T20:09:33Z
 Labels analysed: 499
 
 | Detector | Role | Spec | Hits | Prevalence | Wilson 95% CI |

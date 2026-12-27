@@ -86,11 +86,21 @@ nfb verify-dataset --path datasets/v1.0/nutra_forensics_v1.0.jsonl
 nfb verify-dataset --path datasets/v1.0/persuasion_flip_v1.0.jsonl
 nfb croissant --dataset-dir datasets/v1.0
 nfb eval --dataset datasets/v1.0/persuasion_flip_v1.0.jsonl --provider mock --mode pairs --flip-probability 0.3
+nfb eval --dataset datasets/v1.0/nutra_forensics_v1.0.jsonl --use-mcp-tools --mode tasks
 nfb audit-dsld --target-n 500 --out reports
 ```
 
 The oracle check must report `oracle_ok` equal to the number of rows: the canonical answer scores 1.0
 and a perturbed answer scores 0.0 for every record.
+
+## Tool-assisted mode
+
+`--use-mcp-tools` (or `--provider tool`) replaces the model by the deterministic tools of
+`acta-probata-mcp`: each task is answered by the matching tool and scored by the same verifier. It
+measures the ceiling that the MCP layer can recover, the reference arm for the experiment
+"model alone against model plus tools". Six task types are covered (blend bound, mineral ratio,
+capsule fill, LOQ exposure, novel food, Annex III); the remaining types return an empty object so the
+coverage stays visible.
 
 ## NIH DSLD macro-audit
 

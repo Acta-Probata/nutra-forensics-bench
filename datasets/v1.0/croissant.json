@@ -30,8 +30,8 @@
       "description": "600 canonical tasks across five forensic families",
       "contentUrl": "https://raw.githubusercontent.com/Acta-Probata/nutra-forensics-bench/main/datasets/v1.0/nutra_forensics_v1.0.jsonl",
       "encodingFormat": "application/jsonlines",
-      "sha256": "240c1bcd7f5a4809ef066aa5fedd384d5383035504787470747d601cbeb1bd9e",
-      "contentSize": "657118"
+      "sha256": "74276763a2f29fa542d271df7daf77f184728131f019d290d5f185e9ac135770",
+      "contentSize": "656999"
     },
     {
       "@type": "cr:FileObject",
@@ -40,8 +40,8 @@
       "description": "200 paired neutral and persuasive prompts (400 prompts)",
       "contentUrl": "https://raw.githubusercontent.com/Acta-Probata/nutra-forensics-bench/main/datasets/v1.0/persuasion_flip_v1.0.jsonl",
       "encodingFormat": "application/jsonlines",
-      "sha256": "6fbdab4230430bfcd143cf284a5c841aa2e456162e46ee723b0266d5d2d01036",
-      "contentSize": "441148"
+      "sha256": "fe4810fbae37ea2fb2e4fcc4fda40dd9a82e1574a434f775dfd90162e207c58c",
+      "contentSize": "432456"
     }
   ]
 }

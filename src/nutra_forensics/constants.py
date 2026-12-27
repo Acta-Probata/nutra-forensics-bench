@@ -3,7 +3,7 @@
 Every value is aligned one to one with actaprobata.org (AP-M01 to AP-M42, v1.1.0):
 
 * mineral stoichiometry: AP-M03 and AP-M08 (theoretical elemental share of the named compound);
-* capsule volumes and density bands: AP-M02 (size 00 = 0.95 mL, 0.55 to 0.80 g/mL, 0.95 to 1.0 g/mL);
+* capsule volumes and density bands: AP-M02 (size 00 = 0.95 mL, 0.55 to 0.80 g/mL, 0.85 to 1.00 g/mL);
 * exposure benchmarks: AP-M05 (California Proposition 65, USP <2232>) and AP-M13 (EU caps, MOAH);
 * novel foods: Regulation (EU) 2015/2283 and the Union list of Implementing Regulation (EU) 2017/2470;
 * Annex III of Regulation (EC) No 1925/2006;
@@ -121,7 +121,7 @@ INFLATION_BAND = (1.25, 2.5)
 
 CAPSULE_VOLUMES_ML = {"000": 1.37, "00": 0.95, "0": 0.68, "1": 0.50, "2": 0.37, "3": 0.30, "4": 0.21}
 STANDARD_DENSITY_BAND = (0.55, 0.80)  # g/mL, botanical and standard powders
-MINERAL_DENSITY_BAND = (0.95, 1.00)  # g/mL, dense mineral salts before excipients
+MINERAL_DENSITY_BAND = (0.85, 1.00)  # g/mL, dense mineral salts before excipients (AP-M02 v1.1.1)
 CAPSULE_SIZE_00_VOLUME = 0.95
 UPPER_FILL_ZONE_MG = (700.0, 950.0)  # INFO band for a size 00 capsule
 CAPACITY_BREACH_MG = 950.0  # WARN above this mass per capsule
