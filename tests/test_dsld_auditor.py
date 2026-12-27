@@ -1,40 +1,59 @@
-
 from nutra_forensics.dsld.auditor import (
+    DETECTORS,
+    DETECTOR_META,
+    EFSA_UL_ADULT,
     audit_label,
     audit_labels,
     capsule_mass_per_capsule,
     detect_capsule_breach,
+    detect_descriptive_high_percent_dv,
+    detect_exceeds_efsa_ul,
+    detect_exceeds_us_ul,
     detect_extraction_ratio,
-    detect_mega_dose,
     detect_proprietary_blend,
+    detect_salt_weight_undisclosed,
+    mineral_pairs,
+    nutrient_daily_amounts,
+    stoichiometry_violations,
+    ul_exceedances,
     write_report,
 )
 
 
-def _label(rows, capsules_per_serving=2, state="Capsule"):
+def _label(rows, capsules_per_serving=2, state="Capsule", daily_servings=1):
     return {
         "id": 1,
         "physicalState": {"langualCodeDescription": state},
         "productType": {"langualCodeDescription": "Other Combinations"},
-        "servingSizes": [{"minQuantity": capsules_per_serving, "maxQuantity": capsules_per_serving, "unit": "Capsule(s)"}],
+        "servingSizes": [
+            {
+                "minQuantity": capsules_per_serving,
+                "maxQuantity": capsules_per_serving,
+                "minDailyServings": daily_servings,
+                "maxDailyServings": daily_servings,
+                "unit": "Capsule(s)",
+            }
+        ],
         "ingredientRows": rows,
     }
 
 
-def _row(name, mg=None, notes="", percent=None):
+def _row(name, mg=None, notes="", percent=None, unit="mg", forms=None, nested=None):
     quantity = []
     if mg is not None:
-        quantity = [{"quantity": mg, "unit": "mg", "dailyValueTargetGroup": ([{"percent": percent}] if percent is not None else [])}]
-    return {"name": name, "notes": notes, "quantity": quantity, "forms": []}
+        quantity = [{"quantity": mg, "unit": unit, "dailyValueTargetGroup": ([{"percent": percent}] if percent is not None else [])}]
+    return {"name": name, "notes": notes, "quantity": quantity, "forms": forms or [], "nestedRows": nested or []}
 
 
 def test_proprietary_blend_detected():
-    label = _label([_row("Proprietary Blend", 500)])
-    assert detect_proprietary_blend(label) is True
-    label2 = _label([_row("Botanical Blend")])
-    assert detect_proprietary_blend(label2) is True
-    label3 = _label([_row("Magnesium bisglycinate", 400)])
-    assert detect_proprietary_blend(label3) is False
+    assert detect_proprietary_blend(_label([_row("Proprietary Blend", 500)])) is True
+    assert detect_proprietary_blend(_label([_row("Botanical Blend")])) is True
+    assert detect_proprietary_blend(_label([_row("Magnesium bisglycinate", 400)])) is False
+
+
+def test_gram_unit_is_counted_as_mass():
+    # a blend whose mass is printed in grams is quantified, so it is no longer an undisclosed blend mass
+    assert detect_proprietary_blend(_label([_row("Herbal Blend", 5, unit="Gram(s)")])) is False
 
 
 def test_extraction_ratio_detected_without_titre():
@@ -43,21 +62,102 @@ def test_extraction_ratio_detected_without_titre():
     assert detect_extraction_ratio(_label([_row("Magnesium bisglycinate", 400)])) is False
 
 
-def test_capsule_capacity_breach():
+def test_capsule_capacity_breach_uses_the_760_mg_ceiling():
     heavy = _label([_row("Magnesium bisglycinate", 1200), _row("Vitamin C", 1200)], capsules_per_serving=2)
     assert capsule_mass_per_capsule(heavy) == 1200.0
     assert detect_capsule_breach(heavy) is True
-    normal = _label([_row("Magnesium bisglycinate", 800)], capsules_per_serving=2)
-    assert detect_capsule_breach(normal) is False
+    # 700 mg per capsule sits inside the size 00 standard window (522.5 to 760 mg)
+    assert detect_capsule_breach(_label([_row("Magnesium bisglycinate", 1400)], capsules_per_serving=2)) is False
     assert detect_capsule_breach(_label([_row("Magnesium", 2000)], state="Tablet or Pill")) is False
 
 
-def test_mega_dose_percent_dv():
-    assert detect_mega_dose(_label([_row("Vitamin B12", 1, percent=40000)])) is True
-    assert detect_mega_dose(_label([_row("Vitamin B12", 1, percent=100)])) is False
+def test_high_percent_dv_is_descriptive_only():
+    assert detect_descriptive_high_percent_dv(_label([_row("Vitamin B12", 1, unit="mcg", percent=40000)])) is True
+    assert DETECTOR_META["descriptive_high_percent_dv"]["role"] == "descriptive_only"
+    # a 40000% DV of vitamin B12 is not a toxicological exceedance: B12 has no upper level
+    assert detect_exceeds_efsa_ul(_label([_row("Vitamin B12", 1, unit="mcg", percent=40000)])) is False
+    source = open("src/nutra_forensics/dsld/auditor.py", encoding="utf-8").read()
+    assert "descriptive only" in source
+    assert "AP-M35" in source
 
 
-def test_audit_labels_aggregates_with_ci():
+def test_efsa_ul_exceedance_is_a_toxicological_indicator_not_a_percent():
+    label = _label([_row("Vitamin B6", 200, percent=14285)])
+    assert detect_exceeds_efsa_ul(label) is True
+    assert detect_exceeds_us_ul(label) is True
+    assert detect_descriptive_high_percent_dv(label) is True
+
+
+def test_transatlantic_gap_between_efsa_and_us_tables():
+    # 50 mg of vitamin B6: above the EFSA upper level (12 mg), below the US upper level (100 mg)
+    label = _label([_row("Vitamin B6", 50)])
+    assert detect_exceeds_efsa_ul(label) is True
+    assert detect_exceeds_us_ul(label) is False
+    # 30 mg of zinc: above EFSA (25 mg), below US (40 mg)
+    zinc = _label([_row("Zinc", 30)])
+    assert detect_exceeds_efsa_ul(zinc) is True
+    assert detect_exceeds_us_ul(zinc) is False
+
+
+def test_iu_conversion_for_vitamin_d():
+    # 4000 IU per day = 100 ug, exactly at the EFSA upper level; 5000 IU = 125 ug is above it
+    at_limit = _label([_row("Vitamin D", 4000, unit="IU")])
+    above = _label([_row("Vitamin D", 5000, unit="IU")])
+    assert nutrient_daily_amounts(at_limit)["vitamin_d"] == 100.0
+    assert detect_exceeds_efsa_ul(at_limit) is False
+    assert nutrient_daily_amounts(above)["vitamin_d"] == 125.0
+    assert detect_exceeds_efsa_ul(above) is True
+
+
+def test_daily_servings_multiplies_the_row_amount():
+    label = _label([_row("Zinc", 15)], daily_servings=2)
+    assert nutrient_daily_amounts(label)["zinc"] == 30.0
+    assert detect_exceeds_efsa_ul(label) is True
+    assert ul_exceedances(label, EFSA_UL_ADULT)["zinc"]["ul"] == 25.0
+
+
+def test_mineral_salt_weight_undisclosed():
+    assert detect_salt_weight_undisclosed(_label([_row("Magnesium", 100, forms=[{"name": "Magnesium Citrate"}])])) is True
+    with_nested_mass = _label(
+        [_row("Magnesium", 26, forms=[{"name": "Magnesium Glycinate"}], nested=[_row("Magnesium Glycinate", 200)])]
+    )
+    assert detect_salt_weight_undisclosed(with_nested_mass) is False
+    assert detect_salt_weight_undisclosed(_label([_row("Vitamin C", 500)])) is False
+
+
+def test_stoichiometry_breach_detects_an_impossible_ratio():
+    # calcium citrate at 300 mg cannot supply 118 mg of elemental calcium (21.08% at most)
+    label = _label([_row("Calcium", 118, nested=[_row("Calcium Citrate", 300)])])
+    pairs = mineral_pairs(label)
+    assert pairs and pairs[0]["salt"] == "calcium citrate"
+    violations = stoichiometry_violations(label)
+    assert violations and violations[0]["ceiling_percent"] == 21.08
+    assert "malate" not in violations[0]["salt"]
+
+
+def test_di_magnesium_malate_is_accepted_up_to_23_percent():
+    legitimate = _label([_row("Magnesium", 220, nested=[_row("Di-Magnesium Malate", 1000)])])
+    assert stoichiometry_violations(legitimate) == []
+    beyond = _label([_row("Magnesium", 260, nested=[_row("Di-Magnesium Malate", 1000)])])
+    assert stoichiometry_violations(beyond) != []
+
+
+def test_glycinate_ratio_within_the_rounding_margin():
+    # 26 mg elemental for 200 mg of magnesium glycinate = 13%, below 14.10% x 1.15
+    label = _label([_row("Magnesium", 26, nested=[_row("Magnesium Glycinate", 200)])])
+    assert stoichiometry_violations(label) == []
+
+
+def test_audit_label_fields():
+    audit = audit_label(_label([_row("Proprietary Blend", 500)]))
+    assert audit["label_id"] == 1
+    assert audit["ingredient_rows"] == 1
+    assert set(audit["flags"]) == set(DETECTORS)
+    assert len(DETECTORS) == 8
+    assert "efsa_exceedances" in audit and "us_exceedances" in audit
+
+
+def test_audit_labels_aggregates_with_ci_and_roles():
     labels = [
         _label([_row("Proprietary Blend", 500)]),
         _label([_row("Magnesium bisglycinate", 400)]),
@@ -66,29 +166,30 @@ def test_audit_labels_aggregates_with_ci():
     summary = audit_labels(labels)
     assert summary["n_labels"] == 3
     assert summary["overall"]["proprietary_blend"]["hits"] == 1
+    assert summary["overall"]["proprietary_blend"]["role"] == "violation_indicator"
+    assert summary["overall"]["descriptive_high_percent_dv"]["role"] == "descriptive_only"
     low, high = summary["overall"]["proprietary_blend"]["ci95"]
     assert 0.0 <= low < high <= 1.0
-
-
-def test_audit_label_fields():
-    audit = audit_label(_label([_row("Proprietary Blend", 500)]))
-    assert audit["label_id"] == 1
-    assert audit["ingredient_rows"] == 1
-    assert set(audit["flags"]) == {
-        "proprietary_blend",
-        "unstandardized_extraction_ratio",
-        "capsule_capacity_breach",
-        "mega_dose_percent_dv",
-    }
+    assert "efsa_ul_adult" in summary["toxicological_screen"]
+    assert "mineral_screen" in summary
 
 
 def test_write_report_json_and_markdown(tmp_path):
-    labels = [_label([_row("Proprietary Blend", 500)]), _label([_row("Magnesium bisglycinate", 400)])]
+    labels = [
+        _label([_row("Proprietary Blend", 500)]),
+        _label([_row("Vitamin B6", 200)]),
+        _label([_row("Magnesium", 100, forms=[{"name": "Magnesium Citrate"}])]),
+    ]
     summary = audit_labels(labels)
-    payload = write_report(summary, str(tmp_path), meta={"filters": {"strata": ["magnesium"]}, "capture": {"magnesium": {"retrieved": 2}}})
-    assert payload["n_labels"] == 2
+    payload = write_report(
+        summary, str(tmp_path), meta={"filters": {"strata": ["magnesium"]}, "capture": {"magnesium": {"retrieved": 3}}}
+    )
+    assert payload["n_labels"] == 3
     assert (tmp_path / "dsld_pilot_summary.json").exists()
     text = (tmp_path / "dsld_pilot_summary.md").read_text(encoding="utf-8")
-    assert "| Detector | Hits | Prevalence | Wilson 95% CI |" in text
-    assert "proprietary_blend" in text
+    assert "| Detector | Role | Spec | Hits | Prevalence | Wilson 95% CI |" in text
+    assert "descriptive_only" in text
+    assert "EFSA v11 tolerable upper intake level" in text
+    assert "US NAM/IOM upper level" in text
+    assert "Mineral stoichiometry" in text
     assert "brand" in payload["license_note"]

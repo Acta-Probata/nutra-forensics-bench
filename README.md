@@ -95,16 +95,46 @@ and a perturbed answer scores 0.0 for every record.
 ## NIH DSLD macro-audit
 
 `nfb audit-dsld` reads the public NIH Office of Dietary Supplements DSLD API v9 with an explicit
-User-Agent, a disk cache, a throttle and an exponential backoff, and applies four stated detectors:
+User-Agent, a disk cache, a polite throttle and exponential backoff, and applies eight stated
+detectors. Each carries an explicit role, so that a descriptive count is never read as a violation:
 
-- `proprietary_blend`: an ingredient row named as a blend, or a blend row without a quantified mass;
-- `unstandardized_extraction_ratio`: an `X:1` ratio with no quantified marker titre in the same row;
-- `capsule_capacity_breach`: a capsule label whose counted mass per capsule exceeds 950 mg;
-- `mega_dose_percent_dv`: an ingredient row at or above 1000% of the daily value.
+| Detector | Role | Spec | Rule |
+| --- | --- | --- | --- |
+| `proprietary_blend` | violation indicator | AP-M01 | a blend row named as such, or a blend without a quantified mass |
+| `unstandardized_extraction_ratio` | violation indicator | AP-M07 | an `X:1` ratio with no quantified marker titre |
+| `capsule_capacity_breach` | violation indicator | AP-M02 | capsule powder mass above 760 mg per capsule (size 00 at 0.80 g/mL) |
+| `descriptive_high_percent_dv` | descriptive only | AP-M35 | an ingredient at or above 1000% of the daily value |
+| `exceeds_efsa_ul_adult` | toxicological reference exceedance | AP-M35 | daily amount above the EFSA v11 adult upper level |
+| `exceeds_us_nams_ul_adult` | toxicological reference exceedance | AP-M35 | daily amount above the US NAM/IOM upper level |
+| `mineral_salt_weight_undisclosed` | documentary indicator | AP-M03 | a salt is named, the elemental amount is printed, the compound mass is not |
+| `mineral_stoichiometry_breach` | arithmetic breach | AP-M03, AP-M08 | compound and elemental mass both printed, ratio above the salt ceiling beyond 15% |
+
+A high percentage of the daily value is not a safety finding: vitamin B12 has no upper level and
+1000% of vitamin D3 stays below the EFSA upper level. The report therefore separates the descriptive
+indicator from the toxicological one, and compares the daily amount of vitamin B6, zinc, vitamin D3,
+selenium, iron, folate and magnesium with the EFSA v11 adult upper levels (12 mg, 25 mg, 100 ug,
+255 ug, 40 mg, 1000 ug, 250 mg) and with the US NAM/IOM upper levels (100 mg, 40 mg, 100 ug, 400 ug,
+45 mg, 1000 ug, 350 mg) to show the transatlantic gap. IU values are converted (vitamin D3: 40 IU per
+ug) and a row amount is multiplied by the labelled daily servings before comparison.
+
+The mineral screen answers two separate questions: how often a label names a magnesian or zinc salt
+without disclosing the mass of the compound (stoichiometry cannot be checked by the reader), and how
+often a disclosed pair is arithmetically impossible. Di-magnesium malate is accepted up to 23%
+magnesium and never flagged.
 
 The output is strictly aggregated: counts, prevalences, Wilson 95% intervals, capture date and the
 exact queries. No brand and no product is named. The pilot in `reports/` covers five strata
-(magnesium, multivitamin, longevity NAD precursors, greens powders, mushroom extracts).
+(magnesium, multivitamin, longevity NAD precursors, greens powders, mushroom extracts): 499 unique
+labels, because one label answers two of the five queries.
+
+### Bulk archive and runtime
+
+The NIH ODS bulk download page (`https://dsld.od.nih.gov/download`) is a client-side application:
+the static paths tested (`/dsld/data/DSLD.zip`, `/dsld/data/`) return the application shell with a
+`text/html` content type, so no archive URL can be resolved without a browser session. The
+reproducible path stays the v9 API, with the disk cache in `data/dsld_cache/`. `nfb audit-dsld`
+accepts `--workers N` (default 4) to parallelise label fetches inside the shared throttle; a warm
+cache re-analyses 500 labels in about half a second with zero network request.
 
 ## Constants alignment
 

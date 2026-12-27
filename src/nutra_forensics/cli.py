@@ -145,16 +145,20 @@ def cmd_audit_dsld(args):
         try:
             ids = client.label_ids(stratum["query"], limit=per_stratum)
             stratum_labels = []
-            for label_id in ids:
-                try:
-                    stratum_labels.append(client.label(label_id))
-                except DsldUnavailable as error:
-                    capture.setdefault("errors", []).append({"label_id": label_id, "error": str(error)})
+            for label_id, payload, error in client.fetch_labels(ids, workers=args.workers):
+                if error is not None:
+                    capture.setdefault("errors", []).append({"label_id": label_id, "error": error})
+                elif payload is not None:
+                    stratum_labels.append(payload)
             labels.extend(stratum_labels)
             strata_map[stratum["id"]] = [label["id"] for label in stratum_labels]
             capture[stratum["id"]] = {"query": stratum["query"], "requested": per_stratum, "retrieved": len(stratum_labels)}
         except DsldUnavailable as error:
             capture[stratum["id"]] = {"query": stratum["query"], "requested": per_stratum, "retrieved": 0, "error": str(error), "status": error.status}
+    unique = {}
+    for label in labels:
+        unique.setdefault(label.get("id"), label)
+    labels = list(unique.values())
     audits = [audit_label(label) for label in labels]
     summary = summarise(audits, {key: [a for a in audits if a["label_id"] in set(ids)] for key, ids in strata_map.items()})
     payload = write_report(
@@ -204,6 +208,7 @@ def build_parser():
     aud.add_argument("--target-n", type=int, default=500)
     aud.add_argument("--per-stratum", type=int, default=None)
     aud.add_argument("--cache-dir", default="data/dsld_cache")
+    aud.add_argument("--workers", type=int, default=4, help="parallel label fetches within the polite throttle")
     aud.add_argument("--out", default="reports")
     aud.set_defaults(func=cmd_audit_dsld)
 

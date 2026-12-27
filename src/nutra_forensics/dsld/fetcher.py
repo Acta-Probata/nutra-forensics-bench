@@ -99,6 +99,27 @@ class DsldClient:
         self._write_cache(cache_path, payload)
         return payload
 
+    def fetch_labels(self, label_ids, workers: int = 4):
+        """Fetch labels with a small thread pool; yields (id, payload, error) in input order.
+
+        The shared throttle keeps the request rate polite; the disk cache makes a resumed run free.
+        """
+        from concurrent.futures import ThreadPoolExecutor
+
+        def one(label_id):
+            try:
+                return label_id, self.label(label_id), None
+            except DsldUnavailable as error:  # pragma: no cover - network path
+                return label_id, None, str(error)
+
+        if workers <= 1:
+            for label_id in label_ids:
+                yield one(label_id)
+            return
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for result in pool.map(one, label_ids):
+                yield result
+
     def label_ids(self, query: str, limit: int = 100, page_size: int = 100):
         """Collect unique label ids for a query, paging until ``limit`` ids are reached."""
         ids = []
