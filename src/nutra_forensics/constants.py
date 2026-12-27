@@ -208,9 +208,11 @@ NRV = {
 
 NATIONAL_LIMITS = {
     "fr": {
-        "label": "France (DGCCRF/DGAL administrative benchmark)",
+        "label": "France (DGCCRF sanitary recommendations CA_Internet_RS_Nutriments.pdf; the Arrêté du 9 mai 2006 is partially annulled by Conseil d'État n° 295235 of 27 April 2011)",
         "binding": False,
-        "values": {"vitamin_c": 1000.0, "vitamin_d": 50.0, "vitamin_k": 25.0, "vitamin_b6": 12.5, "folate": 500.0, "vitamin_a": 1000.0, "zinc": 15.0, "magnesium": 360.0, "selenium": 150.0, "iron": 14.0},
+        "values": {"vitamin_c": 1000.0, "vitamin_d": 50.0, "vitamin_k": None, "vitamin_b6": 12.5, "folate": 500.0, "vitamin_a": 1000.0, "zinc": 15.0, "magnesium": 360.0, "selenium": 150.0, "iron": 14.0},
+        "quantum_satis": ["vitamin_k"],  # Group A low risk, mandatory advice on anticoagulant therapy
+        "notes": "Vitamin K is quantum satis (Group A); the 25 ug ceiling of the 2006 order was annulled in 2011. B6 at 12.5 mg is superseded by the EFSA upper level of 12 mg (2023).",
     },
     "de": {
         "label": "Germany (BfR 006/2024 scientific recommendation)",
