@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 import os
@@ -176,6 +177,37 @@ def cmd_audit_dsld(args):
     return 0 if payload["n_labels"] > 0 else 2
 
 
+def cmd_census_dsld(args):
+    from .dsld.auditor import archive_readme_datetime, archive_sha256, census_archive, write_census_report
+    import zipfile
+
+    archive = zipfile.ZipFile(args.bulk_zip)
+    meta = {
+        "file": os.path.basename(args.bulk_zip),
+        "bytes": os.path.getsize(args.bulk_zip),
+        "sha256": archive_sha256(args.bulk_zip),
+        "json_members": len([name for name in archive.namelist() if name.endswith(".json")]),
+        "readme_download_datetime": archive_readme_datetime(archive),
+        "downloaded_at_utc": dt.datetime.fromtimestamp(os.path.getmtime(args.bulk_zip), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    census = census_archive(args.bulk_zip, workers=args.workers, progress=lambda message: print("[census]", message, flush=True))
+    payload = write_census_report(census, args.out, meta, stem=args.report_stem)
+    print(
+        json.dumps(
+            {
+                "n_labels_read": payload["n_labels_read"],
+                "n_on_market": payload["n_on_market"],
+                "n_off_market": payload["n_off_market"],
+                "n_duplicate_ids_skipped": payload["n_duplicate_ids_skipped"],
+                "on_market_n": payload["cohorts"]["on_market_only"]["n_labels"],
+                "all_n": payload["cohorts"]["all_archived_labels"]["n_labels"],
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
 def cmd_eval(args):
     from .eval.runner import evaluate_pairs, evaluate_tasks, get_model
 
@@ -221,6 +253,13 @@ def build_parser():
     aud.add_argument("--bulk-zip", default=None, help="official DSLD full-database JSON archive, read label by label without network")
     aud.add_argument("--min-interval", type=float, default=0.35, help="seconds between two API requests (politeness / rate limit)")
     aud.set_defaults(func=cmd_audit_dsld)
+
+    cen = sub.add_parser("census-dsld", help="census of the official DSLD full-database archive, split on the offMarket flag")
+    cen.add_argument("--bulk-zip", required=True, help="official DSLD full-database JSON archive")
+    cen.add_argument("--workers", type=int, default=4)
+    cen.add_argument("--out", default="reports")
+    cen.add_argument("--report-stem", default="dsld_full_census")
+    cen.set_defaults(func=cmd_census_dsld)
 
     ev = sub.add_parser("eval", help="evaluate a model on a dataset")
     ev.add_argument("--dataset", required=True)

@@ -33,9 +33,12 @@ Aggregated statistics only: no brand and no product is named in the report.
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import os
 import re
+import threading
+import zipfile
 from typing import Any, Iterable, Sequence
 
 from ..metrics import wilson_ci_95
@@ -342,9 +345,17 @@ def detect_extraction_ratio(label: dict) -> bool:
     return False
 
 
+# Rows that describe the food matrix (macronutrients) rather than the capsule fill: a powder label
+# mis-declared as Capsule prints Protein 9.8 g or Total Carbohydrates 80 g, which are not shell content.
+NON_FILL_CATEGORIES = {"protein", "fat", "sugar", "sugars", "carbohydrate", "carbohydrates", "energy"}
+NON_FILL_NAME = re.compile(r"^(calories|energy|protein|total fat|total carbohydrate|total carbohydrates|total sugars?|dietary fiber|fiber)\b")
+
+
 def capsule_mass_per_capsule(label: dict):
     """Mass per unit of a two-piece hard capsule. Softgels and liquids are excluded: the AP-M02 fill
-    window describes a hard shell, not a soft gelatin or starch shell."""
+    window describes a hard shell, not a soft gelatin or starch shell. A label whose serving unit is
+    not a capsule (Gram(s), Packet(s), Tablet(s)) is not a capsule product, whatever its physical
+    state says, so it is excluded as well."""
     state = ((label.get("physicalState") or {}).get("langualCodeDescription") or "").lower()
     if "capsule" not in state or "softgel" in state:
         return None
@@ -352,13 +363,18 @@ def capsule_mass_per_capsule(label: dict):
     capsules_per_serving = None
     if servings and isinstance(servings[0], dict):
         unit = str(servings[0].get("unit") or "").lower()
-        if "softgel" in unit or "liquid" in unit:
+        if "capsule" not in unit or "softgel" in unit:
             return None
         capsules_per_serving = servings[0].get("minQuantity") or servings[0].get("maxQuantity")
     if not capsules_per_serving:
         return None
     total = 0.0
     for row in _rows(label):
+        category = str(row.get("category") or "").strip().lower()
+        if category in NON_FILL_CATEGORIES:
+            continue
+        if NON_FILL_NAME.match(_name(row)):
+            continue
         mass = _row_mass_mg(row)
         if mass:
             total += mass
@@ -600,6 +616,225 @@ def write_report(summary: dict, out_dir: str, meta: dict | None = None, stem: st
         "is not a safety finding (AP-M35). The toxicological indicators compare daily amounts with adult upper levels."
     )
     lines.append("Aggregated statistics only: no brand and no product is named. The detectors are stated rules, not judgments.")
+    with open(os.path.join(out_dir, f"{stem}.md"), "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+    return payload
+
+# ---------------------------------------------------------------------------
+# Full-archive census (DSLD-full-database-JSON.zip, zero network call)
+# ---------------------------------------------------------------------------
+
+def is_off_market(label: dict) -> bool:
+    """Read the official NIH offMarket flag: 1 or true means the label is archived, not active."""
+    value = label.get("offMarket")
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return int(value) != 0
+    if isinstance(value, str):
+        return value.strip().lower() not in ("", "0", "false")
+    return False
+
+
+def _product_type(label: dict) -> str:
+    text = ((label.get("productType") or {}).get("langualCodeDescription") or "").strip()
+    return text or "Unspecified"
+
+
+def archive_sha256(path: str) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def archive_readme_datetime(archive: zipfile.ZipFile) -> str | None:
+    """The ReadMe.csv shipped inside the archive states the download timestamp of the release."""
+    try:
+        raw = archive.read("DSLD-full-database-JSON/ReadMe.csv").decode("utf-8", "replace")
+    except KeyError:
+        return None
+    for line in raw.splitlines():
+        if line.lower().startswith("date of download"):
+            return line.split(",", 1)[1].strip() if "," in line else None
+    return None
+
+
+def census_archive(bulk_zip: str, workers: int = 4, progress=None) -> dict:
+    """Audit every label of the official full-database archive and split it on the NIH offMarket flag.
+
+    Returns two cohorts: ``on_market_only`` (offMarket == 0) and ``all_archived_labels`` (every unique
+    label id of the archive). Duplicate ids, if any, are counted once (first occurrence wins). The
+    archive is read in blocks by a small pool (each reader thread opens its own ZipFile handle) and only
+    the audit summary of each label is kept in memory: the raw label JSON is discarded at once.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    listing = zipfile.ZipFile(bulk_zip)
+    members = [name for name in listing.namelist() if name.endswith(".json") and not name.endswith("/")]
+    listing.close()
+    local = threading.local()
+
+    def handle() -> zipfile.ZipFile:
+        if getattr(local, "zip", None) is None:
+            local.zip = zipfile.ZipFile(bulk_zip)
+        return local.zip
+
+    def work(name: str):
+        try:
+            payload = json.loads(handle().read(name).decode("utf-8"))
+        except (ValueError, KeyError, UnicodeDecodeError, zipfile.BadZipFile):
+            return None
+        return payload if isinstance(payload, dict) else None
+
+    audits_by_id: dict[str, dict] = {}
+    meta_by_id: dict[str, tuple[bool, str]] = {}
+    duplicates = 0
+    block = 2000
+    pool = ThreadPoolExecutor(max_workers=max(1, workers))
+    try:
+        for offset in range(0, len(members), block):
+            chunk = members[offset:offset + block]
+            for payload in pool.map(work, chunk):
+                if payload is None:
+                    continue
+                key = str(payload.get("id") or "")
+                if not key or key in audits_by_id:
+                    duplicates += key in audits_by_id
+                    continue
+                meta_by_id[key] = (is_off_market(payload), _product_type(payload))
+                audits_by_id[key] = audit_label(payload)
+                payload = None
+            if progress and offset and offset % 50000 == 0:
+                progress(f"{offset}/{len(members)} members read, {len(audits_by_id)} unique labels")
+    finally:
+        pool.shutdown(wait=True)
+    if progress:
+        progress(f"{len(members)} members read, {len(audits_by_id)} unique labels")
+
+    on_market_ids = [key for key, (off, _type) in meta_by_id.items() if not off]
+    off_market_ids = [key for key, (off, _type) in meta_by_id.items() if off]
+    categories: dict[str, list[dict]] = {}
+    for key in on_market_ids:
+        categories.setdefault(meta_by_id[key][1], []).append(audits_by_id[key])
+
+    all_audits = list(audits_by_id.values())
+    on_market_audits = [audits_by_id[key] for key in on_market_ids]
+    return {
+        "n_archive_members": len(members),
+        "n_labels_read": len(audits_by_id),
+        "n_duplicate_ids_skipped": duplicates,
+        "n_on_market": len(on_market_ids),
+        "n_off_market": len(off_market_ids),
+        "cohorts": {
+            "on_market_only": summarise(on_market_audits, categories),
+            "all_archived_labels": summarise(all_audits),
+        },
+        "category_definition": "DSLD productType.langualCodeDescription; one label belongs to exactly one type.",
+    }
+
+
+def write_census_report(census: dict, out_dir: str, archive_meta: dict, stem: str = "dsld_full_census"):
+    """Write the two-cohort census as JSON and Markdown (aggregated counts only)."""
+    os.makedirs(out_dir, exist_ok=True)
+    payload = {
+        "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "NIH Office of Dietary Supplements — Dietary Supplement Label Database (DSLD) full-database JSON archive",
+        "source_url": "https://api.ods.od.nih.gov/dsld/s3/data/DSLD-full-database-JSON.zip",
+        "license_note": "Public domain data published by NIH ODS (CC0); aggregated statistics only, no brand named.",
+        "archive": archive_meta,
+        "cohort_definition": {
+            "on_market_only": "official NIH offMarket flag equal to 0 (label active on the market)",
+            "all_archived_labels": "every unique label id of the archive, active and archived",
+        },
+        **census,
+    }
+    with open(os.path.join(out_dir, f"{stem}.json"), "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, indent=2)
+
+    def pct(entry):
+        return "n/a" if entry is None or entry.get("prevalence") is None else f"{entry['prevalence'] * 100:.2f}%"
+
+    def ci(entry):
+        if entry is None or entry.get("prevalence") is None:
+            return "n/a"
+        return f"{entry['ci95'][0] * 100:.2f}% to {entry['ci95'][1] * 100:.2f}%"
+
+    lines = [
+        "# NIH DSLD — full-archive census (on-market vs archived)",
+        "",
+        f"Generated: {payload['generated_at']}",
+        f"Archive: `{archive_meta.get('file')}` — {archive_meta.get('bytes', 0):,} bytes, sha256 `{archive_meta.get('sha256')}`,",
+        f"release download timestamp inside the archive: {archive_meta.get('readme_download_datetime')}; {archive_meta.get('json_members', 0):,} JSON members.",
+        f"Labels read: {payload['n_labels_read']:,} unique ids ({payload['n_duplicate_ids_skipped']} duplicate member ids skipped).",
+        f"On-market (offMarket = 0): {payload['n_on_market']:,} labels. Archived (offMarket = 1): {payload['n_off_market']:,} labels.",
+        "",
+        "Cohorts: the primary cohort keeps active labels only (official NIH offMarket flag = 0); the second keeps every",
+        "unique label of the archive. Prevalences carry Wilson 95% intervals. Aggregated statistics only: no brand,",
+        "no product is named, and a detector is a stated rule, not a judgment.",
+        "",
+    ]
+    names = {
+        "proprietary_blend": "proprietary_blend",
+        "unstandardized_extraction_ratio": "unstandardized_extraction_ratio",
+        "descriptive_exceeds_size_00_standard_cap": "descriptive_exceeds_size_00_standard_cap",
+        "hard_capsule_physical_breach": "hard_capsule_physical_breach",
+        "descriptive_high_percent_dv": "descriptive_high_percent_dv",
+        "exceeds_efsa_ul_adult": "exceeds_efsa_ul_adult",
+        "exceeds_us_nams_ul_adult": "exceeds_us_nams_ul_adult",
+        "mineral_salt_weight_undisclosed": "mineral_salt_weight_undisclosed",
+        "mineral_stoichiometry_breach": "mineral_stoichiometry_breach",
+    }
+    cohorts = payload["cohorts"]
+    for key, title in (("on_market_only", "Primary cohort — on-market only"), ("all_archived_labels", "Full archive — all labels")):
+        block = cohorts[key]
+        lines += [f"## {title}", "", f"N = {block['n_labels']:,} labels.", "",
+                  "| Detector | Role | Hits | Prevalence | Wilson 95% CI |", "| --- | --- | --- | --- | --- |"]
+        for name, label in names.items():
+            entry = block["overall"][name]
+            lines.append(f"| {label} | {entry['role']} | {entry['hits']} | {pct(entry)} | {ci(entry)} |")
+        lines.append("")
+        toxic = block["toxicological_screen"]
+        lines += ["Upper-level screen (adults):", "",
+                  "| Reference | Labels exceeding | Prevalence | Wilson 95% CI |", "| --- | --- | --- | --- |"]
+        for label, field in (("EFSA v11 tolerable upper intake level", "efsa_ul_adult"), ("US NAM/IOM upper level", "us_nams_ul_adult")):
+            entry = toxic[field]["labels_exceeding"]
+            lines.append(f"| {label} | {entry['hits']} | {pct(entry)} | {ci(entry)} |")
+        lines += ["", "| Nutrient | EFSA hits | EFSA prevalence (Wilson 95% CI) | US hits | US prevalence (Wilson 95% CI) |",
+                  "| --- | --- | --- | --- | --- |"]
+        for nutrient in EFSA_UL_ADULT:
+            efsa = toxic["efsa_ul_adult"]["by_nutrient"].get(nutrient)
+            us = toxic["us_nams_ul_adult"]["by_nutrient"].get(nutrient)
+            if efsa or us:
+                lines.append(
+                    f"| {nutrient} | {efsa['hits'] if efsa else 0} | {pct(efsa)} ({ci(efsa)}) | {us['hits'] if us else 0} | {pct(us)} ({ci(us)}) |"
+                )
+        minerals = block["mineral_screen"]
+        lines += ["", f"Mineral stoichiometry: {minerals['labels_with_disclosed_salt_pair']} labels disclose a salt mass with the "
+                  f"elemental mass; {minerals['labels_with_stoichiometry_breach']} labels show an arithmetic breach beyond the rounding margin.", ""]
+
+    on_market = cohorts["on_market_only"]
+    lines += ["## On-market cohorts by product type (top 8 by size)", "",
+              "| Product type | N | proprietary_blend | hard_capsule_physical_breach | exceeds_efsa_ul_adult | mineral_salt_weight_undisclosed |",
+              "| --- | --- | --- | --- | --- | --- |"]
+    strata = on_market.get("by_stratum", {})
+    for name, entry in sorted(strata.items(), key=lambda item: -item[1]["n"])[:8]:
+        def cell(detector):
+            value = entry[detector]
+            return "n/a" if value["prevalence"] is None else f"{value['prevalence'] * 100:.1f}%"
+        lines.append(
+            f"| {name} | {entry['n']} | {cell('proprietary_blend')} | {cell('hard_capsule_physical_breach')} | "
+            f"{cell('exceeds_efsa_ul_adult')} | {cell('mineral_salt_weight_undisclosed')} |"
+        )
+    lines += [
+        "",
+        "descriptive_high_percent_dv is descriptive only and is not a violation (AP-M35); the toxicological indicators compare",
+        "daily amounts with adult upper levels. The capsule pair separates the descriptive size 00 cap (760 mg) from the physical",
+        "ceiling of a size 000 capsule (1370 mg). Labels whose serving unit is not a capsule (Gram(s), Packet(s)) and macronutrient",
+        "rows are excluded from the capsule fill count.",
+        "",
+    ]
     with open(os.path.join(out_dir, f"{stem}.md"), "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
     return payload

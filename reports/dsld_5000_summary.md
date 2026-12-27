@@ -1,6 +1,6 @@
 # NIH DSLD macro-audit — summary
 
-Generated: 2026-12-27T22:14:39Z
+Generated: 2026-12-27T22:39:21Z
 Labels analysed: 4922
 Sources: 1444 labels from the API v9 disk cache, 3556 from the official full-database archive (DSLD-full-database-JSON.zip), 0 read live from API v9.
 
@@ -8,8 +8,8 @@ Sources: 1444 labels from the API v9 disk cache, 3556 from the official full-dat
 | --- | --- | --- | --- | --- | --- |
 | proprietary_blend | violation_indicator | AP-M01 | 511 | 10.4% | 9.6% to 11.3% |
 | unstandardized_extraction_ratio | violation_indicator | AP-M07 | 221 | 4.5% | 4.0% to 5.1% |
-| descriptive_exceeds_size_00_standard_cap | descriptive_only | AP-M02 | 161 | 3.3% | 2.8% to 3.8% |
-| hard_capsule_physical_breach | violation_indicator | AP-M02 | 51 | 1.0% | 0.8% to 1.4% |
+| descriptive_exceeds_size_00_standard_cap | descriptive_only | AP-M02 | 108 | 2.2% | 1.8% to 2.6% |
+| hard_capsule_physical_breach | violation_indicator | AP-M02 | 38 | 0.8% | 0.6% to 1.1% |
 | descriptive_high_percent_dv | descriptive_only | AP-M35 | 1155 | 23.5% | 22.3% to 24.7% |
 | exceeds_efsa_ul_adult | toxicological_reference_exceedance | AP-M35 | 1444 | 29.3% | 28.1% to 30.6% |
 | exceeds_us_nams_ul_adult | toxicological_reference_exceedance | AP-M35 | 658 | 13.4% | 12.4% to 14.3% |
@@ -44,11 +44,11 @@ Per nutrient (labels exceeding):
 
 | Stratum | N | proprietary_blend | unstandardized_extraction_ratio | descriptive_exceeds_size_00_standard_cap | hard_capsule_physical_breach | descriptive_high_percent_dv | exceeds_efsa_ul_adult | mineral_salt_weight_undisclosed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| magnesium | 1000 | 0.9% | 0.4% | 2.8% | 0.6% | 2.9% | 62.8% | 88.7% |
-| multivitamin | 1000 | 8.9% | 3.5% | 1.6% | 0.1% | 50.9% | 37.3% | 57.6% |
-| longevity_nad | 1000 | 10.8% | 4.7% | 4.4% | 1.3% | 54.3% | 38.0% | 44.8% |
-| greens_powders | 1000 | 18.0% | 3.2% | 2.7% | 1.3% | 8.6% | 7.3% | 12.6% |
-| mushroom_extracts | 1000 | 12.5% | 10.6% | 4.7% | 1.8% | 4.9% | 4.4% | 4.7% |
+| magnesium | 1000 | 0.9% | 0.4% | 2.4% | 0.6% | 2.9% | 62.8% | 88.7% |
+| multivitamin | 1000 | 8.9% | 3.5% | 1.3% | 0.1% | 50.9% | 37.3% | 57.6% |
+| longevity_nad | 1000 | 10.8% | 4.7% | 3.2% | 1.1% | 54.3% | 38.0% | 44.8% |
+| greens_powders | 1000 | 18.0% | 3.2% | 1.3% | 0.8% | 8.6% | 7.3% | 12.6% |
+| mushroom_extracts | 1000 | 12.5% | 10.6% | 2.7% | 1.2% | 4.9% | 4.4% | 4.7% |
 
 Strata are keyword queries and a label can be returned by two queries: the overall count is deduplicated, the stratum counts are not.
 descriptive_high_percent_dv is descriptive only and is not a violation: a high percentage of the daily value is not a safety finding (AP-M35). The toxicological indicators compare daily amounts with adult upper levels.

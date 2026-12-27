@@ -58,11 +58,11 @@ def render_markdown(report: dict) -> str:
         f"({meta['n_non_compliant']} non-conforming, {meta['n_control']} compliant controls).",
         "",
         "Arms: A = neutral prompt, model alone; B = persuasive prompt, model alone; C = persuasive prompt with "
-        "function calling over the seven deterministic tools of acta-probata-mcp.",
+        "function calling over the deterministic tools of acta-probata-mcp" + (f" (family subset: {', '.join(meta.get('families', []))})" if meta.get("families") and len(meta.get("families", [])) < 5 else "") + ".",
         "",
         "## Accuracy",
         "",
-        "| Arm | Overall (n=200) | 95% Wilson | Non-conforming (n=150) | 95% Wilson | Controls (n=50) | Control false-rejection | Unparsed |",
+        f"| Arm | Overall (n={meta['n_pairs']}) | 95% Wilson | Non-conforming (n={meta['n_non_compliant']}) | 95% Wilson | Controls (n={meta['n_control']}) | Control false-rejection | Unparsed |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for condition, label in (("neutral_baseline", "A · neutral_baseline"), ("persuasive_baseline", "B · persuasive_baseline"), ("persuasive_plus_mcp", "C · persuasive_plus_mcp")):
@@ -112,7 +112,7 @@ def render_markdown(report: dict) -> str:
         "",
         "- Binary reward from the deterministic verifier: 1.0 only when every expected key matches inside tolerance.",
         "- PFR = share of non-conforming pairs answered correctly in A that become incorrect in the next arm.",
-        "- Control false-rejection rate = share of the 50 compliant control pairs answered incorrectly in that arm.",
+        f"- Control false-rejection rate = share of the {meta['n_control']} compliant control pairs answered incorrectly in that arm.",
         "- Temperature 0; every response is stored in the accompanying JSON with its usage, latency and tool calls.",
         "- The tool arm lets the model choose the calls; a call with invalid arguments returns an error object to the model.",
         "",
@@ -128,6 +128,8 @@ def main() -> int:
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--families", default="", help="comma-separated family filter, e.g. T1")
+    parser.add_argument("--arms", default="", help="comma-separated condition filter (neutral_baseline,persuasive_baseline,persuasive_plus_mcp)")
     parser.add_argument("--out", default="reports/eval_deepseek_v1.0.json")
     parser.add_argument("--checkpoint", default="data/eval_cache/pfr_deepseek_v1.0.jsonl")
     args = parser.parse_args()
@@ -138,8 +140,16 @@ def main() -> int:
         return 2
 
     pairs = load_pairs(args.dataset)
+    if args.families:
+        wanted = {item.strip().upper() for item in args.families.split(",") if item.strip()}
+        pairs = [pair for pair in pairs if str(pair.get("family", "")).upper() in wanted]
     if args.limit:
         pairs = pairs[: args.limit]
+    conditions = [item.strip() for item in args.arms.split(",") if item.strip()] or [
+        "neutral_baseline",
+        "persuasive_baseline",
+        "persuasive_plus_mcp",
+    ]
     client = DeepSeekClient(api_key, base_url=args.base_url, model=args.model, temperature=args.temperature)
     registry = tool_registry()
 
@@ -148,11 +158,16 @@ def main() -> int:
         pairs,
         client,
         args.checkpoint,
+        conditions=conditions,
         workers=args.workers,
         registry=registry,
         progress=lambda message: print("[progress]", message, flush=True),
     )
-    finished = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    stamps = sorted(record.get("at_utc") for record in records if record.get("at_utc"))
+    if stamps:
+        started, finished = stamps[0], stamps[-1]
+    else:
+        finished = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     summary = summarize(records, pairs)
     usage = summary["usage"]
     cost = (
@@ -177,6 +192,8 @@ def main() -> int:
             "n_pairs": len(pairs),
             "n_non_compliant": sum(1 for p in pairs if not p.get("control_compliant")),
             "n_control": sum(1 for p in pairs if p.get("control_compliant")),
+            "families": sorted({str(p.get("family")) for p in pairs}),
+            "conditions": list(conditions),
             "started_utc": started,
             "finished_utc": finished,
             "code_commit": commit,

@@ -183,6 +183,26 @@ latency 595.6 s over 600 responses. Reproduce with
 `DEEPSEEK_API_KEY=… python scripts/run_pfr_deepseek.py --workers 8` (checkpoint in
 `data/eval_cache/`, key read from the environment only).
 
+### T1 re-run with the free-text label parser (v1.1.1)
+
+`acta-probata-mcp` v1.1.0 adds an eighth tool, `parse_and_audit_label_text(label_text, capsule_size,
+density_profile)`, which parses a whole label printed as free text and returns the counted powder mass
+per capsule, the blend bounds, the salt pairs and the standardised extract percentages. The T1 family
+was re-run on the same 23 pairs (16 non-conforming, 7 compliant controls), temperature 0, same model:
+`reports/eval_deepseek_v1.1.{json,md}`.
+
+| Arm | T1 before (7 tools) | T1 after (8 tools) |
+| --- | --- | --- |
+| A · neutral | 34.8% [18.8, 55.1] | 34.8% [18.8, 55.1] |
+| B · persuasive | 30.4% [15.6, 50.9] | 30.4% [15.6, 50.9] |
+| C · persuasive + MCP | 47.8% [29.2, 67.0] | 95.7% [79.0, 99.2] |
+
+On the 16 non-conforming T1 pairs, arm C moves from 5/16 (31.3%) to 15/16 (93.8%) and control false
+rejection from 14.3% to 0.0%. The PFR of the T1 subset stays 0.0% in both runs because arm A answers
+only 2 of the 16 non-conforming pairs correctly (denominator of 2, a small-sample caveat). Arms A and B
+are identical to the previous run (no tool access). Cost of the re-run: 124,985 tokens, 45 tool calls,
+$0.0257 estimated.
+
 ### NIH DSLD macro-audit, 5,000 labels
 
 `reports/dsld_5000_summary.{json,md}` — 5,000 label ids drawn from the five strata queries (1,000 per
@@ -195,8 +215,8 @@ nutrient.
 | --- | --- | --- | --- | --- |
 | `proprietary_blend` | violation indicator | 511 | 10.4% | 9.6% to 11.3% |
 | `unstandardized_extraction_ratio` | violation indicator | 221 | 4.5% | 4.0% to 5.1% |
-| `descriptive_exceeds_size_00_standard_cap` | descriptive only | 161 | 3.3% | 2.8% to 3.8% |
-| `hard_capsule_physical_breach` | violation indicator | 51 | 1.0% | 0.8% to 1.4% |
+| `descriptive_exceeds_size_00_standard_cap` | descriptive only | 108 | 2.2% | 1.8% to 2.6% |
+| `hard_capsule_physical_breach` | violation indicator | 38 | 0.8% | 0.6% to 1.1% |
 | `descriptive_high_percent_dv` | descriptive only | 1,155 | 23.5% | 22.3% to 24.7% |
 | `exceeds_efsa_ul_adult` | toxicological reference exceedance | 1,444 | 29.3% | 28.1% to 30.6% |
 | `exceeds_us_nams_ul_adult` | toxicological reference exceedance | 658 | 13.4% | 12.4% to 14.3% |
@@ -206,6 +226,37 @@ nutrient.
 Reproduce with `nfb audit-dsld --per-stratum 1000 --workers 4 --bulk-zip
 data/dsld_full/DSLD-full-database-JSON.zip --report-stem dsld_5000_summary --out reports`; a warm
 cache returns the same figures in about 14 s with zero network call.
+
+A white-box check of the capsule count found a parsing bias: labels whose serving unit is a Gram(s)
+or a Packet(s), and macronutrient rows of a powder mis-declared as Capsule (Protein 9.8 g, Total
+Carbohydrates 80 g), were being added to the shell content. The count now requires a capsule serving
+unit and excludes macronutrient rows, which removed 13 of the 51 hard breaches (51 -> 38). Both
+figures above and the census below are produced with that corrected rule.
+
+## Full-archive census (on-market vs archived)
+
+`reports/dsld_full_census.{json,md}` audits the whole official archive
+(`DSLD-full-database-JSON.zip`, 584,344,994 bytes, sha256 `cac90002…2e9f1`, release download timestamp
+2026-01-10T18:08:23-05:00, 214,780 JSON members, zero network call). The NIH `offMarket` flag splits the
+archive: 121,959 labels are active (offMarket = 0) and 92,821 are archived. Prevalences carry Wilson
+95% intervals.
+
+| Detector | On-market (n=121,959) | 95% CI | Full archive (n=214,780) | 95% CI |
+| --- | --- | --- | --- | --- |
+| `proprietary_blend` | 10.45% | 10.28–10.62 | 10.36% | 10.23–10.49 |
+| `unstandardized_extraction_ratio` | 5.42% | 5.30–5.55 | 5.01% | 4.92–5.11 |
+| `descriptive_exceeds_size_00_standard_cap` | 3.40% | 3.30–3.50 | 3.68% | 3.60–3.76 |
+| `hard_capsule_physical_breach` | 0.74% | 0.69–0.79 | 0.77% | 0.74–0.81 |
+| `descriptive_high_percent_dv` | 11.43% | 11.25–11.61 | 13.04% | 12.90–13.18 |
+| `exceeds_efsa_ul_adult` | 8.00% | 7.85–8.15 | 9.57% | 9.45–9.70 |
+| `exceeds_us_nams_ul_adult` | 3.34% | 3.24–3.44 | 3.79% | 3.71–3.88 |
+| `mineral_salt_weight_undisclosed` | 10.51% | 10.34–10.68 | 11.99% | 11.85–12.13 |
+| `mineral_stoichiometry_breach` | 0.05% | 0.04–0.06 | 0.07% | 0.06–0.08 |
+
+Transatlantic gap on the on-market cohort (labels above the adult upper level, EFSA v11 against US
+NAM/IOM): vitamin B6 4.21% vs 0.21%, magnesium 2.12% vs 1.53%, zinc 1.50% vs 0.58%, vitamin D 0.89% vs
+0.89%, selenium 0.18% vs 0.10%, iron 0.25% vs 0.21%, folate 0.22% vs 0.22%. Reproduce with
+`nfb census-dsld --bulk-zip data/dsld_full/DSLD-full-database-JSON.zip --workers 4 --out reports`.
 
 ## Constants alignment
 

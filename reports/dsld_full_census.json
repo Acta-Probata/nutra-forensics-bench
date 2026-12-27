@@ -1,0 +1,1606 @@
+{
+  "generated_at": "2026-12-27T22:39:04Z",
+  "source": "NIH Office of Dietary Supplements \u2014 Dietary Supplement Label Database (DSLD) full-database JSON archive",
+  "source_url": "https://api.ods.od.nih.gov/dsld/s3/data/DSLD-full-database-JSON.zip",
+  "license_note": "Public domain data published by NIH ODS (CC0); aggregated statistics only, no brand named.",
+  "archive": {
+    "file": "DSLD-full-database-JSON.zip",
+    "bytes": 584344994,
+    "sha256": "cac90002da672b891086780c0237f412eb7a402f0b730d178a0e53b1e9a2e9f1",
+    "json_members": 214780,
+    "readme_download_datetime": "2026-01-10T18:08:23-05:00",
+    "downloaded_at_utc": "2026-12-27T21:58:36Z"
+  },
+  "cohort_definition": {
+    "on_market_only": "official NIH offMarket flag equal to 0 (label active on the market)",
+    "all_archived_labels": "every unique label id of the archive, active and archived"
+  },
+  "n_archive_members": 214780,
+  "n_labels_read": 214780,
+  "n_duplicate_ids_skipped": 0,
+  "n_on_market": 121959,
+  "n_off_market": 92821,
+  "cohorts": {
+    "on_market_only": {
+      "n_labels": 121959,
+      "detector_meta": {
+        "proprietary_blend": {
+          "spec": "AP-M01",
+          "role": "violation_indicator"
+        },
+        "unstandardized_extraction_ratio": {
+          "spec": "AP-M07",
+          "role": "violation_indicator"
+        },
+        "descriptive_exceeds_size_00_standard_cap": {
+          "spec": "AP-M02",
+          "role": "descriptive_only"
+        },
+        "hard_capsule_physical_breach": {
+          "spec": "AP-M02",
+          "role": "violation_indicator"
+        },
+        "descriptive_high_percent_dv": {
+          "spec": "AP-M35",
+          "role": "descriptive_only"
+        },
+        "exceeds_efsa_ul_adult": {
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "exceeds_us_nams_ul_adult": {
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "mineral_salt_weight_undisclosed": {
+          "spec": "AP-M03",
+          "role": "documentary_indicator"
+        },
+        "mineral_stoichiometry_breach": {
+          "spec": "AP-M03, AP-M08",
+          "role": "arithmetic_breach"
+        }
+      },
+      "overall": {
+        "n": 121959,
+        "proprietary_blend": {
+          "hits": 12741,
+          "prevalence": 0.10446953484367698,
+          "ci95": [
+            0.1028,
+            0.1062
+          ],
+          "spec": "AP-M01",
+          "role": "violation_indicator"
+        },
+        "unstandardized_extraction_ratio": {
+          "hits": 6615,
+          "prevalence": 0.05423953951737879,
+          "ci95": [
+            0.053,
+            0.0555
+          ],
+          "spec": "AP-M07",
+          "role": "violation_indicator"
+        },
+        "descriptive_exceeds_size_00_standard_cap": {
+          "hits": 4142,
+          "prevalence": 0.033962233209521235,
+          "ci95": [
+            0.033,
+            0.035
+          ],
+          "spec": "AP-M02",
+          "role": "descriptive_only"
+        },
+        "hard_capsule_physical_breach": {
+          "hits": 899,
+          "prevalence": 0.0073713297091645555,
+          "ci95": [
+            0.0069,
+            0.0079
+          ],
+          "spec": "AP-M02",
+          "role": "violation_indicator"
+        },
+        "descriptive_high_percent_dv": {
+          "hits": 13942,
+          "prevalence": 0.11431710656860092,
+          "ci95": [
+            0.1125,
+            0.1161
+          ],
+          "spec": "AP-M35",
+          "role": "descriptive_only"
+        },
+        "exceeds_efsa_ul_adult": {
+          "hits": 9752,
+          "prevalence": 0.07996129846915767,
+          "ci95": [
+            0.0785,
+            0.0815
+          ],
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "exceeds_us_nams_ul_adult": {
+          "hits": 4075,
+          "prevalence": 0.03341286825900507,
+          "ci95": [
+            0.0324,
+            0.0344
+          ],
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "mineral_salt_weight_undisclosed": {
+          "hits": 12813,
+          "prevalence": 0.10505989717856001,
+          "ci95": [
+            0.1034,
+            0.1068
+          ],
+          "spec": "AP-M03",
+          "role": "documentary_indicator"
+        },
+        "mineral_stoichiometry_breach": {
+          "hits": 61,
+          "prevalence": 0.0005001680892759042,
+          "ci95": [
+            0.0004,
+            0.0006
+          ],
+          "spec": "AP-M03, AP-M08",
+          "role": "arithmetic_breach"
+        }
+      },
+      "toxicological_screen": {
+        "efsa_ul_adult": {
+          "labels_exceeding": {
+            "hits": 9752,
+            "prevalence": 0.07996129846915767,
+            "ci95": [
+              0.0785,
+              0.0815
+            ]
+          },
+          "by_nutrient": {
+            "vitamin_b6": {
+              "hits": 5134,
+              "prevalence": 0.042096114267909705,
+              "ci95": [
+                0.041,
+                0.0432
+              ]
+            },
+            "zinc": {
+              "hits": 1826,
+              "prevalence": 0.014972244770783624,
+              "ci95": [
+                0.0143,
+                0.0157
+              ]
+            },
+            "vitamin_d": {
+              "hits": 1083,
+              "prevalence": 0.008880033453865644,
+              "ci95": [
+                0.0084,
+                0.0094
+              ]
+            },
+            "selenium": {
+              "hits": 216,
+              "prevalence": 0.0017710870046491033,
+              "ci95": [
+                0.0016,
+                0.002
+              ]
+            },
+            "iron": {
+              "hits": 308,
+              "prevalence": 0.0025254388769996475,
+              "ci95": [
+                0.0023,
+                0.0028
+              ]
+            },
+            "folate": {
+              "hits": 268,
+              "prevalence": 0.0021974598020646284,
+              "ci95": [
+                0.0019,
+                0.0025
+              ]
+            },
+            "magnesium": {
+              "hits": 2586,
+              "prevalence": 0.02120384719454899,
+              "ci95": [
+                0.0204,
+                0.022
+              ]
+            }
+          }
+        },
+        "us_nams_ul_adult": {
+          "labels_exceeding": {
+            "hits": 4075,
+            "prevalence": 0.03341286825900507,
+            "ci95": [
+              0.0324,
+              0.0344
+            ]
+          },
+          "by_nutrient": {
+            "vitamin_b6": {
+              "hits": 254,
+              "prevalence": 0.0020826671258373716,
+              "ci95": [
+                0.0018,
+                0.0024
+              ]
+            },
+            "zinc": {
+              "hits": 703,
+              "prevalence": 0.005764232241982962,
+              "ci95": [
+                0.0054,
+                0.0062
+              ]
+            },
+            "vitamin_d": {
+              "hits": 1083,
+              "prevalence": 0.008880033453865644,
+              "ci95": [
+                0.0084,
+                0.0094
+              ]
+            },
+            "selenium": {
+              "hits": 118,
+              "prevalence": 0.0009675382710583064,
+              "ci95": [
+                0.0008,
+                0.0012
+              ]
+            },
+            "iron": {
+              "hits": 260,
+              "prevalence": 0.0021318639870776244,
+              "ci95": [
+                0.0019,
+                0.0024
+              ]
+            },
+            "folate": {
+              "hits": 268,
+              "prevalence": 0.0021974598020646284,
+              "ci95": [
+                0.0019,
+                0.0025
+              ]
+            },
+            "magnesium": {
+              "hits": 1871,
+              "prevalence": 0.01534122123008552,
+              "ci95": [
+                0.0147,
+                0.016
+              ]
+            }
+          }
+        },
+        "note": "descriptive_high_percent_dv is descriptive only: AP-M35 shows that a high percentage of the daily value is not a violation in itself. The toxicological indicators compare the daily amount with the adult upper level, and a reference exceedance is not a legal breach."
+      },
+      "mineral_screen": {
+        "labels_with_disclosed_salt_pair": 201,
+        "labels_with_stoichiometry_breach": 61
+      },
+      "by_stratum": {
+        "Non-Nutrient/Non-Botanical": {
+          "n": 13933,
+          "proprietary_blend": {
+            "hits": 881,
+            "prevalence": 0.06323117777937272,
+            "ci95": [
+              0.0593,
+              0.0674
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 128,
+            "prevalence": 0.009186822651259599,
+            "ci95": [
+              0.0077,
+              0.0109
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 519,
+            "prevalence": 0.037249694968779154,
+            "ci95": [
+              0.0342,
+              0.0405
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 52,
+            "prevalence": 0.003732146702074212,
+            "ci95": [
+              0.0028,
+              0.0049
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 13,
+            "prevalence": 0.000933036675518553,
+            "ci95": [
+              0.0005,
+              0.0016
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 24,
+            "prevalence": 0.0017225292471111748,
+            "ci95": [
+              0.0012,
+              0.0026
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 17,
+            "prevalence": 0.0012201248833704156,
+            "ci95": [
+              0.0008,
+              0.002
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 31,
+            "prevalence": 0.0022249336108519343,
+            "ci95": [
+              0.0016,
+              0.0032
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 0,
+            "prevalence": 0.0,
+            "ci95": [
+              0.0,
+              0.0003
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Other Combinations": {
+          "n": 40749,
+          "proprietary_blend": {
+            "hits": 6422,
+            "prevalence": 0.1575989594836683,
+            "ci95": [
+              0.1541,
+              0.1612
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 2461,
+            "prevalence": 0.06039412010110678,
+            "ci95": [
+              0.0581,
+              0.0627
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 2129,
+            "prevalence": 0.05224668090014479,
+            "ci95": [
+              0.0501,
+              0.0544
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 469,
+            "prevalence": 0.011509484895334855,
+            "ci95": [
+              0.0105,
+              0.0126
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 8624,
+            "prevalence": 0.2116370953888439,
+            "ci95": [
+              0.2077,
+              0.2156
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 6322,
+            "prevalence": 0.15514491153157134,
+            "ci95": [
+              0.1517,
+              0.1587
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 1921,
+            "prevalence": 0.04714226115978306,
+            "ci95": [
+              0.0451,
+              0.0492
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 8540,
+            "prevalence": 0.20957569510908244,
+            "ci95": [
+              0.2057,
+              0.2136
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 25,
+            "prevalence": 0.000613511988024246,
+            "ci95": [
+              0.0004,
+              0.0009
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Multi-Vitamin and Mineral (MVM)": {
+          "n": 2009,
+          "proprietary_blend": {
+            "hits": 2,
+            "prevalence": 0.0009955201592832255,
+            "ci95": [
+              0.0003,
+              0.0036
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 5,
+            "prevalence": 0.0024888003982080635,
+            "ci95": [
+              0.0011,
+              0.0058
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 15,
+            "prevalence": 0.007466401194624191,
+            "ci95": [
+              0.0045,
+              0.0123
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 9,
+            "prevalence": 0.004479840716774514,
+            "ci95": [
+              0.0024,
+              0.0085
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 509,
+            "prevalence": 0.2533598805375809,
+            "ci95": [
+              0.2348,
+              0.2728
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 423,
+            "prevalence": 0.2105525136884022,
+            "ci95": [
+              0.1933,
+              0.2289
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 226,
+            "prevalence": 0.11249377799900448,
+            "ci95": [
+              0.0994,
+              0.1271
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 1039,
+            "prevalence": 0.5171727227476356,
+            "ci95": [
+              0.4953,
+              0.539
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 5,
+            "prevalence": 0.0024888003982080635,
+            "ci95": [
+              0.0011,
+              0.0058
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Fat/Fatty Acid": {
+          "n": 4516,
+          "proprietary_blend": {
+            "hits": 84,
+            "prevalence": 0.018600531443755536,
+            "ci95": [
+              0.015,
+              0.023
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 6,
+            "prevalence": 0.001328609388839681,
+            "ci95": [
+              0.0006,
+              0.0029
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 33,
+            "prevalence": 0.007307351638618246,
+            "ci95": [
+              0.0052,
+              0.0102
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 9,
+            "prevalence": 0.001992914083259522,
+            "ci95": [
+              0.001,
+              0.0038
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 4,
+            "prevalence": 0.0008857395925597874,
+            "ci95": [
+              0.0003,
+              0.0023
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 4,
+            "prevalence": 0.0008857395925597874,
+            "ci95": [
+              0.0003,
+              0.0023
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 2,
+            "prevalence": 0.0004428697962798937,
+            "ci95": [
+              0.0001,
+              0.0016
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 2,
+            "prevalence": 0.0004428697962798937,
+            "ci95": [
+              0.0001,
+              0.0016
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 0,
+            "prevalence": 0.0,
+            "ci95": [
+              0.0,
+              0.0008
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Vitamin": {
+          "n": 6241,
+          "proprietary_blend": {
+            "hits": 17,
+            "prevalence": 0.002723922448325589,
+            "ci95": [
+              0.0017,
+              0.0044
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 1,
+            "prevalence": 0.0001602307322544464,
+            "ci95": [
+              0.0,
+              0.0009
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 88,
+            "prevalence": 0.014100304438391283,
+            "ci95": [
+              0.0115,
+              0.0173
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 18,
+            "prevalence": 0.0028841531805800353,
+            "ci95": [
+              0.0018,
+              0.0046
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 3074,
+            "prevalence": 0.49254927095016826,
+            "ci95": [
+              0.4802,
+              0.505
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 956,
+            "prevalence": 0.15318058003525076,
+            "ci95": [
+              0.1445,
+              0.1623
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 694,
+            "prevalence": 0.1112001281845858,
+            "ci95": [
+              0.1036,
+              0.1192
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 13,
+            "prevalence": 0.0020829995193078032,
+            "ci95": [
+              0.0012,
+              0.0036
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 0,
+            "prevalence": 0.0,
+            "ci95": [
+              0.0,
+              0.0006
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Botanical": {
+          "n": 36274,
+          "proprietary_blend": {
+            "hits": 4253,
+            "prevalence": 0.11724651265369135,
+            "ci95": [
+              0.114,
+              0.1206
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 3238,
+            "prevalence": 0.08926503831945747,
+            "ci95": [
+              0.0864,
+              0.0922
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 797,
+            "prevalence": 0.02197166014225065,
+            "ci95": [
+              0.0205,
+              0.0235
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 216,
+            "prevalence": 0.005954678281965044,
+            "ci95": [
+              0.0052,
+              0.0068
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 34,
+            "prevalence": 0.0009373104703093124,
+            "ci95": [
+              0.0007,
+              0.0013
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 24,
+            "prevalence": 0.0006616309202183382,
+            "ci95": [
+              0.0004,
+              0.001
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 10,
+            "prevalence": 0.00027567955009097426,
+            "ci95": [
+              0.0001,
+              0.0005
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 36,
+            "prevalence": 0.0009924463803275072,
+            "ci95": [
+              0.0007,
+              0.0014
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 0,
+            "prevalence": 0.0,
+            "ci95": [
+              0.0,
+              0.0001
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Mineral": {
+          "n": 4145,
+          "proprietary_blend": {
+            "hits": 22,
+            "prevalence": 0.005307599517490953,
+            "ci95": [
+              0.0035,
+              0.008
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 1,
+            "prevalence": 0.00024125452352231604,
+            "ci95": [
+              0.0,
+              0.0014
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 52,
+            "prevalence": 0.012545235223160435,
+            "ci95": [
+              0.0096,
+              0.0164
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 14,
+            "prevalence": 0.0033775633293124246,
+            "ci95": [
+              0.002,
+              0.0057
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 177,
+            "prevalence": 0.04270205066344994,
+            "ci95": [
+              0.037,
+              0.0493
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 1107,
+            "prevalence": 0.26706875753920384,
+            "ci95": [
+              0.2538,
+              0.2807
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 813,
+            "prevalence": 0.19613992762364293,
+            "ci95": [
+              0.1843,
+              0.2085
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 1325,
+            "prevalence": 0.31966224366706875,
+            "ci95": [
+              0.3056,
+              0.334
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 24,
+            "prevalence": 0.005790108564535585,
+            "ci95": [
+              0.0039,
+              0.0086
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Botanical with Nutrients": {
+          "n": 6472,
+          "proprietary_blend": {
+            "hits": 964,
+            "prevalence": 0.14894932014833126,
+            "ci95": [
+              0.1405,
+              0.1578
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 657,
+            "prevalence": 0.10151421508034611,
+            "ci95": [
+              0.0944,
+              0.1091
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 347,
+            "prevalence": 0.05361557478368356,
+            "ci95": [
+              0.0484,
+              0.0594
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 73,
+            "prevalence": 0.011279357231149567,
+            "ci95": [
+              0.009,
+              0.0142
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 1134,
+            "prevalence": 0.17521631644004945,
+            "ci95": [
+              0.1661,
+              0.1847
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 752,
+            "prevalence": 0.1161928306551298,
+            "ci95": [
+              0.1086,
+              0.1242
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 309,
+            "prevalence": 0.04774412855377009,
+            "ci95": [
+              0.0428,
+              0.0532
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 1344,
+            "prevalence": 0.207663782447466,
+            "ci95": [
+              0.198,
+              0.2177
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 4,
+            "prevalence": 0.0006180469715698393,
+            "ci95": [
+              0.0002,
+              0.0016
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Single Vitamin and Mineral": {
+          "n": 1230,
+          "proprietary_blend": {
+            "hits": 3,
+            "prevalence": 0.0024390243902439024,
+            "ci95": [
+              0.0008,
+              0.0071
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 1,
+            "prevalence": 0.0008130081300813008,
+            "ci95": [
+              0.0001,
+              0.0046
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 16,
+            "prevalence": 0.013008130081300813,
+            "ci95": [
+              0.008,
+              0.021
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 3,
+            "prevalence": 0.0024390243902439024,
+            "ci95": [
+              0.0008,
+              0.0071
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 350,
+            "prevalence": 0.2845528455284553,
+            "ci95": [
+              0.26,
+              0.3104
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 102,
+            "prevalence": 0.08292682926829269,
+            "ci95": [
+              0.0688,
+              0.0997
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 61,
+            "prevalence": 0.04959349593495935,
+            "ci95": [
+              0.0388,
+              0.0632
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 447,
+            "prevalence": 0.36341463414634145,
+            "ci95": [
+              0.337,
+              0.3907
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 3,
+            "prevalence": 0.0024390243902439024,
+            "ci95": [
+              0.0008,
+              0.0071
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Amino acid/Protein": {
+          "n": 5421,
+          "proprietary_blend": {
+            "hits": 79,
+            "prevalence": 0.014572957019000184,
+            "ci95": [
+              0.0117,
+              0.0181
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 115,
+            "prevalence": 0.021213798192215458,
+            "ci95": [
+              0.0177,
+              0.0254
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 125,
+            "prevalence": 0.02305847629588637,
+            "ci95": [
+              0.0194,
+              0.0274
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 29,
+            "prevalence": 0.005349566500645637,
+            "ci95": [
+              0.0037,
+              0.0077
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 21,
+            "prevalence": 0.00387382401770891,
+            "ci95": [
+              0.0025,
+              0.0059
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 31,
+            "prevalence": 0.005718502121379819,
+            "ci95": [
+              0.004,
+              0.0081
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 16,
+            "prevalence": 0.002951484965873455,
+            "ci95": [
+              0.0018,
+              0.0048
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 32,
+            "prevalence": 0.00590296993174691,
+            "ci95": [
+              0.0042,
+              0.0083
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 0,
+            "prevalence": 0.0,
+            "ci95": [
+              0.0,
+              0.0007
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        },
+        "Fiber and Other Nutrients": {
+          "n": 969,
+          "proprietary_blend": {
+            "hits": 14,
+            "prevalence": 0.014447884416924664,
+            "ci95": [
+              0.0086,
+              0.0241
+            ],
+            "spec": "AP-M01",
+            "role": "violation_indicator"
+          },
+          "unstandardized_extraction_ratio": {
+            "hits": 2,
+            "prevalence": 0.0020639834881320948,
+            "ci95": [
+              0.0006,
+              0.0075
+            ],
+            "spec": "AP-M07",
+            "role": "violation_indicator"
+          },
+          "descriptive_exceeds_size_00_standard_cap": {
+            "hits": 21,
+            "prevalence": 0.021671826625386997,
+            "ci95": [
+              0.0142,
+              0.0329
+            ],
+            "spec": "AP-M02",
+            "role": "descriptive_only"
+          },
+          "hard_capsule_physical_breach": {
+            "hits": 7,
+            "prevalence": 0.007223942208462332,
+            "ci95": [
+              0.0035,
+              0.0148
+            ],
+            "spec": "AP-M02",
+            "role": "violation_indicator"
+          },
+          "descriptive_high_percent_dv": {
+            "hits": 2,
+            "prevalence": 0.0020639834881320948,
+            "ci95": [
+              0.0006,
+              0.0075
+            ],
+            "spec": "AP-M35",
+            "role": "descriptive_only"
+          },
+          "exceeds_efsa_ul_adult": {
+            "hits": 7,
+            "prevalence": 0.007223942208462332,
+            "ci95": [
+              0.0035,
+              0.0148
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "exceeds_us_nams_ul_adult": {
+            "hits": 6,
+            "prevalence": 0.006191950464396285,
+            "ci95": [
+              0.0028,
+              0.0134
+            ],
+            "spec": "AP-M35",
+            "role": "toxicological_reference_exceedance"
+          },
+          "mineral_salt_weight_undisclosed": {
+            "hits": 4,
+            "prevalence": 0.0041279669762641896,
+            "ci95": [
+              0.0016,
+              0.0106
+            ],
+            "spec": "AP-M03",
+            "role": "documentary_indicator"
+          },
+          "mineral_stoichiometry_breach": {
+            "hits": 0,
+            "prevalence": 0.0,
+            "ci95": [
+              0.0,
+              0.0039
+            ],
+            "spec": "AP-M03, AP-M08",
+            "role": "arithmetic_breach"
+          }
+        }
+      }
+    },
+    "all_archived_labels": {
+      "n_labels": 214780,
+      "detector_meta": {
+        "proprietary_blend": {
+          "spec": "AP-M01",
+          "role": "violation_indicator"
+        },
+        "unstandardized_extraction_ratio": {
+          "spec": "AP-M07",
+          "role": "violation_indicator"
+        },
+        "descriptive_exceeds_size_00_standard_cap": {
+          "spec": "AP-M02",
+          "role": "descriptive_only"
+        },
+        "hard_capsule_physical_breach": {
+          "spec": "AP-M02",
+          "role": "violation_indicator"
+        },
+        "descriptive_high_percent_dv": {
+          "spec": "AP-M35",
+          "role": "descriptive_only"
+        },
+        "exceeds_efsa_ul_adult": {
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "exceeds_us_nams_ul_adult": {
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "mineral_salt_weight_undisclosed": {
+          "spec": "AP-M03",
+          "role": "documentary_indicator"
+        },
+        "mineral_stoichiometry_breach": {
+          "spec": "AP-M03, AP-M08",
+          "role": "arithmetic_breach"
+        }
+      },
+      "overall": {
+        "n": 214780,
+        "proprietary_blend": {
+          "hits": 22252,
+          "prevalence": 0.10360368749418009,
+          "ci95": [
+            0.1023,
+            0.1049
+          ],
+          "spec": "AP-M01",
+          "role": "violation_indicator"
+        },
+        "unstandardized_extraction_ratio": {
+          "hits": 10766,
+          "prevalence": 0.050125710028866746,
+          "ci95": [
+            0.0492,
+            0.0511
+          ],
+          "spec": "AP-M07",
+          "role": "violation_indicator"
+        },
+        "descriptive_exceeds_size_00_standard_cap": {
+          "hits": 7904,
+          "prevalence": 0.036800446968991526,
+          "ci95": [
+            0.036,
+            0.0376
+          ],
+          "spec": "AP-M02",
+          "role": "descriptive_only"
+        },
+        "hard_capsule_physical_breach": {
+          "hits": 1659,
+          "prevalence": 0.007724182884812366,
+          "ci95": [
+            0.0074,
+            0.0081
+          ],
+          "spec": "AP-M02",
+          "role": "violation_indicator"
+        },
+        "descriptive_high_percent_dv": {
+          "hits": 28005,
+          "prevalence": 0.1303892354967874,
+          "ci95": [
+            0.129,
+            0.1318
+          ],
+          "spec": "AP-M35",
+          "role": "descriptive_only"
+        },
+        "exceeds_efsa_ul_adult": {
+          "hits": 20563,
+          "prevalence": 0.09573982679951579,
+          "ci95": [
+            0.0945,
+            0.097
+          ],
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "exceeds_us_nams_ul_adult": {
+          "hits": 8150,
+          "prevalence": 0.03794580500977745,
+          "ci95": [
+            0.0371,
+            0.0388
+          ],
+          "spec": "AP-M35",
+          "role": "toxicological_reference_exceedance"
+        },
+        "mineral_salt_weight_undisclosed": {
+          "hits": 25750,
+          "prevalence": 0.11989012012291647,
+          "ci95": [
+            0.1185,
+            0.1213
+          ],
+          "spec": "AP-M03",
+          "role": "documentary_indicator"
+        },
+        "mineral_stoichiometry_breach": {
+          "hits": 145,
+          "prevalence": 0.000675109414284384,
+          "ci95": [
+            0.0006,
+            0.0008
+          ],
+          "spec": "AP-M03, AP-M08",
+          "role": "arithmetic_breach"
+        }
+      },
+      "toxicological_screen": {
+        "efsa_ul_adult": {
+          "labels_exceeding": {
+            "hits": 20563,
+            "prevalence": 0.09573982679951579,
+            "ci95": [
+              0.0945,
+              0.097
+            ]
+          },
+          "by_nutrient": {
+            "vitamin_b6": {
+              "hits": 11370,
+              "prevalence": 0.05293788993388584,
+              "ci95": [
+                0.052,
+                0.0539
+              ]
+            },
+            "zinc": {
+              "hits": 3868,
+              "prevalence": 0.018009125616910326,
+              "ci95": [
+                0.0175,
+                0.0186
+              ]
+            },
+            "vitamin_d": {
+              "hits": 1968,
+              "prevalence": 0.009162864326287363,
+              "ci95": [
+                0.0088,
+                0.0096
+              ]
+            },
+            "selenium": {
+              "hits": 551,
+              "prevalence": 0.0025654157742806593,
+              "ci95": [
+                0.0024,
+                0.0028
+              ]
+            },
+            "iron": {
+              "hits": 512,
+              "prevalence": 0.002383834621473135,
+              "ci95": [
+                0.0022,
+                0.0026
+              ]
+            },
+            "folate": {
+              "hits": 549,
+              "prevalence": 0.0025561039202905297,
+              "ci95": [
+                0.0024,
+                0.0028
+              ]
+            },
+            "magnesium": {
+              "hits": 5718,
+              "prevalence": 0.026622590557780053,
+              "ci95": [
+                0.026,
+                0.0273
+              ]
+            }
+          }
+        },
+        "us_nams_ul_adult": {
+          "labels_exceeding": {
+            "hits": 8150,
+            "prevalence": 0.03794580500977745,
+            "ci95": [
+              0.0371,
+              0.0388
+            ]
+          },
+          "by_nutrient": {
+            "vitamin_b6": {
+              "hits": 649,
+              "prevalence": 0.0030216966197970014,
+              "ci95": [
+                0.0028,
+                0.0033
+              ]
+            },
+            "zinc": {
+              "hits": 1432,
+              "prevalence": 0.006667287456932675,
+              "ci95": [
+                0.0063,
+                0.007
+              ]
+            },
+            "vitamin_d": {
+              "hits": 1968,
+              "prevalence": 0.009162864326287363,
+              "ci95": [
+                0.0088,
+                0.0096
+              ]
+            },
+            "selenium": {
+              "hits": 289,
+              "prevalence": 0.0013455629015737033,
+              "ci95": [
+                0.0012,
+                0.0015
+              ]
+            },
+            "iron": {
+              "hits": 427,
+              "prevalence": 0.0019880808268926344,
+              "ci95": [
+                0.0018,
+                0.0022
+              ]
+            },
+            "folate": {
+              "hits": 549,
+              "prevalence": 0.0025561039202905297,
+              "ci95": [
+                0.0024,
+                0.0028
+              ]
+            },
+            "magnesium": {
+              "hits": 4133,
+              "prevalence": 0.01924294627060248,
+              "ci95": [
+                0.0187,
+                0.0198
+              ]
+            }
+          }
+        },
+        "note": "descriptive_high_percent_dv is descriptive only: AP-M35 shows that a high percentage of the daily value is not a violation in itself. The toxicological indicators compare the daily amount with the adult upper level, and a reference exceedance is not a legal breach."
+      },
+      "mineral_screen": {
+        "labels_with_disclosed_salt_pair": 372,
+        "labels_with_stoichiometry_breach": 145
+      },
+      "by_stratum": {}
+    }
+  },
+  "category_definition": "DSLD productType.langualCodeDescription; one label belongs to exactly one type."
+}

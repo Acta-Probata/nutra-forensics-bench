@@ -218,3 +218,30 @@ def test_write_report_json_and_markdown(tmp_path):
     assert "US NAM/IOM upper level" in text
     assert "Mineral stoichiometry" in text
     assert "brand" in payload["license_note"]
+
+
+def test_capsule_count_ignores_labels_whose_serving_unit_is_not_a_capsule():
+    powder_serving = _label([_row("Lion's mane powder", 2000)], capsules_per_serving=1)
+    powder_serving["servingSizes"][0]["unit"] = "Gram(s)"
+    assert capsule_mass_per_capsule(powder_serving) is None
+    assert detect_hard_capsule_breach(powder_serving) is False
+
+    packet = _label([_row("Blend", 3000)], capsules_per_serving=1)
+    packet["servingSizes"][0]["unit"] = "Packet(s)"
+    assert capsule_mass_per_capsule(packet) is None
+    assert detect_capsule_above_size_00_cap(packet) is False
+
+
+def test_capsule_count_ignores_macronutrient_rows_of_a_mislabelled_powder():
+    label = _label(
+        [
+            _row("Total Carbohydrates", 80, unit="Gram(s)"),
+            _row("Protein", 9.8, unit="Gram(s)"),
+            _row("Energy", 1680, unit="kJ"),
+            _row("Magnesium bisglycinate", 600),
+        ],
+        capsules_per_serving=1,
+    )
+    assert capsule_mass_per_capsule(label) == 600.0
+    label["ingredientRows"][0]["category"] = "sugar"
+    assert capsule_mass_per_capsule(label) == 600.0

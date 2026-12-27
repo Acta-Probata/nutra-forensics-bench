@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:14:39Z",
+  "generated_at": "2026-12-27T22:39:21Z",
   "source": "NIH Office of Dietary Supplements \u2014 Dietary Supplement Label Database (DSLD) API v9",
   "source_url": "https://api.ods.od.nih.gov/dsld/v9/",
   "license_note": "Public domain data published by NIH ODS; aggregated statistics only, no brand named.",
@@ -114,21 +114,21 @@
       "role": "violation_indicator"
     },
     "descriptive_exceeds_size_00_standard_cap": {
-      "hits": 161,
-      "prevalence": 0.03271028037383177,
+      "hits": 108,
+      "prevalence": 0.021942299878098336,
       "ci95": [
-        0.0281,
-        0.0381
+        0.0182,
+        0.0264
       ],
       "spec": "AP-M02",
       "role": "descriptive_only"
     },
     "hard_capsule_physical_breach": {
-      "hits": 51,
-      "prevalence": 0.01036164160910199,
+      "hits": 38,
+      "prevalence": 0.0077204388459975615,
       "ci95": [
-        0.0079,
-        0.0136
+        0.0056,
+        0.0106
       ],
       "spec": "AP-M02",
       "role": "violation_indicator"
@@ -351,11 +351,11 @@
         "role": "violation_indicator"
       },
       "descriptive_exceeds_size_00_standard_cap": {
-        "hits": 28,
-        "prevalence": 0.028,
+        "hits": 24,
+        "prevalence": 0.024,
         "ci95": [
-          0.0194,
-          0.0402
+          0.0162,
+          0.0355
         ],
         "spec": "AP-M02",
         "role": "descriptive_only"
@@ -444,11 +444,11 @@
         "role": "violation_indicator"
       },
       "descriptive_exceeds_size_00_standard_cap": {
-        "hits": 16,
-        "prevalence": 0.016,
+        "hits": 13,
+        "prevalence": 0.013,
         "ci95": [
-          0.0099,
-          0.0258
+          0.0076,
+          0.0221
         ],
         "spec": "AP-M02",
         "role": "descriptive_only"
@@ -537,21 +537,21 @@
         "role": "violation_indicator"
       },
       "descriptive_exceeds_size_00_standard_cap": {
-        "hits": 44,
-        "prevalence": 0.044,
+        "hits": 32,
+        "prevalence": 0.032,
         "ci95": [
-          0.0329,
-          0.0586
+          0.0228,
+          0.0448
         ],
         "spec": "AP-M02",
         "role": "descriptive_only"
       },
       "hard_capsule_physical_breach": {
-        "hits": 13,
-        "prevalence": 0.013,
+        "hits": 11,
+        "prevalence": 0.011,
         "ci95": [
-          0.0076,
-          0.0221
+          0.0062,
+          0.0196
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"
@@ -630,21 +630,21 @@
         "role": "violation_indicator"
       },
       "descriptive_exceeds_size_00_standard_cap": {
-        "hits": 27,
-        "prevalence": 0.027,
-        "ci95": [
-          0.0186,
-          0.039
-        ],
-        "spec": "AP-M02",
-        "role": "descriptive_only"
-      },
-      "hard_capsule_physical_breach": {
         "hits": 13,
         "prevalence": 0.013,
         "ci95": [
           0.0076,
           0.0221
+        ],
+        "spec": "AP-M02",
+        "role": "descriptive_only"
+      },
+      "hard_capsule_physical_breach": {
+        "hits": 8,
+        "prevalence": 0.008,
+        "ci95": [
+          0.0041,
+          0.0157
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"
@@ -723,21 +723,21 @@
         "role": "violation_indicator"
       },
       "descriptive_exceeds_size_00_standard_cap": {
-        "hits": 47,
-        "prevalence": 0.047,
+        "hits": 27,
+        "prevalence": 0.027,
         "ci95": [
-          0.0355,
-          0.0619
+          0.0186,
+          0.039
         ],
         "spec": "AP-M02",
         "role": "descriptive_only"
       },
       "hard_capsule_physical_breach": {
-        "hits": 18,
-        "prevalence": 0.018,
+        "hits": 12,
+        "prevalence": 0.012,
         "ci95": [
-          0.0114,
-          0.0283
+          0.0069,
+          0.0209
         ],
         "spec": "AP-M02",
         "role": "violation_indicator"
