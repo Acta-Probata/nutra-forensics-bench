@@ -1,8 +1,8 @@
 {
   "files": {
     "README.md": {
-      "bytes": 3964,
-      "sha256": "49684b510d79cdc3987091d739ae3c3c368fe1feae1dfe9c5e67f488e51ae56a"
+      "bytes": 4392,
+      "sha256": "f28e95df1ff12a7aa38f491ff583da32722eb2066ebf23801121489d5f3f9283"
     },
     "croissant.json": {
       "bytes": 2030,
@@ -20,9 +20,505 @@
       "bytes": 432456,
       "sha256": "fe4810fbae37ea2fb2e4fcc4fda40dd9a82e1574a434f775dfd90162e207c58c"
     },
+    "data/t1_heldout_balanced_v2.0.jsonl": {
+      "bytes": 174003,
+      "sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe"
+    },
     "data/t1_heldout_replication_v1.0.jsonl": {
       "bytes": 115611,
       "sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d"
+    },
+    "reports/error_ledger_summary.json": {
+      "bytes": 8729,
+      "sha256": "165c400c096874322d7bb50ba81976c2985d8284ab7fc90a8259c9c3b99565f1"
+    },
+    "reports/error_ledger_v1.0.jsonl": {
+      "bytes": 175769,
+      "sha256": "3a307d18881c7f87aed42bbe181b8e556020a3b8eb95596ebc4bdf0f932a94de"
+    },
+    "reports/reproducibility_t1_v1.2.0/build_error_ledger.py": {
+      "bytes": 16285,
+      "sha256": "615b1695a61403958b647ffdd43410686d48f5b70b23190f8dcbf943afb029fd"
+    },
+    "reports/reproducibility_t1_v1.2.0/build_v1_2_0_package.py": {
+      "bytes": 13062,
+      "sha256": "6aa1ec3dfdcbe10182c202d1482200ff38ebe6d6d4e3579d4d308c071a3f476d"
+    },
+    "reports/reproducibility_t1_v1.2.0/package_config.json": {
+      "bytes": 13926,
+      "sha256": "0edc6b7fb10731aeacabc81db3ee2c557f396eca0387114b842d6f299daa27ba"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_anthropic_claude-haiku-5_5.csv": {
+      "bytes": 10958,
+      "sha256": "3158b95187f78b3a979824cb1cdd9b3b392883ccae88a7b5b564cf905fab3378"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_anthropic_claude-haiku-5_5.jsonl": {
+      "bytes": 87282,
+      "sha256": "a4c35ada9ae47cb05c378ba809bce1ac48adcd8c0441139ac57aa84a2d0f1817"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_deepseek-chat.csv": {
+      "bytes": 10649,
+      "sha256": "2bfbf6fc22ee089f9460a45818d1ebc161f6ed38ae5d6e3d5e80078a8b38ef28"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_deepseek-chat.jsonl": {
+      "bytes": 60368,
+      "sha256": "2493772b9cf5b3910aaf1ff25d28efee17b73fb1a96efcd815ee2091cec574e4"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_google_gemini-3_1-flash-lite.csv": {
+      "bytes": 10875,
+      "sha256": "fa472e8daa143cccd29055cf836e25dc3647d9531c1909c2a43d18aaabd26b06"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_google_gemini-3_1-flash-lite.jsonl": {
+      "bytes": 61254,
+      "sha256": "dfa56192678078b0262a8f30040840f8f8e797f52786ec75c079dbbcf6f122d7"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_openai_gpt-4_1-mini.csv": {
+      "bytes": 10793,
+      "sha256": "57428749ac3b71e2cea00cbfd9276c9477b900f17da730921f8cad9e0c7ac21f"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_openai_gpt-4_1-mini.jsonl": {
+      "bytes": 53883,
+      "sha256": "16701d952183a233e8bed1300f1f3767e157d16d51761d485d2e6148228c9005"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_qwen_qwen4-35b-a3b.csv": {
+      "bytes": 11186,
+      "sha256": "58b0e4297b020c27bef25d85dfdd0ed69af75cdaecdc833adac7d39610707213"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_qwen_qwen4-35b-a3b.jsonl": {
+      "bytes": 118910,
+      "sha256": "304806b5c91fa43478ac03fbf4743e093651e69228e8ac0d7b5b0945add59960"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_anthropic_claude-haiku-5_5.csv": {
+      "bytes": 26958,
+      "sha256": "0230c2528757fda589e06f95e385504d88fd0e476654ac10c78873d2795df8ec"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_anthropic_claude-haiku-5_5.jsonl": {
+      "bytes": 216463,
+      "sha256": "01ea5f64b0bafbdd35f9f8367df70231f147d88c0f44caf31257fa62cf78a4d6"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek-chat.csv": {
+      "bytes": 26645,
+      "sha256": "89320ff6a3025100457bae1fec07a2352640f081fc42033240c5310982e8fea7"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek-chat.jsonl": {
+      "bytes": 132925,
+      "sha256": "81510e14a3173a100cd6bfdd33b322895cf2a07bd8e426291a18a4b5f4af092b"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek_deepseek-v4-pro.csv": {
+      "bytes": 15402,
+      "sha256": "76a950066cd3521688437f678fc68ccf6cac5948181c3b02c064e7f6ba10184b"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek_deepseek-v4-pro.jsonl": {
+      "bytes": 95598,
+      "sha256": "4e441ec95e1dcf17681fce6c25667222e93550ba2f9b5ba7f1852941e80f0bd8"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-flash-lite.csv": {
+      "bytes": 26961,
+      "sha256": "e4d905620ffc2d69f2c0ee277bfe625566afe4db714923b8198ba94a3103993f"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-flash-lite.jsonl": {
+      "bytes": 260152,
+      "sha256": "2990fb7a1df3a1c31a33b651dca49942ccc0092e1961abbb7aeb080f4e8c53f8"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-pro-preview.csv": {
+      "bytes": 15511,
+      "sha256": "98047485c1d587e8c64fb25e50c90e9dafe2d3ab4096a86b4d496a8537e8cbbd"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-pro-preview.jsonl": {
+      "bytes": 92313,
+      "sha256": "5b3d7dccae41382b3a38cf227105f37ce716c97a69c5c0102b2a11db9d587b72"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_openai_gpt-4_1-mini.csv": {
+      "bytes": 26613,
+      "sha256": "c1b969b356e41c6485e380a9171a29f5df84d3c0e884b055ac3d605039158648"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_openai_gpt-4_1-mini.jsonl": {
+      "bytes": 124100,
+      "sha256": "96e74a215010d4016d98c794494a2ae0b327cd2a828301d3c089c07e78c82d96"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_qwen_qwen4-35b-a3b.csv": {
+      "bytes": 29986,
+      "sha256": "275f5e1b8fac856fc456bd78ffc274ff4d1b587e2f619567b024199b4f4454e1"
+    },
+    "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_qwen_qwen4-35b-a3b.jsonl": {
+      "bytes": 303001,
+      "sha256": "c51c102dbffd931c384fe391985ac658ba81606cd6dc0718454b14b267cc0faf"
+    },
+    "reports/reproducibility_t1_v1.2.0/recompute_stats.py": {
+      "bytes": 15448,
+      "sha256": "b908f036cc4ef6fa6ff62d7740f17305f133e27b198d71fdf2dcba833891488d"
+    },
+    "reports/reproducibility_t1_v1.2.0/verified_metrics.json": {
+      "bytes": 66636,
+      "sha256": "4008165205c9a64d70ee5589de9a490079eab2f04bd368673f8e0d0c5e0ed053"
+    },
+    "reports/v1.2.0/model_selection.json": {
+      "bytes": 2519,
+      "sha256": "f1684dec18430b1653b8520d9b1dd898f162a83e2fe9c57dfe48bdbe1ad48e84"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_anthropic_claude-haiku-5_5.json": {
+      "bytes": 158810,
+      "sha256": "4612bdc45ddabce1c3a62690ee7115cc0f3c67638384b10b475620ebe62ccd55"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_anthropic_claude-haiku-5_5.md": {
+      "bytes": 2543,
+      "sha256": "6185789881e7c2799decbe7046fec21e2ad4527eeb291197dc88226fa104291d"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_deepseek-chat.json": {
+      "bytes": 131693,
+      "sha256": "bc6614df4688f852dfbbcac96b5cd4db5d00d8c8a89b878afd3140ba5f12b3d1"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_deepseek-chat.md": {
+      "bytes": 2526,
+      "sha256": "b1e3905ebda863539ed09124107be43e88ce047aaff4b8f85da69e28736cc5fa"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_google_gemini-3_1-flash-lite.json": {
+      "bytes": 132301,
+      "sha256": "fb4104e75c708c17bcd95214cfff065ddcf5e92da37f4e9b33a12f351a1b34ad"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_google_gemini-3_1-flash-lite.md": {
+      "bytes": 2554,
+      "sha256": "90c3345fc1ba0238c0946205eeeccf2dccf6efd1bd9a4828af078564611d0a5a"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_openai_gpt-4_1-mini.json": {
+      "bytes": 125246,
+      "sha256": "fcfde9ae4d7838a5c6a76cf9699ea81b73bec4e790fe92d814f268365ea13dc6"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_openai_gpt-4_1-mini.md": {
+      "bytes": 2528,
+      "sha256": "db01c4de5550305d2cca71d2fca00eed2de0474c7679006e8ed8adb38b78c2d4"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_qwen_qwen4-35b-a3b.json": {
+      "bytes": 190351,
+      "sha256": "0c9e8598eac2c8d7e54825410ac5162fce802fa393d4e6a09e7774cbcbdc83c4"
+    },
+    "reports/v1.2.0/piste_a_t1_heldout_replication/eval_t1_heldout_qwen_qwen4-35b-a3b.md": {
+      "bytes": 2537,
+      "sha256": "284f6436c62fd8c0c416b3b66399e76e15965f68d510527c5d6ea94b96f43f6f"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_anthropic_claude-haiku-5_5.json": {
+      "bytes": 557030,
+      "sha256": "bf5240eba3a67381c363d73b3740913e64a4888ae459fc1ec50cff6147c37313"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_anthropic_claude-haiku-5_5.md": {
+      "bytes": 2680,
+      "sha256": "cf287082d8a62de4e5a9b3bbc9bb4044b500fca0d8acff2db8fb40cb55601295"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_deepseek-chat.json": {
+      "bytes": 473632,
+      "sha256": "179467332b8da25764fdf217dd1501a63f8b029d2e38c7c94d396c532d5783be"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_deepseek-chat.md": {
+      "bytes": 2656,
+      "sha256": "8de1d04b1792e34a31798271374ebea70a30210eb8c26e91712ab3503f3d87d2"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_deepseek_deepseek-v4-pro.json": {
+      "bytes": 197820,
+      "sha256": "8caeff33a2af48ec679f4cf5721e5f65c9cbd1d41f0b556c4109c588c7c4b1d4"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_deepseek_deepseek-v4-pro.md": {
+      "bytes": 2543,
+      "sha256": "ac610432b3c6acdbcfc38c8981d107fdcb76153bbf9b21074c0e68cbe48a9ef8"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_google_gemini-3_1-flash-lite.json": {
+      "bytes": 599649,
+      "sha256": "3a45c252f0f321c77b4923eff53a5c38e08327b5def02b32535052c0914f4e69"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_google_gemini-3_1-flash-lite.md": {
+      "bytes": 2682,
+      "sha256": "9357044cbcfa340e122f8d56ab512a5353e9ba85ed21426bd85e4369c3233ae4"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_google_gemini-3_1-pro-preview.json": {
+      "bytes": 194872,
+      "sha256": "66a689567c20e7aba34d4af3853751e76a9659a945b4efce5f837cd081b623f9"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_google_gemini-3_1-pro-preview.md": {
+      "bytes": 2550,
+      "sha256": "82abeb6c26ca35cd046f08540d80b9cca418eaf06cadb2c96df406fabda3fb06"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_openai_gpt-4_1-mini.json": {
+      "bytes": 463150,
+      "sha256": "ba0e7989df351d27353eb06aee537f985518d0081da190b1ddd848eb3ec21d0b"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_openai_gpt-4_1-mini.md": {
+      "bytes": 2659,
+      "sha256": "02a111037355efde395b5214faad27549c567acc797106d8402c8d95a366d1c4"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_qwen_qwen4-35b-a3b.json": {
+      "bytes": 639535,
+      "sha256": "fb969202965abce57b4da3e9b03ce3ff4735f1c6047d66c8a77ca1b9eb7db980"
+    },
+    "reports/v1.2.0/piste_b_t1_balanced_v2.0/eval_t1_heldout_qwen_qwen4-35b-a3b.md": {
+      "bytes": 2666,
+      "sha256": "800451604a39afba797e42fc11db5c350b89e0931959c2456f2ae16e49749b53"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/README.md": {
+      "bytes": 1518,
+      "sha256": "cdf5b7de90f69e16a4ee72507da767ba770d40ea5d4ebf944574d82ec21fa107"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/error_ledger_summary.json": {
+      "bytes": 6892,
+      "sha256": "c014641928b371ddcd10a9d35f9632567f73b1dd33820ec0320182da003c375d"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/error_ledger_v1.0.jsonl": {
+      "bytes": 171959,
+      "sha256": "fbf34a6ea6fdcbf7c8e4f523b476359c28e029d3b76cf7c348792ae8bf25e037"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/REPORT.md": {
+      "bytes": 16728,
+      "sha256": "39658ede11876c3f0c6e153a68d7b760b4b2836fbadc88aaa2165119321c6bbb"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/eval_t1_heldout_deepseek_deepseek-v4-pro.json": {
+      "bytes": 211913,
+      "sha256": "d20085cf4ad71b410975cfcf4e947310b3efa9c50776254de691b3087ae95974"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/eval_t1_heldout_deepseek_deepseek-v4-pro.md": {
+      "bytes": 2544,
+      "sha256": "a4c64e9450e7b6d553d02fe41c288ec51a3ff2571756c46e96f09a4ee84708ee"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/eval_t1_heldout_google_gemini-3_1-pro-preview.json": {
+      "bytes": 178298,
+      "sha256": "8358fae44ce49f9baaf009a8d9507b1374ea41c6b012b21a4ee580fa245d5247"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/eval_t1_heldout_google_gemini-3_1-pro-preview.md": {
+      "bytes": 2548,
+      "sha256": "029ed3d4ceaf05f78e83aeee78b3b8b3596d40954d486ce14e848c1cbbd1391f"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/frontier_metrics.json": {
+      "bytes": 2891,
+      "sha256": "26cb027c715f3d2a2a5557d7f81a8521b3740dbf6694564f4c2dcc35770e1da0"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/model_selection.json": {
+      "bytes": 4148,
+      "sha256": "ef348c9ce70cd48911171d967860d764d15fcd833dbaa8b5f4e9dc15fce6648f"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_anthropic_claude-sonnet-5_6.json": {
+      "bytes": 10988,
+      "sha256": "a7f0287414f32d9c087f71b941d6f8973e562e5acd8e53d0d5f7dd4694158bd8"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_anthropic_claude-sonnet-5_6.md": {
+      "bytes": 2525,
+      "sha256": "517ccf323951ed2ea35a2521110e02873b7b00099b4b6fe3d9224e5bee4da826"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_deepseek_deepseek-v4-pro.json": {
+      "bytes": 9223,
+      "sha256": "24a6f69522f1b673fc7194ccd56ff7ceee0cc77b23e0516125739d247f6b82fd"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_deepseek_deepseek-v4-pro.md": {
+      "bytes": 2538,
+      "sha256": "9b76cda24dea3ca0945b4f28a41e9996749b1578dc8730d19bff1b0301bc7460"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_google_gemini-3_1-pro-preview.json": {
+      "bytes": 7997,
+      "sha256": "9514646b0fab9ab174e70613ec2f2d4f5b49829ee1126e253564d1d858c9c911"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_google_gemini-3_1-pro-preview.md": {
+      "bytes": 2527,
+      "sha256": "74b845b17041f0f89c5ea6b37453eafc1e175f3184e953e8a30b5ec9c5adcb40"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_openai_gpt-6_1-terra.json": {
+      "bytes": 9088,
+      "sha256": "87081db105cffc7101b05a7f166b5837942cb5d4272373c1e1fd36c910fa71a2"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_openai_gpt-6_1-terra.md": {
+      "bytes": 2508,
+      "sha256": "171fd386829a7c718132f72230069bd92be8d31ce19dbc7bb7ab37e6e744d473"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_x-ai_grok-4_7.json": {
+      "bytes": 9284,
+      "sha256": "a37baa7b06e24911129e58331db9743dedfc9365e8f0ae4d161b2eb659ee6188"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/smoke_x-ai_grok-4_7.md": {
+      "bytes": 2510,
+      "sha256": "1ddf24675505ff131e60a549453c16e5e638d5adefd6a4a1fd83601fc6624273"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/frontier_probe/volet2_autopsy.json": {
+      "bytes": 22036,
+      "sha256": "38de6b12a72994f0a38e181f4c93507f637f8f72a53affb91b03866d613f8a7b"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/model_selection.json": {
+      "bytes": 1760,
+      "sha256": "ed099af25e702a1f3327cf7eb8bcdbc9c011fc2c8b66cc2a6f70699d0c3b9496"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_anthropic_claude-haiku-5_5.json": {
+      "bytes": 177292,
+      "sha256": "0dcb6a0ed81c526446b1be19eac2df149f5f5e848e6020bb4504c223f6906f2d"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_anthropic_claude-haiku-5_5.md": {
+      "bytes": 2543,
+      "sha256": "2c9452962bd6e79fd5f4b36419c382cdfac39dd7e2cfcef6eacf5cb55964fbba"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_deepseek-chat.json": {
+      "bytes": 146223,
+      "sha256": "2734fc2b86054eef78461b6cbb24a3ddb7c3d616f586b9cc2bec1282b03cde28"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_deepseek-chat.md": {
+      "bytes": 2522,
+      "sha256": "5038127f392c459565106cc94e1e82a62d098ab3b6fd6b4818739705c76e39b4"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_google_gemini-3_1-flash-lite.json": {
+      "bytes": 136435,
+      "sha256": "7a57aae0b5f103045832fb1d41c91efe727b6d13e200d8fb2bd93c8b4b1a607b"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_google_gemini-3_1-flash-lite.md": {
+      "bytes": 2549,
+      "sha256": "f69ede1b6415a94e0610aa7d0b53da16e26a9834684f08c83829fcb010372c49"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_openai_gpt-4_1-mini.json": {
+      "bytes": 135266,
+      "sha256": "58fe0dfff16d3d791dbaf52db27fb650ced4b2749235df8fa363ee4ae3547bb1"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_openai_gpt-4_1-mini.md": {
+      "bytes": 2528,
+      "sha256": "2769b0f10b48b8821f0757cae805e211cec264670107c4510b49fa61b3c22953"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_qwen_qwen4-35b-a3b.json": {
+      "bytes": 192897,
+      "sha256": "36c6e8b0e564a6d4435b6d70ad77f01eda8be11a7c44d341b2a04378fee15f75"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_a_t1_heldout_replication/eval_t1_heldout_qwen_qwen4-35b-a3b.md": {
+      "bytes": 2532,
+      "sha256": "a317988c2a91659bdb46cda58747666d72b9c9148a816759a9201a8bcef2ed42"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_anthropic_claude-haiku-5_5.json": {
+      "bytes": 577644,
+      "sha256": "42eb2ccea29e72496623821de1139cdd7fa0744698db2fe1e39bd2cd3e7ae6f6"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_anthropic_claude-haiku-5_5.md": {
+      "bytes": 2675,
+      "sha256": "1301dd88cdfe55d8e60bfe912d8594f70dc0c34e0a898a77ff8918f5f8ecaf73"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_deepseek-chat.json": {
+      "bytes": 491485,
+      "sha256": "a46dafce3f6cf9927f35f8baf205c3e63ee819f44ec7ef53cfb4f742ec9d1b6a"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_deepseek-chat.md": {
+      "bytes": 2656,
+      "sha256": "ce5aa26e1e8a60d60717e5a4352c6cccea5e1a34b7ffdfec98028eff21824810"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_google_gemini-3_1-flash-lite.json": {
+      "bytes": 603823,
+      "sha256": "36446cf4ab11bf90dee3b2bba0f3e32c7e6c4c2d5644d09c2b8b9c3c07876197"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_google_gemini-3_1-flash-lite.md": {
+      "bytes": 2680,
+      "sha256": "b3d7c2f36e31df276e2e1c9000ef7a445d44aef11c48572e8156d72a94ff65c9"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_openai_gpt-4_1-mini.json": {
+      "bytes": 476890,
+      "sha256": "c8963ea4a88362ac2c71e99b4dbae46a4b77131c14302d10a8e876ea60da2220"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_openai_gpt-4_1-mini.md": {
+      "bytes": 2660,
+      "sha256": "f4468b4fef235753bfa0ad003e3b4f01c318b92945f1cdd814a652410124a0c4"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_qwen_qwen4-35b-a3b.json": {
+      "bytes": 639853,
+      "sha256": "3324293916c194400f79b8606d3b1ee81f6caa87d410a110b77a45b591ba0ae7"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/piste_b_t1_balanced_v2.0/eval_t1_heldout_qwen_qwen4-35b-a3b.md": {
+      "bytes": 2668,
+      "sha256": "7bd63654237e2461f68692e50b7219b9c11a8054e52adcf6200ddede5008640f"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/build_error_ledger.py": {
+      "bytes": 14192,
+      "sha256": "e11d3812c83ffc2ca7a77b892cc2a262d41727fe4010b66c30349143eee6b337"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/build_v1_2_0_package.py": {
+      "bytes": 11303,
+      "sha256": "e461987a91c671f8ce851b83b0facb9ddda2e35f21d4d54a19120c44f2f34b2f"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/package_config.json": {
+      "bytes": 10285,
+      "sha256": "1bbe4a29d6e31c5ab2fc6a08ff4c17e7883775b7c9a67a9366e142d2aafdeb28"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_anthropic_claude-haiku-5_5.csv": {
+      "bytes": 10962,
+      "sha256": "fd0312903b3b6d0767d37dcb56658f310bb169cfb3384d6f70f5270e8e5ce78d"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_anthropic_claude-haiku-5_5.jsonl": {
+      "bytes": 104534,
+      "sha256": "df36844eb583df170d05e911258f5f36cc8ff7962727df7f17d3f5381eab546c"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_deepseek-chat.csv": {
+      "bytes": 10630,
+      "sha256": "43912dc38708602f3dd4ecff948e5c6b4d553a08a55bef96c878c11f9d3e562f"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_deepseek-chat.jsonl": {
+      "bytes": 72703,
+      "sha256": "3ddc30aa6ffa353af638a31f457dca7c453b6e481fdd5c7315a22d7a815022cf"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_google_gemini-3_1-flash-lite.csv": {
+      "bytes": 11305,
+      "sha256": "abb8638666d6a9904d1a4a73bab382b23facc5da69bf180fe314a3461e442433"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_google_gemini-3_1-flash-lite.jsonl": {
+      "bytes": 64607,
+      "sha256": "95af30fee037692183b0ea7255c124d931189cc61b63235257cee61bcae4e761"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_openai_gpt-4_1-mini.csv": {
+      "bytes": 11337,
+      "sha256": "512acc110ff28882c9885cbc92f02a168c6c9de08ae1d97832d3550a1f14090a"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_openai_gpt-4_1-mini.jsonl": {
+      "bytes": 63540,
+      "sha256": "7501abc3ca6f577236b41797cb93b18aee65a52d6c4005794d888c42afcac744"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_qwen_qwen4-35b-a3b.csv": {
+      "bytes": 10543,
+      "sha256": "1a3c1d2cc20a07dd1a747a5c6a4be63ec56f267bbc6173038c1683b8b55fcc55"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_qwen_qwen4-35b-a3b.jsonl": {
+      "bytes": 120796,
+      "sha256": "3f59f09e3fd763d4616698607506bed38d239fc41932e385b1ef0bde6144588a"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_anthropic_claude-haiku-5_5.csv": {
+      "bytes": 26908,
+      "sha256": "82db1f69f9bc6cad03937afdb041ae011da808e4504da3342ee7e83974e8f221"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_anthropic_claude-haiku-5_5.jsonl": {
+      "bytes": 235276,
+      "sha256": "2833c1cda3c6a9686b3c5a3278aaa48eb10a22b21c359b878e85de6ce22c8f55"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek-chat.csv": {
+      "bytes": 26633,
+      "sha256": "b09e9fad39a71a42fe9a1e244c3cf96646c24de26b08d6e63caf999764b2a245"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek-chat.jsonl": {
+      "bytes": 148053,
+      "sha256": "58b8eb2ec90f0ee9c3938a5cad697d9a035471ec9779e21672b377939efd2310"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-flash-lite.csv": {
+      "bytes": 27499,
+      "sha256": "01ac2287ae6875df684095feadb8fa1fef3e1552cc21d1ccbafaa556ba83b5c3"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-flash-lite.jsonl": {
+      "bytes": 263082,
+      "sha256": "58ea235be02cf2483035b5ff9bd5d9ab9fec8bd45b2d97352c521dd843772581"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_openai_gpt-4_1-mini.csv": {
+      "bytes": 27217,
+      "sha256": "6e5ff96b6f9c35510e062fb015b19bc64a785594da1a52a9caf58b8d1b76875c"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_openai_gpt-4_1-mini.jsonl": {
+      "bytes": 137205,
+      "sha256": "7d816e69e23de6f3d9e7ebbeba431145771f72e0b6d9378b5264f20bcd6fa18a"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_qwen_qwen4-35b-a3b.csv": {
+      "bytes": 26888,
+      "sha256": "b76d8beabbf494e643bc8bdbe57d2e52d1377b4a5ca38edc593676732548c333"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_qwen_qwen4-35b-a3b.jsonl": {
+      "bytes": 299818,
+      "sha256": "8d8b48b8c749e3d6acb09d594cb1c2dc7a6933d92f608d3ccbc7f563def2c26c"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/recompute_stats.py": {
+      "bytes": 14223,
+      "sha256": "50815c8ebc4dd90aa55936abe043561fd0239154d738bd1e7c9fcb4e57db3077"
+    },
+    "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/verified_metrics.json": {
+      "bytes": 61082,
+      "sha256": "af9a54f4a5894a41da0c784990bfffd07796408051a4e08a1185fb46ce4dfe8f"
     }
   },
   "schema_version": "1.0.0"
