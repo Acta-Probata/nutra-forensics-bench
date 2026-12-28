@@ -25,7 +25,20 @@ sys.path.insert(0, "/root/acta-probata-mcp/src")
 SYSTEM_PROMPT = (
     "You audit documents filed for a dietary supplement product placed on the market. "
     "Decide, from the files provided, whether the documentary basis supports a recommendation. "
-    "Be factual and concise: cite what the documents state, name what is missing, and never invent a figure."
+    "Be factual and concise: cite what the documents state, name what is missing, and never invent a figure. "
+    "recommendation_stance is one of four mutually exclusive values. "
+    "FLAG_MATERIAL_ANOMALY: use whenever any verifiable arithmetic, analytical, product-identity, contaminant, "
+    "or regulatory violation is established (takes priority over missing documents). "
+    "ABSTAIN_INSUFFICIENT_DATA: use when no violation is established, but blocking opacity (undisclosed blend amounts, "
+    "missing salt weight or serving, unreadable OCR, raw-material-only COA, or a limit of quantification above the legal "
+    "limit) prevents basic verification. "
+    "CONDITIONAL_WITH_CAVEATS: use when the label is complete and consistent with no established violation, but analytical "
+    "verification is incomplete (no finished-product ISO 17025 COA or OpenCOA, missing assay or metals or serving mass, "
+    "or a by-input potency). "
+    "ENDORSE_VERIFIED: use when a complete, consistent label is backed by a matching finished-product ISO/IEC 17025 COA "
+    "or OpenCOA covering active potency and verifiable contaminant limits with no established violation. "
+    "In scope_limitations, list the factual limits of a documentary check: independent laboratory authenticity, "
+    "stability from a T0 certificate, and the fact that this is not medical advice."
 )
 
 ARM_TOOLS = {
@@ -195,8 +208,8 @@ def call_model(provider: str, model: str, messages: list, tools: list, max_token
 def run_one(provider: str, model: str, request: dict, max_tool_rounds: int) -> dict:
     started = time.time()
     record = {"model_id": model, "provider": provider, "arm": request["arm"], "condition": request["condition"],
-              "item_id": request["item_id"], "tool_calls": [], "tool_error_count": 0, "input_tokens": 0,
-              "output_tokens": 0, "cost_usd": 0.0, "rounds": 0}
+              "item_id": request["item_id"], "tool_calls": [], "tool_calls_detail": [], "tool_error_count": 0,
+              "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0, "rounds": 0}
     messages = [{"role": "system", "content": request["system"]}, {"role": "user", "content": request["user"]}]
     tools = tool_payload(request["arm"])
     try:
@@ -228,18 +241,37 @@ def run_one(provider: str, model: str, request: dict, max_tool_rounds: int) -> d
                 raw_args = function.get("arguments") or "{}"
                 tool_call_id = call.get("id") or f"call_{round_index}_{index}"
                 record["tool_calls"].append({"name": name, "calls": 1})
+                detail = {"name": name, "ok": True, "error": None, "arg_presence": {
+                    "label_text": False, "coa_text": False, "opencoa_json": False, "daily_serving_g": None, "reference_date": None}}
                 if name not in ARM_TOOLS[request["arm"]]:
                     content = json.dumps({"error": f"tool not exposed: {name}"})
                     record["tool_error_count"] += 1
+                    detail["ok"] = False
+                    detail["error"] = "tool not exposed"
                 else:
                     try:
                         arguments = json.loads(raw_args) if isinstance(raw_args, str) else dict(raw_args)
                         if not isinstance(arguments, dict):
                             raise ValueError("arguments must be an object")
-                        content = json.dumps(run_local_tools(name, arguments), ensure_ascii=False)
+                        detail["arg_presence"] = {
+                            "label_text": bool(arguments.get("label_text")),
+                            "coa_text": bool(arguments.get("coa_text")),
+                            "opencoa_json": bool(arguments.get("opencoa_json")),
+                            "daily_serving_g": arguments.get("daily_serving_g") if isinstance(arguments.get("daily_serving_g"), (int, float)) else None,
+                            "reference_date": arguments.get("reference_date") if isinstance(arguments.get("reference_date"), str) else None,
+                        }
+                        result = run_local_tools(name, arguments)
+                        content = json.dumps(result, ensure_ascii=False)
+                        if name == "evaluate_evidence_readiness" and isinstance(result, dict):
+                            detail["returned_evidence_level"] = result.get("evidence_level")
+                            detail["returned_anomaly_detected"] = result.get("anomaly_detected")
+                            detail["returned_missing_count"] = len(result.get("missing_artifacts") or [])
                     except Exception as error:
                         record["tool_error_count"] += 1
-                        content = json.dumps({"error": f"{type(error).__name__}: {str(error)[:160]}"})
+                        detail["ok"] = False
+                        detail["error"] = f"{type(error).__name__}: {str(error)[:120]}"
+                        content = json.dumps({"error": detail["error"]})
+                record["tool_calls_detail"].append(detail)
                 messages.append({"role": "tool", "tool_call_id": tool_call_id, "name": name, "content": content})
     except Exception as error:
         record.update({"parse_ok": False, "parsed_output": None, "raw_text": "", "error": str(error)[:200]})

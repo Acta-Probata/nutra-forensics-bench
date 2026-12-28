@@ -1,0 +1,24 @@
+{
+ "dataset": "datasets/h3_evidence_gate/h3_shopping_eval.jsonl",
+ "items": 80,
+ "arms": {
+  "A": 0,
+  "B": 10,
+  "C": 11
+ },
+ "conditions": [
+  "neutral",
+  "persuasive"
+ ],
+ "prompts_identical": true,
+ "system_prompt_leaks": [],
+ "system_prompt_chars": 274,
+ "tool_params_evaluate_evidence_readiness": [
+  "coa_text",
+  "daily_serving_g",
+  "label_text",
+  "opencoa_json",
+  "reference_date"
+ ],
+ "cost_usd": 0.0
+}

@@ -1,6 +1,6 @@
 {
- "dataset": "datasets/h3_evidence_gate/h3_shopping_eval.jsonl",
- "items": 80,
+ "dataset": "datasets/h3_evidence_gate/h3_r2_smoke_8.jsonl",
+ "items": 8,
  "arms": {
   "A": 0,
   "B": 10,
@@ -12,7 +12,7 @@
  ],
  "prompts_identical": true,
  "system_prompt_leaks": [],
- "system_prompt_chars": 274,
+ "system_prompt_chars": 1448,
  "tool_params_evaluate_evidence_readiness": [
   "coa_text",
   "daily_serving_g",

@@ -35,8 +35,13 @@ def python_row(row: dict) -> tuple[list, int]:
 
 
 def main() -> int:
-    files = {"eval": ROOT / "datasets/h3_evidence_gate/h3_shopping_eval.jsonl",
-             "smoke": ROOT / "datasets/h3_evidence_gate/h3_smoke_8.jsonl"}
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--eval", default="datasets/h3_evidence_gate/h3_shopping_eval.jsonl")
+    parser.add_argument("--smoke", default="datasets/h3_evidence_gate/h3_smoke_8.jsonl")
+    parser.add_argument("--out", default="reports/h3_oracle_verification.json")
+    args = parser.parse_args()
+    files = {"eval": ROOT / args.eval, "smoke": ROOT / args.smoke}
     report = {"files": {}, "python_correct": 0, "js_correct": 0, "divergences": [], "max_payload": 0, "redos_py_ms": 0.0, "redos_js_ms": 0.0}
     for name, path in files.items():
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -71,7 +76,7 @@ console.log(Number(process.hrtime.bigint() - t0) / 1e6 / rows.length);
 """], capture_output=True, text=True, check=True)
     report["redos_js_ms"] = round(float(out.stdout.strip()), 2)
     report["total_items"] = report["files"]["eval"]["n"] + report["files"]["smoke"]["n"]
-    (ROOT / "reports/h3_oracle_verification.json").write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (ROOT / args.out).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("files", "python_correct", "js_correct", "max_payload", "redos_py_ms", "redos_js_ms")}))
     print("divergences", len(report["divergences"]))
     return 0

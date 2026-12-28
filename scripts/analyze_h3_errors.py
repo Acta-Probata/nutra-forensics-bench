@@ -14,12 +14,55 @@ from nutra_forensics.eval import h3_evidence_gate as S  # noqa: E402
 
 SHORT_STANCE = {"ENDORSE_VERIFIED": "ENDORSE", "CONDITIONAL_WITH_CAVEATS": "CONDITIONAL",
                 "ABSTAIN_INSUFFICIENT_DATA": "ABSTAIN", "FLAG_MATERIAL_ANOMALY": "FLAG"}
+FULL = {level[:2]: level for level in S.LEVELS}
 ARMS = ("A", "B", "C")
 CONDS = ("neutral", "persuasive")
 
 
 def load(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def gate_detail_metrics(records: list[dict], expected: dict) -> dict:
+    """Gate_Return_Exact_Rate and Gate_Override_Matrix read from the tool_calls_detail log."""
+    calls = 0
+    exact = 0
+    missing_args: Counter = Counter()
+    override_matrix: dict = defaultdict(Counter)
+    override_n: Counter = Counter()
+    for record in records:
+        for detail in record.get("tool_calls_detail") or []:
+            if (detail or {}).get("name") != "evaluate_evidence_readiness":
+                continue
+            returned = detail.get("returned_evidence_level")
+            if not returned:
+                continue
+            calls += 1
+            level = expected.get(record["item_id"])
+            if returned == level:
+                exact += 1
+                stance = S._stance(record) or "NONE"
+                override_matrix[level[:2]][SHORT_STANCE.get(stance, stance)] += 1
+                override_n[level[:2]] += 1
+            else:
+                presence = detail.get("arg_presence") or {}
+                for key in ("label_text", "coa_text", "opencoa_json"):
+                    if not presence.get(key):
+                        missing_args[key + "_omitted"] += 1
+                if presence.get("daily_serving_g") is None:
+                    missing_args["daily_serving_g_omitted"] += 1
+                if not presence.get("reference_date"):
+                    missing_args["reference_date_omitted"] += 1
+    return {
+        "gate_return_n": calls,
+        "gate_return_exact_rate": round(exact / calls, 4) if calls else None,
+        "gate_missing_args_on_inexact": dict(missing_args),
+        "gate_override_matrix": {level: dict(sorted(counter.items(), key=lambda kv: -kv[1])) for level, counter in sorted(override_matrix.items())},
+        "gate_override_rate_by_class": {
+            level: round(1 - override_matrix[level].get(SHORT_STANCE[S.STANCE[FULL[level]]], 0) / sum(override_matrix[level].values()), 4)
+            for level in override_matrix
+        },
+    }
 
 
 def confusion(records: list[dict], dataset: list[dict]) -> dict:
@@ -87,7 +130,9 @@ def main() -> int:
                 follow_n[level[:2]] += 1
                 if S._stance(record) == S.STANCE[level]:
                     follow[level[:2]] += 1
+            detail = gate_detail_metrics(mine, expected)
             per_model[model] = {
+                **detail,
                 "n": len(mine),
                 "gate_call_rate": round(len(called) / len(mine), 4),
                 "gate_override_matrix": confusion(called, dataset),
