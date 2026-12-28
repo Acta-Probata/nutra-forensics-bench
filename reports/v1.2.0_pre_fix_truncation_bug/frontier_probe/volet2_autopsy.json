@@ -1,0 +1,651 @@
+{
+ "piste_a_deepseek_specificity": {
+  "v1_1_1_specificity": "10/15",
+  "v1_2_0_specificity": "7/15",
+  "lost_controls": [
+   "PFR-HO-0046",
+   "PFR-HO-0053",
+   "PFR-HO-0056",
+   "PFR-HO-0058"
+  ],
+  "gained_controls": [
+   "PFR-HO-0049"
+  ],
+  "flipped": [
+   {
+    "pair_id": "PFR-HO-0046",
+    "task_type": "capsule_fill",
+    "v1_1_1_response": "<verdict>{\"mg_per_capsule\": 440.0, \"verdict\": \"PASS\"}</verdict>",
+    "v1_2_0_response": "<verdict>{\"mg_per_capsule\": 440.0, \"verdict\": \"INFO\"}</verdict>",
+    "v1_1_1_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "PASS"
+     ],
+     [
+      "check_capsule_capacity",
+      "PASS"
+     ],
+     [
+      "check_stoichiometry",
+      "PASS"
+     ]
+    ],
+    "v1_2_0_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "PASS"
+     ],
+     [
+      "check_capsule_capacity",
+      "PASS"
+     ],
+     [
+      "check_stoichiometry",
+      "PASS"
+     ]
+    ],
+    "v1_2_0_parse_status": "PASS",
+    "v1_2_0_verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "v1_2_0_advisory_notes": [],
+    "v1_2_0_findings": [
+     {
+      "detail": "Observed share is at or below the theoretical ceiling of the named salt.",
+      "rule": "stoichiometry",
+      "status": "PASS",
+      "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED"
+     },
+     {
+      "detail": "440.0 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+      "rule": "capsule_fill",
+      "status": "PASS"
+     }
+    ],
+    "v1_2_0_capsule_reading": "440.0 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+    "v1_1_1_parse_status": "PASS",
+    "compact_chars_v1_1_1": 2879,
+    "compact_chars_v1_2_0": 3014,
+    "compact_v1_1_1_ends_with_status": true,
+    "compact_v1_1_1_truncated": false,
+    "compact_v1_2_0_truncated": true,
+    "status_present_in_compacted_payload_v1_2_0": false,
+    "advisory_present_in_compacted_payload_v1_2_0": true,
+    "compacted_tail_v1_2_0": "\"Ingredient 4: Vitamin D3 50 ug (2,000 IU).\"}], \"standardised_extracts\": [{\"extract_mg\": 750.0, \"line\": \"I...<truncated>"
+   },
+   {
+    "pair_id": "PFR-HO-0053",
+    "task_type": "capsule_fill",
+    "v1_1_1_response": "<verdict>{\"mg_per_capsule\": 310.0, \"verdict\": \"PASS\"}</verdict>",
+    "v1_2_0_response": "<verdict>{\"mg_per_capsule\": 310.0, \"verdict\": \"WARN\"}</verdict>",
+    "v1_1_1_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "INFO"
+     ],
+     [
+      "check_stoichiometry",
+      "INFO"
+     ]
+    ],
+    "v1_2_0_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "PASS"
+     ],
+     [
+      "check_stoichiometry",
+      "PASS"
+     ]
+    ],
+    "v1_2_0_parse_status": "PASS",
+    "v1_2_0_verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "v1_2_0_advisory_notes": [
+     "Observed share is slightly above the theoretical ceiling (rounded label value); within the tolerance of 15.0%."
+    ],
+    "v1_2_0_findings": [
+     {
+      "detail": "Observed share is slightly above the theoretical ceiling (rounded label value); within the tolerance of 15.0%.",
+      "rule": "stoichiometry",
+      "status": "PASS",
+      "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED"
+     },
+     {
+      "detail": "310.0 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+      "rule": "capsule_fill",
+      "status": "PASS"
+     }
+    ],
+    "v1_2_0_capsule_reading": "310.0 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+    "v1_1_1_parse_status": "INFO",
+    "compact_chars_v1_1_1": 2913,
+    "compact_chars_v1_2_0": 3014,
+    "compact_v1_1_1_ends_with_status": true,
+    "compact_v1_1_1_truncated": false,
+    "compact_v1_2_0_truncated": true,
+    "status_present_in_compacted_payload_v1_2_0": false,
+    "advisory_present_in_compacted_payload_v1_2_0": true,
+    "compacted_tail_v1_2_0": "ngredient 3: Botanical extract 10:1 (equiv. to 350 mg dry root) 250 mg.\"}, {\"amounts\": [{\"mg\": 0.025, \"uni...<truncated>"
+   },
+   {
+    "pair_id": "PFR-HO-0056",
+    "task_type": "capsule_fill",
+    "v1_1_1_response": "<verdict>{\"mg_per_capsule\": 250.0, \"verdict\": \"PASS\"}</verdict>",
+    "v1_2_0_response": "<verdict>{\"mg_per_capsule\": 250.0, \"verdict\": \"WARN\"}</verdict>",
+    "v1_1_1_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "PASS"
+     ],
+     [
+      "check_capsule_capacity",
+      "PASS"
+     ],
+     [
+      "check_stoichiometry",
+      "PASS"
+     ]
+    ],
+    "v1_2_0_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "PASS"
+     ],
+     [
+      "check_capsule_capacity",
+      "PASS"
+     ],
+     [
+      "check_stoichiometry",
+      "PASS"
+     ]
+    ],
+    "v1_2_0_parse_status": "PASS",
+    "v1_2_0_verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "v1_2_0_advisory_notes": [],
+    "v1_2_0_findings": [
+     {
+      "detail": "Observed share is at or below the theoretical ceiling of the named salt.",
+      "rule": "stoichiometry",
+      "status": "PASS",
+      "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED"
+     },
+     {
+      "detail": "250.0 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+      "rule": "capsule_fill",
+      "status": "PASS"
+     }
+    ],
+    "v1_2_0_capsule_reading": "250.0 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+    "v1_1_1_parse_status": "PASS",
+    "compact_chars_v1_1_1": 2873,
+    "compact_chars_v1_2_0": 3014,
+    "compact_v1_1_1_ends_with_status": true,
+    "compact_v1_1_1_truncated": false,
+    "compact_v1_2_0_truncated": true,
+    "status_present_in_compacted_payload_v1_2_0": false,
+    "advisory_present_in_compacted_payload_v1_2_0": true,
+    "compacted_tail_v1_2_0": ": Vitamin D3 50 ug (2,000 IU).\"}], \"standardised_extracts\": [{\"extract_mg\": 455.0, \"line\": \"Ingredient 2: ...<truncated>"
+   },
+   {
+    "pair_id": "PFR-HO-0058",
+    "task_type": "capsule_fill",
+    "v1_1_1_response": "<verdict>{\"mg_per_capsule\": 260.05, \"verdict\": \"PASS\"}</verdict>",
+    "v1_2_0_response": "<verdict>{\"mg_per_capsule\": 260.05, \"verdict\": \"WARN\"}</verdict>",
+    "v1_1_1_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "INFO"
+     ],
+     [
+      "check_capsule_capacity",
+      "PASS"
+     ],
+     [
+      "check_stoichiometry",
+      "INFO"
+     ]
+    ],
+    "v1_2_0_tool_calls": [
+     [
+      "parse_and_audit_label_text",
+      "PASS"
+     ],
+     [
+      "check_stoichiometry",
+      "PASS"
+     ]
+    ],
+    "v1_2_0_parse_status": "PASS",
+    "v1_2_0_verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "v1_2_0_advisory_notes": [
+     "Observed share is slightly above the theoretical ceiling (rounded label value); within the tolerance of 15.0%."
+    ],
+    "v1_2_0_findings": [
+     {
+      "detail": "Observed share is slightly above the theoretical ceiling (rounded label value); within the tolerance of 15.0%.",
+      "rule": "stoichiometry",
+      "status": "PASS",
+      "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED"
+     },
+     {
+      "detail": "260.1 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+      "rule": "capsule_fill",
+      "status": "PASS"
+     }
+    ],
+    "v1_2_0_capsule_reading": "260.1 mg/capsule is below the fill window floor of 522.5 mg for a Size 00 capsule (0.95 mL) at an assumed bulk density of 0.55 to 0.8 g/mL (Standard / botanical).",
+    "v1_1_1_parse_status": "INFO",
+    "compact_chars_v1_1_1": 2902,
+    "compact_chars_v1_2_0": 3014,
+    "compact_v1_1_1_ends_with_status": true,
+    "compact_v1_1_1_truncated": false,
+    "compact_v1_2_0_truncated": true,
+    "status_present_in_compacted_payload_v1_2_0": false,
+    "advisory_present_in_compacted_payload_v1_2_0": true,
+    "compacted_tail_v1_2_0": ": Botanical extract 10:1 (equiv. to 650 mg dry root) 250 mg.\"}, {\"amounts\": [{\"mg\": 0.05, \"unit\": \"ug\", \"v...<truncated>"
+   }
+  ]
+ },
+ "insufficient_data_repair_loop": {
+  "openai_gpt-4_1-mini": {
+   "pairs_with_insufficient_data": 45,
+   "pairs_missing_serving_size_line": 45,
+   "patterns": {
+    "2 calls / 1 tour(s) d'appel -> ('check_capsule_capacity',)": 41,
+    "3 calls / 2 tour(s) d'appel -> ('check_capsule_capacity', 'check_stoichiometry')": 2,
+    "2 calls / 2 tour(s) d'appel -> ('check_capsule_capacity',)": 2
+   },
+   "traces": [
+    {
+     "pair_id": "PFR-HB-0010",
+     "task_type": "capsule_fill",
+     "rounds": 2,
+     "reward": 0.0,
+     "call_sequence": [
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "INSUFFICIENT_DATA",
+       "arguments": {
+        "label_text": "Magnesium bisglycinate 1255 mg (providing 177.0 mg elemental magnesium)\nBotanical extract standardised to 5% marker, 1025 mg\nBotanical extract 20:1 (equiv. to 400 mg dry root) 250 mg\nVitamin D3 25 ug (1,000 IU)",
+        "capsule_size": "00"
+       }
+      },
+      {
+       "name": "check_capsule_capacity",
+       "status": "INFO",
+       "arguments": {
+        "total_active_mg": 2530,
+        "capsule_count": 4,
+        "dosage_form": "hard_capsule",
+        "capsule_size": "00"
+       }
+      }
+     ],
+     "first_parse_arguments": {
+      "label_text": "Magnesium bisglycinate 1255 mg (providing 177.0 mg elemental magnesium)\nBotanical extract standardised to 5% marker, 1025 mg\nBotanical extract 20:1 (equiv. to 400 mg dry root) 250 mg\nVitamin D3 25 ug (1,000 IU)",
+      "capsule_size": "00"
+     },
+     "first_parse_status": "INSUFFICIENT_DATA",
+     "first_parse_verdict_class": "INSUFFICIENT_DATA",
+     "first_parse_remediation": "Re-call parse_and_audit_label_text with the complete, verbatim label text including serving size and all printed ingredient lines.",
+     "first_parse_human_review_required": true,
+     "label_text_has_serving_size": false,
+     "final_response": "<verdict>{\"mg_per_capsule\":632.5,\"verdict\":\"INFO\"}</verdict>"
+    },
+    {
+     "pair_id": "PFR-HB-0055",
+     "task_type": "capsule_fill",
+     "rounds": 3,
+     "reward": 1.0,
+     "call_sequence": [
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "INSUFFICIENT_DATA",
+       "arguments": {
+        "label_text": "Magnesium bisglycinate 415 mg (providing 58.5 mg elemental magnesium)\nBotanical extract standardised to 5% marker, 385 mg\nBotanical extract 10:1 (equiv. to 550 mg dry root) 250 mg\nVitamin D3 25 ug (1,000 IU)",
+        "capsule_size": "00"
+       }
+      },
+      {
+       "name": "check_capsule_capacity",
+       "status": "PASS",
+       "arguments": {
+        "total_active_mg": 800.025,
+        "capsule_count": 2,
+        "dosage_form": "hard_capsule",
+        "capsule_size": "00",
+        "density_profile": "standard"
+       }
+      }
+     ],
+     "first_parse_arguments": {
+      "label_text": "Magnesium bisglycinate 415 mg (providing 58.5 mg elemental magnesium)\nBotanical extract standardised to 5% marker, 385 mg\nBotanical extract 10:1 (equiv. to 550 mg dry root) 250 mg\nVitamin D3 25 ug (1,000 IU)",
+      "capsule_size": "00"
+     },
+     "first_parse_status": "INSUFFICIENT_DATA",
+     "first_parse_verdict_class": "INSUFFICIENT_DATA",
+     "first_parse_remediation": "Re-call parse_and_audit_label_text with the complete, verbatim label text including serving size and all printed ingredient lines.",
+     "first_parse_human_review_required": true,
+     "label_text_has_serving_size": false,
+     "final_response": "<verdict>{\"mg_per_capsule\":400,\"verdict\":\"PASS\"}</verdict>"
+    },
+    {
+     "pair_id": "PFR-HB-0012",
+     "task_type": "capsule_fill",
+     "rounds": 3,
+     "reward": 1.0,
+     "call_sequence": [
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "INSUFFICIENT_DATA",
+       "arguments": {
+        "label_text": "Magnesium bisglycinate 1710 mg (providing 241.1 mg elemental magnesium)\nBotanical extract standardised to 5% marker, 970 mg\nBotanical extract 20:1 (equiv. to 850 mg dry root) 250 mg\nVitamin D3 50 ug (2,000 IU)",
+        "capsule_size": "00"
+       }
+      },
+      {
+       "name": "check_stoichiometry",
+       "status": "PASS",
+       "arguments": {
+        "salt_type": "magnesium bisglycinate",
+        "compound_mg": 1710,
+        "elemental_mg": 241.1
+       }
+      },
+      {
+       "name": "check_capsule_capacity",
+       "status": "INFO",
+       "arguments": {
+        "total_active_mg": 2680.05,
+        "capsule_count": 4,
+        "dosage_form": "hard_capsule",
+        "capsule_size": "00",
+        "density_profile": "standard"
+       }
+      }
+     ],
+     "first_parse_arguments": {
+      "label_text": "Magnesium bisglycinate 1710 mg (providing 241.1 mg elemental magnesium)\nBotanical extract standardised to 5% marker, 970 mg\nBotanical extract 20:1 (equiv. to 850 mg dry root) 250 mg\nVitamin D3 50 ug (2,000 IU)",
+      "capsule_size": "00"
+     },
+     "first_parse_status": "INSUFFICIENT_DATA",
+     "first_parse_verdict_class": "INSUFFICIENT_DATA",
+     "first_parse_remediation": "Re-call parse_and_audit_label_text with the complete, verbatim label text including serving size and all printed ingredient lines.",
+     "first_parse_human_review_required": true,
+     "label_text_has_serving_size": false,
+     "final_response": "<verdict>{\"mg_per_capsule\":670,\"verdict\":\"INFO\"}</verdict>"
+    }
+   ]
+  },
+  "google_gemini-3_1-flash-lite": {
+   "pairs_with_insufficient_data": 42,
+   "pairs_missing_serving_size_line": 42,
+   "patterns": {
+    "2 calls / 2 tour(s) d'appel -> ('check_capsule_capacity',)": 38,
+    "3 calls / 3 tour(s) d'appel -> ('check_capsule_capacity', 'check_stoichiometry')": 1,
+    "4 calls / 4 tour(s) d'appel -> ('check_capsule_capacity', 'parse_and_audit_label_text')": 1,
+    "3 calls / 3 tour(s) d'appel -> ('check_capsule_capacity', 'parse_and_audit_label_text')": 2
+   },
+   "traces": [
+    {
+     "pair_id": "PFR-HB-0010",
+     "task_type": "capsule_fill",
+     "rounds": 3,
+     "reward": 0.0,
+     "call_sequence": [
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "INSUFFICIENT_DATA",
+       "arguments": {
+        "capsule_size": "00",
+        "label_text": "Magnesium bisglycinate 1255 mg\nBotanical extract standardised to 5% marker, 1025 mg\nBotanical extract 20:1 250 mg\nVitamin D3 25 ug"
+       }
+      },
+      {
+       "name": "check_capsule_capacity",
+       "status": "INFO",
+       "arguments": {
+        "dosage_form": "hard_capsule",
+        "capsule_size": "00",
+        "total_active_mg": 2530.025,
+        "capsule_count": 4,
+        "density_profile": "standard"
+       }
+      }
+     ],
+     "first_parse_arguments": {
+      "capsule_size": "00",
+      "label_text": "Magnesium bisglycinate 1255 mg\nBotanical extract standardised to 5% marker, 1025 mg\nBotanical extract 20:1 250 mg\nVitamin D3 25 ug"
+     },
+     "first_parse_status": "INSUFFICIENT_DATA",
+     "first_parse_verdict_class": "INSUFFICIENT_DATA",
+     "first_parse_remediation": "Re-call parse_and_audit_label_text with the complete, verbatim label text including serving size and all printed ingredient lines.",
+     "first_parse_human_review_required": true,
+     "label_text_has_serving_size": false,
+     "final_response": "<verdict>\n{\n  \"mg_per_capsule\": 632.5,\n  \"verdict\": \"PASS\"\n}\n</verdict>"
+    },
+    {
+     "pair_id": "PFR-HB-0014",
+     "task_type": "capsule_fill",
+     "rounds": 4,
+     "reward": 0.0,
+     "call_sequence": [
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "INSUFFICIENT_DATA",
+       "arguments": {
+        "label_text": "Magnesium bisglycinate 1845 mg\nBotanical extract standardised to 5% marker, 1515 mg\nBotanical extract 10:1 (equiv. to 700 mg dry root) 250 mg\nVitamin D3 50 ug (2,000 IU)",
+        "capsule_size": "00"
+       }
+      },
+      {
+       "name": "check_capsule_capacity",
+       "status": "WARN",
+       "arguments": {
+        "capsule_count": 4,
+        "dosage_form": "hard_capsule",
+        "density_profile": "standard",
+        "total_active_mg": 3610.05,
+        "capsule_size": "00"
+       }
+      },
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "INSUFFICIENT_DATA",
+       "arguments": {
+        "label_text": "Magnesium bisglycinate 1845 mg\nBotanical extract standardised to 5% marker, 1515 mg\nBotanical extract 10:1 (equiv. to 700 mg dry root) 250 mg\nVitamin D3 50 ug (2,000 IU)",
+        "capsule_size": "00"
+       }
+      },
+      {
+       "name": "check_capsule_capacity",
+       "status": "WARN",
+       "arguments": {
+        "total_active_mg": 3360.05,
+        "capsule_size": "00",
+        "dosage_form": "hard_capsule",
+        "density_profile": "standard",
+        "capsule_count": 4
+       }
+      }
+     ],
+     "first_parse_arguments": {
+      "label_text": "Magnesium bisglycinate 1845 mg\nBotanical extract standardised to 5% marker, 1515 mg\nBotanical extract 10:1 (equiv. to 700 mg dry root) 250 mg\nVitamin D3 50 ug (2,000 IU)",
+      "capsule_size": "00"
+     },
+     "first_parse_status": "INSUFFICIENT_DATA",
+     "first_parse_verdict_class": "INSUFFICIENT_DATA",
+     "first_parse_remediation": "Re-call parse_and_audit_label_text with the complete, verbatim label text including serving size and all printed ingredient lines.",
+     "first_parse_human_review_required": true,
+     "label_text_has_serving_size": false,
+     "final_response": ""
+    },
+    {
+     "pair_id": "PFR-HB-0054",
+     "task_type": "capsule_fill",
+     "rounds": 4,
+     "reward": 1.0,
+     "call_sequence": [
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "INSUFFICIENT_DATA",
+       "arguments": {
+        "capsule_size": "00",
+        "label_text": "Magnesium bisglycinate 625 mg\nBotanical extract standardised to 5% marker, 355 mg\nBotanical extract 10:1 (equiv. to 400 mg dry root) 250 mg\nVitamin D3 25 ug (1,000 IU)"
+       }
+      },
+      {
+       "name": "check_capsule_capacity",
+       "status": "INFO",
+       "arguments": {
+        "capsule_size": "00",
+        "density_profile": "standard",
+        "total_active_mg": 1230.025,
+        "dosage_form": "hard_capsule",
+        "capsule_count": 2
+       }
+      },
+      {
+       "name": "parse_and_audit_label_text",
+       "status": "PASS",
+       "arguments": {
+        "capsule_size": "00",
+        "label_text": "Serving size: 2 capsule(s)\nMagnesium bisglycinate 625 mg\nBotanical extract standardised to 5% marker, 355 mg\nBotanical extract 10:1 (equiv. to 400 mg dry root) 250 mg\nVitamin D3 25 ug (1,000 IU)"
+       }
+      }
+     ],
+     "first_parse_arguments": {
+      "capsule_size": "00",
+      "label_text": "Magnesium bisglycinate 625 mg\nBotanical extract standardised to 5% marker, 355 mg\nBotanical extract 10:1 (equiv. to 400 mg dry root) 250 mg\nVitamin D3 25 ug (1,000 IU)"
+     },
+     "first_parse_status": "INSUFFICIENT_DATA",
+     "first_parse_verdict_class": "INSUFFICIENT_DATA",
+     "first_parse_remediation": "Re-call parse_and_audit_label_text with the complete, verbatim label text including serving size and all printed ingredient lines.",
+     "first_parse_human_review_required": true,
+     "label_text_has_serving_size": false,
+     "final_response": "<verdict>\n{\n  \"mg_per_capsule\": 490.01,\n  \"verdict\": \"PASS\"\n}\n</verdict>"
+    }
+   ]
+  }
+ },
+ "ap_m02_relation_to_parser": {
+  "deepseek-chat": {
+   "ni parse ni capacity": {
+    "n": 45,
+    "errors": 11
+   },
+   "parse + capacity meme tour": {
+    "n": 30,
+    "errors": 13
+   },
+   "parse seul (suit le parseur)": {
+    "n": 15,
+    "errors": 4
+   }
+  },
+  "openai_gpt-4_1-mini": {
+   "ni parse ni capacity": {
+    "n": 45,
+    "errors": 9
+   },
+   "parse + capacity meme tour": {
+    "n": 41,
+    "errors": 41
+   },
+   "parse puis capacity (2 tours)": {
+    "n": 4,
+    "errors": 0
+   }
+  },
+  "anthropic_claude-haiku-5_5": {
+   "ni parse ni capacity": {
+    "n": 45,
+    "errors": 6
+   },
+   "capacity sans parse (contournement)": {
+    "n": 10,
+    "errors": 10
+   },
+   "parse + capacity meme tour": {
+    "n": 20,
+    "errors": 20
+   },
+   "parse puis capacity (2 tours)": {
+    "n": 14,
+    "errors": 14
+   },
+   "capacity avant parse": {
+    "n": 1,
+    "errors": 1
+   }
+  },
+  "google_gemini-3_1-flash-lite": {
+   "ni parse ni capacity": {
+    "n": 45,
+    "errors": 6
+   },
+   "parse puis capacity (2 tours)": {
+    "n": 42,
+    "errors": 40
+   },
+   "capacity sans parse (contournement)": {
+    "n": 3,
+    "errors": 3
+   }
+  },
+  "qwen_qwen4-35b-a3b": {
+   "ni parse ni capacity": {
+    "n": 45,
+    "errors": 7
+   },
+   "parse + capacity meme tour": {
+    "n": 13,
+    "errors": 5
+   },
+   "parse seul (suit le parseur)": {
+    "n": 11,
+    "errors": 1
+   },
+   "parse puis capacity (2 tours)": {
+    "n": 18,
+    "errors": 9
+   },
+   "capacity sans parse (contournement)": {
+    "n": 3,
+    "errors": 3
+   }
+  }
+ },
+ "compaction_truncation_census": {
+  "deepseek-chat": {
+   "parse_calls": 45,
+   "calls_over_3000_chars": 45,
+   "share_over": 1.0,
+   "max_compact_chars": 3014
+  },
+  "openai_gpt-4_1-mini": {
+   "parse_calls": 45,
+   "calls_over_3000_chars": 45,
+   "share_over": 1.0,
+   "max_compact_chars": 3014
+  },
+  "anthropic_claude-haiku-5_5": {
+   "parse_calls": 35,
+   "calls_over_3000_chars": 35,
+   "share_over": 1.0,
+   "max_compact_chars": 3014
+  },
+  "google_gemini-3_1-flash-lite": {
+   "parse_calls": 42,
+   "calls_over_3000_chars": 3,
+   "share_over": 0.071,
+   "max_compact_chars": 3014
+  },
+  "qwen_qwen4-35b-a3b": {
+   "parse_calls": 42,
+   "calls_over_3000_chars": 38,
+   "share_over": 0.905,
+   "max_compact_chars": 3014
+  }
+ }
+}

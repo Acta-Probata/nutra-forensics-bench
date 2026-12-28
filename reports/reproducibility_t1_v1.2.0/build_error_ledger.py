@@ -38,19 +38,21 @@ ROOT_CAUSES = (
 )
 STRUCTURAL_FIXES = {
     "input_truncation": (
-        "parse_and_audit_label_text returns verdict_class/status INSUFFICIENT_DATA with "
-        "missing_fields ['serving_size_or_unit_count'] and an explicit remediation when the serving-size "
-        "line is missing; arm C allows up to four tool-calling rounds so the model can re-call with the "
-        "complete verbatim label"
+        "parse_and_audit_label_text returns verdict_class/status INSUFFICIENT_DATA with missing_fields "
+        "['serving_size_or_unit_count'] and a one-line remediation (pass serving_size_capsules or include "
+        "the serving-size line); the tool accepts serving_size_capsules as an integer so a label without "
+        "the printed serving line still resolves; arm C allows up to four tool-calling rounds"
     ),
     "llm_override_over_pass": (
-        "authoritative_total_mg_per_capsule, counted_mass_source, counted_lines and excluded_lines are "
-        "published; docstrings and skill forbid overriding a PASS or the authoritative total with mental "
-        "arithmetic"
+        "the payload opens with status, verdict_class, authoritative_total_mg_per_capsule and "
+        "advisory_notes; docstrings, skill and the MCP server description forbid overriding a PASS or the "
+        "authoritative total with mental arithmetic; the evaluation harness delivers the payload in "
+        "written order with an 8 000-character budget"
     ),
     "parser_status_ambiguity": (
         "separate advisory_notes and verdict_class; a stoichiometric rounding tolerance inside 15% is a "
-        "PASS with an advisory note and no longer degrades the overall status"
+        "PASS with an advisory note and no longer degrades the overall status; the payload is compact "
+        "(under 2 000 characters for a standard label) so the verdict is never pushed out of a budget"
     ),
     "salt_hydration_truncation": (
         "an ambiguous generic salt alias (e.g. magnesium malate) whose ratio matches another commercial "
@@ -58,12 +60,13 @@ STRUCTURAL_FIXES = {
         "AMBIGUOUS_SALT_HYDRATION_OR_GRADE"
     ),
     "extraction_equivalence_double_count": (
-        "excluded_lines names dry-herb equivalence lines as dry_herb_equivalence_not_physical_mass; "
+        "excluded_lines names dry-herb equivalence lines as dry_herb_equivalence; parse_and_audit_label_text "
+        "is the declared PRIMARY ENTRY POINT and check_capsule_capacity a LOW-LEVEL CALCULATOR ONLY; "
         "docstrings and skill forbid adding equivalence lines or IU in check_capsule_capacity"
     ),
     "tool_not_called": (
-        "docstrings and skill instruct calling parse_and_audit_label_text first with the complete, "
-        "verbatim label; no provider-specific change"
+        "parse_and_audit_label_text is the declared PRIMARY ENTRY POINT in its docstring and in the MCP "
+        "server description; the evaluation harness now reads those descriptions from the server itself"
     ),
 }
 STRUCTURAL_CLASSES = {
@@ -300,8 +303,27 @@ def main() -> int:
         "note": (
             "Counts are reported per root cause, per model family and per model slug. No average is "
             "computed across families. observed_after_v1_2 comes from the Piste A post-autopsy "
-            "regression check (same split t1_heldout_replication_v1.0, arm C, MCP v1.2.0)."
+            "regression check (same split t1_heldout_replication_v1.0, arm C, MCP v1.2.0, clean run). "
+            "Transparency: the first v1.2.0 evaluation run was hit by a harness bug that serialised every "
+            "tool answer with sorted keys and cut it at 3 000 characters, so the last two keys "
+            "(status, verdict_class) never reached the model; the pre-release probe found it, the harness "
+            "was fixed (8 000-character budget, keys kept in written order, schemas read from the "
+            "installed MCP server, max_tokens 8 192) and arm C was re-run before publication. The buggy "
+            "run is archived under reports/v1.2.0_pre_fix_truncation_bug/ and no figure of this ledger "
+            "comes from it. Piste A was replayed on deepseek-flash only (the family of the regression "
+            "under scrutiny): for the four other families observed_after_v1_2 is null and the status "
+            "follows the structural class alone; their post-fix behaviour is measured on Piste B "
+            "(reports/v1.2.0/piste_b_t1_balanced_v2.0)."
         ),
+        "methodology_notes": [
+            "The 9 AP-M01 blend_bound tasks of the balanced split v2.0 carry no conformity polarity: they "
+            "are neither compliant nor non-compliant witnesses, so they sit in the non-control arm and "
+            "are never counted as false rejections nor as false negatives; the balanced split counts "
+            "45 non-conforming and 45 compliant controls with that reserve stated.",
+            "tool_not_called is 0 because every arm C failure of v1.1.1 either called at least one tool "
+            "(118 of 123) or produced an empty final answer (5 of 123, classified input_truncation); no "
+            "failure answered without calling any tool, and the class stays declared even when empty.",
+        ],
     }
     import hashlib
 

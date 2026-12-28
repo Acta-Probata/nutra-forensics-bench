@@ -38,7 +38,13 @@ def test_package_files_and_frozen_dataset_integrity():
     assert config["piste_b"]["n_pairs"] == 90
     assert config["piste_b"]["n_non_compliant"] == 45
     assert config["piste_b"]["n_control"] == 45
-    assert len(config["models"]) == 5
+    assert len(config["models"]) == 7
+    assert config["piste_a"]["models"] == ["deepseek-chat"]
+    assert len(config["piste_b"]["models_standard"]) == 5
+    assert sorted(config["frontier_block"]["models"]) == [
+        "deepseek/deepseek-v4-pro",
+        "google/gemini-3.1-pro-preview",
+    ]
     assert config["piste_b"]["dataset_sha256"] == hashlib.sha256(
         (ROOT / "datasets" / "v1.1" / "t1_heldout_balanced_v2.0.jsonl").read_bytes()
     ).hexdigest()
@@ -53,10 +59,15 @@ def test_piste_a_and_piste_b_tables_have_one_file_per_model():
         "openai/gpt-4.1-mini",
         "anthropic/claude-haiku-5.5",
         "google/gemini-3.1-flash-lite",
+        "deepseek/deepseek-v4-pro",
+        "google/gemini-3.1-pro-preview",
     }
     files_a = sorted((PKG / "piste_a").glob("paired_results_*.jsonl"))
     files_b = sorted((PKG / "piste_b").glob("paired_results_*.jsonl"))
-    assert len(files_a) == 5 and len(files_b) == 5
+    assert len(files_a) == 1 and len(files_b) == 7
+    assert [p.name for p in files_a] == ["paired_results_deepseek-chat.jsonl"]
+    frontier = {m["slug"] for m in config["models"] if m.get("tier") == "frontier"}
+    assert frontier == {"deepseek/deepseek-v4-pro", "google/gemini-3.1-pro-preview"}
     for path in files_a:
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         assert len(rows) == 60
@@ -68,8 +79,13 @@ def test_piste_a_and_piste_b_tables_have_one_file_per_model():
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         assert len(rows) == 90
         assert sum(1 for row in rows if row["control_compliant"]) == 45
-        for key in ("arm_a_correct", "arm_b_correct", "arm_c_correct", "arm_c_parser_statuses"):
-            assert key in rows[0]
+        assert "arm_c_correct" in rows[0] and "arm_c_parser_statuses" in rows[0]
+        if path.stem.endswith("deepseek_deepseek-v4-pro") or path.stem.endswith("google_gemini-3_1-pro-preview"):
+            # frontier control block: arm C only, no arm A/B
+            assert "arm_a_correct" not in rows[0] and "arm_b_correct" not in rows[0]
+        else:
+            for key in ("arm_a_correct", "arm_b_correct"):
+                assert key in rows[0]
         assert "sk-" not in path.read_text(encoding="utf-8")
         assert path.with_suffix(".csv").exists()
 
@@ -85,27 +101,35 @@ def test_recompute_stats_reproduces_the_stored_metrics_for_every_model():
     recomputed = json.loads(result.stdout)
     stored = _pkg_json("verified_metrics.json")
     assert recomputed == stored
-    assert stored["models_evaluated"] == 5
+    assert stored["models_evaluated"] == 7
     for name, block in stored["models"].items():
-        piste_a = block["piste_a"]
-        assert piste_a["verification"]["all_match"] is True, name
-        assert piste_a["arms"]["arm_c"]["sensitivity"]["n"] == 45
-        assert piste_a["arms"]["arm_c"]["specificity"]["n"] == 15
-        assert "mcnemar_v1_1_1_vs_v1_2_0_arm_c" in piste_a
+        if "piste_a" in block:
+            piste_a = block["piste_a"]
+            assert piste_a["verification"]["all_match"] is True, name
+            assert piste_a["arms"]["arm_c"]["sensitivity"]["n"] == 45
+            assert piste_a["arms"]["arm_c"]["specificity"]["n"] == 15
+            assert "mcnemar_v1_1_1_vs_v1_2_0_arm_c" in piste_a
+            assert piste_a["cost_usd"] is not None
         piste_b = block["piste_b"]
         assert piste_b["verification"]["all_match"] is True, name
         assert piste_b["n_pairs"] == 90 and piste_b["n_non_conforming"] == 45 and piste_b["n_controls"] == 45
+        assert piste_b["cost_usd"] is not None
+        assert "insufficient_data" in piste_b
+        if piste_b["tier"] == "frontier":
+            assert piste_b["arms_run"] == ["arm_c"]
+            assert set(piste_b["arms"]) == {"arm_c"}
+            assert "mcnemar" not in piste_b
+            continue
+        assert piste_b["arms_run"] == ["arm_a", "arm_b", "arm_c"]
         for arm in ("arm_a", "arm_b", "arm_c"):
             assert piste_b["arms"][arm]["sensitivity"]["n"] == 45
             assert piste_b["arms"][arm]["specificity"]["n"] == 45
             assert "balanced_accuracy" in piste_b["arms"][arm]
-        assert "insufficient_data" in piste_b
         assert set(piste_b["mcnemar"]) == {"all_pairs_n90", "non_conforming_pairs_n45", "controls_n45"}
         for subset in piste_b["mcnemar"].values():
             assert set(subset) == {"arm_a_vs_arm_b", "arm_a_vs_arm_c", "arm_b_vs_arm_c"}
             for matrix in subset.values():
                 assert "both_correct" in matrix and "mcnemar_exact_p" in matrix
-        assert piste_b["cost_usd"] is not None and piste_a["cost_usd"] is not None
 
 
 def test_error_ledger_entries_are_complete_and_summary_matches():
@@ -145,7 +169,9 @@ def test_error_ledger_entries_are_complete_and_summary_matches():
         assert entry["status"] in allowed_status
         assert entry["split_id"] == "t1_heldout_replication_v1.0"
         assert entry["structural_fix_applied"]
-        assert entry["observed_after_v1_2"] is not None
+        # Piste A was replayed on deepseek-flash only: the four other families carry a null after-state
+        if entry["model_slug"] == "deepseek-flash":
+            assert entry["observed_after_v1_2"] is not None
         assert "sk-" not in json.dumps(entry)
 
     summary = json.loads(LEDGER_SUMMARY.read_text(encoding="utf-8"))

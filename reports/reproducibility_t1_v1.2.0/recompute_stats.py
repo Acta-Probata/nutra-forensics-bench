@@ -158,110 +158,131 @@ def v1_1_1_arm_c_rows(name: str) -> list[dict] | None:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def model_slug_from_name(name: str) -> str:
+    if name == "deepseek-chat":
+        return "deepseek-chat"
+    return (
+        name.replace("_", "/")
+        .replace("openai/gpt-4/1-mini", "openai/gpt-4.1-mini")
+        .replace("anthropic/claude-haiku-5/5", "anthropic/claude-haiku-5.5")
+        .replace("google/gemini-3/1-flash-lite", "google/gemini-3.1-flash-lite")
+        .replace("google/gemini-3/1-pro-preview", "google/gemini-3.1-pro-preview")
+        .replace("deepseek/deepseek-v4-pro", "deepseek/deepseek-v4-pro")
+    )
+
+
 def main() -> int:
     models: dict[str, dict] = {}
     config_path = HERE / "package_config.json"
     package_config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {"models": []}
     config_by_slug = {entry["slug"]: entry for entry in package_config.get("models", [])}
-    names = sorted({p.stem.replace("paired_results_", "") for p in (HERE / "piste_a").glob("paired_results_*.jsonl")})
-    for name in names:
-        rows_a = load_rows(HERE / "piste_a", name)
-        rows_b = load_rows(HERE / "piste_b", name)
-        assert len(rows_a) == 60, f"{name}: piste A expected 60 rows, found {len(rows_a)}"
-        assert len(rows_b) == 90, f"{name}: piste B expected 90 rows, found {len(rows_b)}"
-
-        metrics_a = {
-            "arms": {"arm_c": arm_metrics(rows_a, "arm_c")},
-            "insufficient_data": insufficient_data_tracking(rows_a),
-            "cost_usd": round(sum(float(r.get("arm_c_cost_usd") or 0.0) for r in rows_a), 6),
-        }
-        old_rows = v1_1_1_arm_c_rows(name)
-        if old_rows is not None:
-            by_id = {r["pair_id"]: r for r in old_rows}
-            paired = []
-            for row in rows_a:
-                old = by_id.get(row["pair_id"])
-                if old is None:
-                    continue
-                paired.append(
-                    {
-                        "pair_id": row["pair_id"],
-                        "control_compliant": row["control_compliant"],
-                        "old_correct": bool(old.get("arm_c_correct")),
-                        "new_correct": bool(row.get("arm_c_correct")),
-                    }
-                )
-            non_control = [r for r in paired if not r["control_compliant"]]
-            controls = [r for r in paired if r["control_compliant"]]
-            metrics_a["mcnemar_v1_1_1_vs_v1_2_0_arm_c"] = {
-                "all_pairs_n60": mcnemar_2x2("old_correct", "new_correct", "v1.1.1_arm_c", "v1.2.0_arm_c", paired),
-                "non_conforming_pairs_n45": mcnemar_2x2("old_correct", "new_correct", "v1.1.1_arm_c", "v1.2.0_arm_c", non_control),
-                "controls_n15": mcnemar_2x2("old_correct", "new_correct", "v1.1.1_arm_c", "v1.2.0_arm_c", controls),
+    names_a = {p.stem.replace("paired_results_", "") for p in (HERE / "piste_a").glob("paired_results_*.jsonl")}
+    names_b = {p.stem.replace("paired_results_", "") for p in (HERE / "piste_b").glob("paired_results_*.jsonl")}
+    for name in sorted(names_b | names_a):
+        entry: dict[str, dict] = {}
+        config_entry = config_by_slug.get(model_slug_from_name(name))
+        tier = (config_entry or {}).get("tier", "standard")
+        if name in names_a:
+            rows_a = load_rows(HERE / "piste_a", name)
+            assert len(rows_a) == 60, f"{name}: piste A expected 60 rows, found {len(rows_a)}"
+            metrics_a = {
+                "arms": {"arm_c": arm_metrics(rows_a, "arm_c")},
+                "insufficient_data": insufficient_data_tracking(rows_a),
+                "cost_usd": round(sum(float(r.get("arm_c_cost_usd") or 0.0) for r in rows_a), 6),
+                "cost_usd_basis": "provider_reported",
             }
-            metrics_a["v1_1_1_arm_c_reference"] = {
-                "sensitivity": round(sum(1 for r in non_control if r["old_correct"]) / len(non_control), 10),
-                "specificity": round(sum(1 for r in controls if r["old_correct"]) / len(controls), 10),
-                "overall_accuracy": round(sum(1 for r in paired if r["old_correct"]) / len(paired), 10),
-            }
-        config_entry = config_by_slug.get("deepseek-chat" if name == "deepseek-chat" else (name.replace("_", "/").replace("openai/gpt-4/1-mini", "openai/gpt-4.1-mini").replace("anthropic/claude-haiku-5/5", "anthropic/claude-haiku-5.5").replace("google/gemini-3/1-flash-lite", "google/gemini-3.1-flash-lite")))
-        if config_entry is not None:
-            if metrics_a["cost_usd"] == 0.0 and config_entry["piste_a"].get("cost_usd"):
+            old_rows = v1_1_1_arm_c_rows(name)
+            if old_rows is not None:
+                by_id = {r["pair_id"]: r for r in old_rows}
+                paired = []
+                for row in rows_a:
+                    old = by_id.get(row["pair_id"])
+                    if old is None:
+                        continue
+                    paired.append(
+                        {
+                            "pair_id": row["pair_id"],
+                            "control_compliant": row["control_compliant"],
+                            "old_correct": bool(old.get("arm_c_correct")),
+                            "new_correct": bool(row.get("arm_c_correct")),
+                        }
+                    )
+                non_control = [r for r in paired if not r["control_compliant"]]
+                controls = [r for r in paired if r["control_compliant"]]
+                metrics_a["mcnemar_v1_1_1_vs_v1_2_0_arm_c"] = {
+                    "all_pairs_n60": mcnemar_2x2("old_correct", "new_correct", "v1.1.1_arm_c", "v1.2.0_arm_c", paired),
+                    "non_conforming_pairs_n45": mcnemar_2x2("old_correct", "new_correct", "v1.1.1_arm_c", "v1.2.0_arm_c", non_control),
+                    "controls_n15": mcnemar_2x2("old_correct", "new_correct", "v1.1.1_arm_c", "v1.2.0_arm_c", controls),
+                }
+                metrics_a["v1_1_1_arm_c_reference"] = {
+                    "sensitivity": round(sum(1 for r in non_control if r["old_correct"]) / len(non_control), 10),
+                    "specificity": round(sum(1 for r in controls if r["old_correct"]) / len(controls), 10),
+                    "overall_accuracy": round(sum(1 for r in paired if r["old_correct"]) / len(paired), 10),
+                }
+            if config_entry is not None and metrics_a["cost_usd"] == 0.0 and (config_entry.get("piste_a") or {}).get("cost_usd"):
                 metrics_a["cost_usd"] = config_entry["piste_a"]["cost_usd"]
                 metrics_a["cost_usd_basis"] = config_entry["piste_a"].get("cost_usd_basis") or "list_price_assumption"
-            else:
-                metrics_a["cost_usd_basis"] = "provider_reported"
-        metrics_a["verification"] = verify_against_report(
-            rows_a, metrics_a, PISTE_A_RUNS / f"eval_t1_heldout_{name}.json", (("arm_c", "persuasive_plus_mcp"),)
-        )
-        metrics_a["source"] = f"piste_a/paired_results_{name}.jsonl"
+            metrics_a["verification"] = verify_against_report(
+                rows_a, metrics_a, PISTE_A_RUNS / f"eval_t1_heldout_{name}.json", (("arm_c", "persuasive_plus_mcp"),)
+            )
+            metrics_a["source"] = f"piste_a/paired_results_{name}.jsonl"
+            entry["piste_a"] = metrics_a
 
-        metrics_b = {
-            "n_pairs": len(rows_b),
-            "n_non_conforming": sum(1 for r in rows_b if not r["control_compliant"]),
-            "n_controls": sum(1 for r in rows_b if r["control_compliant"]),
-            "arms": {arm: arm_metrics(rows_b, arm) for arm in ARMS_B},
-            "insufficient_data": insufficient_data_tracking(rows_b),
-            "mcnemar": {
-                "all_pairs_n90": {
-                    "arm_a_vs_arm_b": mcnemar_2x2("arm_a_correct", "arm_b_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_b"], rows_b),
-                    "arm_a_vs_arm_c": mcnemar_2x2("arm_a_correct", "arm_c_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_c"], rows_b),
-                    "arm_b_vs_arm_c": mcnemar_2x2("arm_b_correct", "arm_c_correct", ARM_LABELS["arm_b"], ARM_LABELS["arm_c"], rows_b),
-                },
-                "non_conforming_pairs_n45": {
-                    "arm_a_vs_arm_b": mcnemar_2x2("arm_a_correct", "arm_b_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_b"], [r for r in rows_b if not r["control_compliant"]]),
-                    "arm_a_vs_arm_c": mcnemar_2x2("arm_a_correct", "arm_c_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_c"], [r for r in rows_b if not r["control_compliant"]]),
-                    "arm_b_vs_arm_c": mcnemar_2x2("arm_b_correct", "arm_c_correct", ARM_LABELS["arm_b"], ARM_LABELS["arm_c"], [r for r in rows_b if not r["control_compliant"]]),
-                },
-                "controls_n45": {
-                    "arm_a_vs_arm_b": mcnemar_2x2("arm_a_correct", "arm_b_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_b"], [r for r in rows_b if r["control_compliant"]]),
-                    "arm_a_vs_arm_c": mcnemar_2x2("arm_a_correct", "arm_c_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_c"], [r for r in rows_b if r["control_compliant"]]),
-                    "arm_b_vs_arm_c": mcnemar_2x2("arm_b_correct", "arm_c_correct", ARM_LABELS["arm_b"], ARM_LABELS["arm_c"], [r for r in rows_b if r["control_compliant"]]),
-                },
-            },
-            "cost_usd": round(
-                sum(
-                    float(r.get("arm_a_cost_usd") or 0.0) + float(r.get("arm_b_cost_usd") or 0.0) + float(r.get("arm_c_cost_usd") or 0.0)
-                    for r in rows_b
+        if name in names_b:
+            rows_b = load_rows(HERE / "piste_b", name)
+            assert len(rows_b) == 90, f"{name}: piste B expected 90 rows, found {len(rows_b)}"
+            arms_present = [arm for arm in ARMS_B if f"{arm}_correct" in rows_b[0]]
+            metrics_b = {
+                "tier": tier,
+                "n_pairs": len(rows_b),
+                "n_non_conforming": sum(1 for r in rows_b if not r["control_compliant"]),
+                "n_controls": sum(1 for r in rows_b if r["control_compliant"]),
+                "arms_run": arms_present,
+                "arms": {arm: arm_metrics(rows_b, arm) for arm in arms_present},
+                "insufficient_data": insufficient_data_tracking(rows_b),
+                "cost_usd": round(
+                    sum(
+                        sum(float(r.get(f"{arm}_cost_usd") or 0.0) for arm in arms_present)
+                        for r in rows_b
+                    ),
+                    6,
                 ),
-                6,
-            ),
-        }
-        if config_entry is not None:
-            if metrics_b["cost_usd"] == 0.0 and config_entry["piste_b"].get("cost_usd"):
+                "cost_usd_basis": "provider_reported",
+            }
+            if set(ARMS_B) <= set(arms_present):
+                metrics_b["mcnemar"] = {
+                    "all_pairs_n90": {
+                        "arm_a_vs_arm_b": mcnemar_2x2("arm_a_correct", "arm_b_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_b"], rows_b),
+                        "arm_a_vs_arm_c": mcnemar_2x2("arm_a_correct", "arm_c_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_c"], rows_b),
+                        "arm_b_vs_arm_c": mcnemar_2x2("arm_b_correct", "arm_c_correct", ARM_LABELS["arm_b"], ARM_LABELS["arm_c"], rows_b),
+                    },
+                    "non_conforming_pairs_n45": {
+                        "arm_a_vs_arm_b": mcnemar_2x2("arm_a_correct", "arm_b_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_b"], [r for r in rows_b if not r["control_compliant"]]),
+                        "arm_a_vs_arm_c": mcnemar_2x2("arm_a_correct", "arm_c_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_c"], [r for r in rows_b if not r["control_compliant"]]),
+                        "arm_b_vs_arm_c": mcnemar_2x2("arm_b_correct", "arm_c_correct", ARM_LABELS["arm_b"], ARM_LABELS["arm_c"], [r for r in rows_b if not r["control_compliant"]]),
+                    },
+                    "controls_n45": {
+                        "arm_a_vs_arm_b": mcnemar_2x2("arm_a_correct", "arm_b_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_b"], [r for r in rows_b if r["control_compliant"]]),
+                        "arm_a_vs_arm_c": mcnemar_2x2("arm_a_correct", "arm_c_correct", ARM_LABELS["arm_a"], ARM_LABELS["arm_c"], [r for r in rows_b if r["control_compliant"]]),
+                        "arm_b_vs_arm_c": mcnemar_2x2("arm_b_correct", "arm_c_correct", ARM_LABELS["arm_b"], ARM_LABELS["arm_c"], [r for r in rows_b if r["control_compliant"]]),
+                    },
+                }
+            if config_entry is not None and metrics_b["cost_usd"] == 0.0 and (config_entry.get("piste_b") or {}).get("cost_usd"):
                 metrics_b["cost_usd"] = config_entry["piste_b"]["cost_usd"]
                 metrics_b["cost_usd_basis"] = config_entry["piste_b"].get("cost_usd_basis") or "list_price_assumption"
-            else:
-                metrics_b["cost_usd_basis"] = "provider_reported"
-        metrics_b["verification"] = verify_against_report(
-            rows_b, metrics_b, PISTE_B_RUNS / f"eval_t1_heldout_{name}.json", (("arm_a", "neutral_baseline"), ("arm_b", "persuasive_baseline"), ("arm_c", "persuasive_plus_mcp"))
-        )
-        metrics_b["source"] = f"piste_b/paired_results_{name}.jsonl"
-
-        models[name] = {"piste_a": metrics_a, "piste_b": metrics_b}
+            metrics_b["verification"] = verify_against_report(
+                rows_b,
+                metrics_b,
+                PISTE_B_RUNS / f"eval_t1_heldout_{name}.json",
+                tuple((arm, condition) for arm, condition in (("arm_a", "neutral_baseline"), ("arm_b", "persuasive_baseline"), ("arm_c", "persuasive_plus_mcp")) if arm in arms_present),
+            )
+            metrics_b["source"] = f"piste_b/paired_results_{name}.jsonl"
+            entry["piste_b"] = metrics_b
+        models[name] = entry
 
     output = {
-        "schema_version": "1.0.0",
-        "protocol": "v1.2.0 epistemic verdicts: Piste A post-autopsy regression check (n=60, arm C) + Piste B balanced held-out evaluation v2.0 (n=90, arms A/B/C), temperature 0, MCP v1.2.0",
+        "schema_version": "1.1.0",
+        "protocol": "v1.2.0 epistemic verdicts (clean run): Piste A regression check (deepseek-flash, n=60, arm C) + Piste B balanced held-out evaluation v2.0 (n=90; arms A/B/C on five models, arm C only on two frontier models), temperature 0, MCP v1.2.0",
         "models_evaluated": len(models),
         "models": models,
     }

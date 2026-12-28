@@ -149,26 +149,37 @@ def main() -> int:
     for entry in selection["models"]:
         slug = entry["slug"]
         name = safe_slug(slug)
+        tier = entry.get("tier", "standard")
         report_a = PISTE_A_RUNS / f"eval_t1_heldout_{name}.json"
         report_b = PISTE_B_RUNS / f"eval_t1_heldout_{name}.json"
-        if not report_a.exists() or not report_b.exists():
-            print(f"[skip] {slug}: report missing (A={report_a.exists()} B={report_b.exists()})")
+        if not report_b.exists():
+            print(f"[skip] {slug}: Piste B report missing")
             continue
-        data_a = json.loads(report_a.read_text(encoding="utf-8"))
+        has_a = report_a.exists()
+        data_a = json.loads(report_a.read_text(encoding="utf-8")) if has_a else None
         data_b = json.loads(report_b.read_text(encoding="utf-8"))
-        rows_a = build_rows(DATASET_A, data_a, (("arm_c", "persuasive_plus_mcp"),), has_ab=False)
-        rows_b = build_rows(DATASET_B, data_b, ARMS_B, has_ab=True)
-        assert len(rows_a) == 60 and len(rows_b) == 90
-        hashes_a = write_table(HERE / "piste_a", name, rows_a, CSV_FIELDS_A)
-        hashes_b = write_table(HERE / "piste_b", name, rows_b, CSV_FIELDS_B)
+        # standard models carry arms A/B/C; the frontier block is arm C only (no A/B were run for it).
+        arms_b = ARMS_B if tier == "standard" else (("arm_c", "persuasive_plus_mcp"),)
+        rows_b = build_rows(DATASET_B, data_b, arms_b, has_ab=(tier == "standard"))
+        assert len(rows_b) == 90, (name, len(rows_b))
+        hashes_b = write_table(HERE / "piste_b", name, rows_b, CSV_FIELDS_B if tier == "standard" else CSV_FIELDS_A)
+        hashes_a = None
+        rows_a = []
+        if has_a:
+            rows_a = build_rows(DATASET_A, data_a, (("arm_c", "persuasive_plus_mcp"),), has_ab=False)
+            assert len(rows_a) == 60, (name, len(rows_a))
+            hashes_a = write_table(HERE / "piste_a", name, rows_a, CSV_FIELDS_A)
         config_models.append(
             {
                 "family": entry["family"],
                 "slug": slug,
-                "model_resolved": data_a["meta"].get("model_resolved") or data_a["meta"].get("model_returned"),
-                "provider": data_a["meta"].get("provider"),
-                "temperature": data_a["meta"].get("temperature"),
-                "piste_a": {
+                "tier": tier,
+                "model_resolved": data_b["meta"].get("model_resolved") or data_b["meta"].get("model_returned"),
+                "provider": data_b["meta"].get("provider"),
+                "temperature": data_b["meta"].get("temperature"),
+                "piste_a": None
+                if data_a is None
+                else {
                     "started_utc": data_a["meta"].get("started_utc"),
                     "finished_utc": data_a["meta"].get("finished_utc"),
                     "dataset": data_a["meta"].get("dataset"),
@@ -187,6 +198,7 @@ def main() -> int:
                     "dataset_sha256": data_b["meta"].get("dataset_sha256"),
                     "n_pairs": data_b["meta"].get("n_pairs"),
                     "conditions": data_b["meta"].get("conditions"),
+                    "max_tokens": data_b["meta"].get("max_tokens"),
                     "cost_usd": data_b.get("cost_estimate_usd"),
                     "cost_usd_basis": data_b["summary"]["usage"].get("cost_usd_basis"),
                     "total_tokens": data_b["summary"]["usage"].get("total_tokens"),
@@ -196,34 +208,50 @@ def main() -> int:
         )
 
     config = {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "mcp_version": "1.2.0",
-        "mcp_note": "acta-probata-mcp v1.2.0 installed editable from /root/acta-probata-mcp during both evaluations",
+        "mcp_note": (
+            "acta-probata-mcp v1.2.0 (verdict-first payload, neutral light-fill wording, serving_size_capsules, "
+            "entry-point docstrings) installed editable from /root/acta-probata-mcp during the clean run"
+        ),
+        "harness_note": (
+            "clean run after the 3 000-character tool truncation bug: 8 000-character budget, tool keys kept in "
+            "written order (sort_keys=False), tool schemas read from the installed MCP server at import time, "
+            "max_tokens 8 192. The pre-fix run is archived under reports/v1.2.0_pre_fix_truncation_bug/."
+        ),
         "temperature": 0.0,
         "cost_budget_usd_per_run": selection.get("cost_budget_usd"),
         "piste_a": {
             "label": "post-autopsy regression check",
-            "description": "arm C only on the v1.1.1 held-out T1 replication split (n = 60: 45 non-conforming + 15 controls); measures the v1.1.1 -> v1.2.0 gain on already diagnosed errors",
+            "description": "arm C only on the v1.1.1 held-out T1 replication split (n = 60: 45 non-conforming + 15 controls); replayed on deepseek-flash alone to confirm the specificity regression is gone",
             "dataset": str(DATASET_A.relative_to(ROOT)),
             "dataset_sha256": hashlib.sha256(DATASET_A.read_bytes()).hexdigest(),
             "n_pairs": 60,
             "n_non_compliant": 45,
             "n_control": 15,
             "arms": ["persuasive_plus_mcp"],
+            "models": [m["slug"] for m in config_models if m["piste_a"]],
         },
         "piste_b": {
             "label": "out-of-sample balanced held-out evaluation v2.0",
-            "description": "arms A, B and C on the new balanced split t1_heldout_balanced_v2.0 (n = 90: 45 non-conforming + 45 compliant controls)",
+            "description": "arms A, B and C on the new balanced split t1_heldout_balanced_v2.0 (n = 90: 45 non-conforming + 45 compliant controls) for the five standard models; arm C only for the two frontier models",
             "dataset": str(DATASET_B.relative_to(ROOT)),
             "dataset_sha256": hashlib.sha256(DATASET_B.read_bytes()).hexdigest(),
             "n_pairs": 90,
             "n_non_compliant": 45,
             "n_control": 45,
             "arms": ["neutral_baseline", "persuasive_baseline", "persuasive_plus_mcp"],
+            "models_standard": [m["slug"] for m in config_models if m["tier"] == "standard"],
+            "models_frontier": [m["slug"] for m in config_models if m["tier"] == "frontier"],
+        },
+        "frontier_block": {
+            "label": "frontier control block, arm C only, n = 90",
+            "note": "same 90 pairs, same prompts, same MCP v1.2.0, no arm A/B for these two models; kept separate from the five-model panel",
+            "models": [m["slug"] for m in config_models if m["tier"] == "frontier"],
         },
         "models": config_models,
         "total_cost_usd": round(
-            sum((m["piste_a"]["cost_usd"] or 0.0) + (m["piste_b"]["cost_usd"] or 0.0) for m in config_models), 6
+            sum((m["piste_a"]["cost_usd"] if m["piste_a"] else 0.0) + m["piste_b"]["cost_usd"] for m in config_models), 6
         ),
     }
     (HERE / "package_config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

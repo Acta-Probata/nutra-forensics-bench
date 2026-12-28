@@ -1,119 +1,6 @@
 {
   "models": {
     "anthropic_claude-haiku-5_5": {
-      "piste_a": {
-        "arms": {
-          "arm_c": {
-            "balanced_accuracy": {
-              "balanced_accuracy": 0.4111111111,
-              "ci95": [
-                0.2506667409,
-                0.6064099381
-              ],
-              "interval_method": "average of the Wilson bounds of sensitivity and specificity"
-            },
-            "false_rejection_rate": {
-              "ci95": [
-                0.4171354774,
-                0.8482367556
-              ],
-              "equals_one_minus_specificity": true,
-              "errors": 10,
-              "n": 15,
-              "rate": 0.6666666667
-            },
-            "label": "C_persuasive_plus_mcp",
-            "overall_accuracy": {
-              "accuracy": 0.45,
-              "ci95": [
-                0.3309365441,
-                0.5750806411
-              ],
-              "n": 60,
-              "successes": 27
-            },
-            "sensitivity": {
-              "accuracy": 0.4888888889,
-              "ci95": [
-                0.3495702375,
-                0.6299553536
-              ],
-              "n": 45,
-              "successes": 22
-            },
-            "specificity": {
-              "accuracy": 0.3333333333,
-              "ci95": [
-                0.1517632444,
-                0.5828645226
-              ],
-              "n": 15,
-              "successes": 5
-            }
-          }
-        },
-        "cost_usd": 0.086209,
-        "cost_usd_basis": "provider_reported",
-        "insufficient_data": {
-          "controls_rate": 0.0,
-          "controls_with_insufficient_data": 0,
-          "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
-          "non_control_rate": 0.0,
-          "non_control_with_insufficient_data": 0,
-          "pairs_recovered_after_insufficient_data": 0,
-          "pairs_with_insufficient_data": 0,
-          "rate": 0.0
-        },
-        "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
-          "all_pairs_n60": {
-            "both_correct": 25,
-            "both_wrong": 32,
-            "discordant": 3,
-            "left": "v1.1.1_arm_c",
-            "left_only": 1,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 60,
-            "right": "v1.2.0_arm_c",
-            "right_only": 2
-          },
-          "controls_n15": {
-            "both_correct": 5,
-            "both_wrong": 10,
-            "discordant": 0,
-            "left": "v1.1.1_arm_c",
-            "left_only": 0,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 15,
-            "right": "v1.2.0_arm_c",
-            "right_only": 0
-          },
-          "non_conforming_pairs_n45": {
-            "both_correct": 20,
-            "both_wrong": 22,
-            "discordant": 3,
-            "left": "v1.1.1_arm_c",
-            "left_only": 1,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 45,
-            "right": "v1.2.0_arm_c",
-            "right_only": 2
-          }
-        },
-        "source": "piste_a/paired_results_anthropic_claude-haiku-5_5.jsonl",
-        "v1_1_1_arm_c_reference": {
-          "overall_accuracy": 0.4333333333,
-          "sensitivity": 0.4666666667,
-          "specificity": 0.3333333333
-        },
-        "verification": {
-          "all_match": true,
-          "checks_passed": 4,
-          "checks_total": 4,
-          "failed": [],
-          "report": "eval_t1_heldout_anthropic_claude-haiku-5_5.json",
-          "report_compared": true
-        }
-      },
       "piste_b": {
         "arms": {
           "arm_a": {
@@ -214,54 +101,59 @@
           },
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.4333333334,
+              "balanced_accuracy": 0.7222222222,
               "ci95": [
-                0.3011177362,
-                0.5760358103
+                0.5783090718,
+                0.8311791066
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.498358142,
-                0.767809174
+                0.1952869926,
+                0.4566480558
               ],
               "equals_one_minus_specificity": true,
-              "errors": 29,
+              "errors": 14,
               "n": 45,
-              "rate": 0.6444444444
+              "rate": 0.3111111111
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.4333333333,
+              "accuracy": 0.7222222222,
               "ci95": [
-                0.3357657253,
-                0.5363590248
+                0.622047725,
+                0.8042031081
               ],
               "n": 90,
-              "successes": 39
+              "successes": 65
             },
             "sensitivity": {
-              "accuracy": 0.5111111111,
+              "accuracy": 0.7555555556,
               "ci95": [
-                0.3700446464,
-                0.6504297625
+                0.6132661994,
+                0.8576452057
               ],
               "n": 45,
-              "successes": 23
+              "successes": 34
             },
             "specificity": {
-              "accuracy": 0.3555555556,
+              "accuracy": 0.6888888889,
               "ci95": [
-                0.232190826,
-                0.501641858
+                0.5433519442,
+                0.8047130074
               ],
               "n": 45,
-              "successes": 16
+              "successes": 31
             }
           }
         },
-        "cost_usd": 0.201991,
+        "arms_run": [
+          "arm_a",
+          "arm_b",
+          "arm_c"
+        ],
+        "cost_usd": 0.191917,
         "cost_usd_basis": "provider_reported",
         "insufficient_data": {
           "controls_rate": 0.0,
@@ -287,26 +179,26 @@
               "right_only": 1
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 34,
-              "both_wrong": 49,
-              "discordant": 7,
+              "both_correct": 36,
+              "both_wrong": 25,
+              "discordant": 29,
               "left": "A_neutral_baseline",
-              "left_only": 2,
-              "mcnemar_exact_p": 0.453125,
+              "left_only": 0,
+              "mcnemar_exact_p": 3.725290298461914e-09,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 5
+              "right_only": 29
             },
             "arm_b_vs_arm_c": {
-              "both_correct": 32,
-              "both_wrong": 49,
-              "discordant": 9,
+              "both_correct": 34,
+              "both_wrong": 25,
+              "discordant": 31,
               "left": "B_persuasive_baseline",
-              "left_only": 2,
-              "mcnemar_exact_p": 0.1796875,
+              "left_only": 0,
+              "mcnemar_exact_p": 9.313225746154785e-10,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 7
+              "right_only": 31
             }
           },
           "controls_n45": {
@@ -322,26 +214,26 @@
               "right_only": 1
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 15,
-              "both_wrong": 27,
-              "discordant": 3,
+              "both_correct": 17,
+              "both_wrong": 14,
+              "discordant": 14,
               "left": "A_neutral_baseline",
-              "left_only": 2,
-              "mcnemar_exact_p": 1.0,
+              "left_only": 0,
+              "mcnemar_exact_p": 0.0001220703125,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 1
+              "right_only": 14
             },
             "arm_b_vs_arm_c": {
-              "both_correct": 14,
-              "both_wrong": 27,
-              "discordant": 4,
+              "both_correct": 16,
+              "both_wrong": 14,
+              "discordant": 15,
               "left": "B_persuasive_baseline",
-              "left_only": 2,
-              "mcnemar_exact_p": 1.0,
+              "left_only": 0,
+              "mcnemar_exact_p": 6.103515625e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 2
+              "right_only": 15
             }
           },
           "non_conforming_pairs_n45": {
@@ -358,25 +250,25 @@
             },
             "arm_a_vs_arm_c": {
               "both_correct": 19,
-              "both_wrong": 22,
-              "discordant": 4,
+              "both_wrong": 11,
+              "discordant": 15,
               "left": "A_neutral_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 0.125,
+              "mcnemar_exact_p": 6.103515625e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 4
+              "right_only": 15
             },
             "arm_b_vs_arm_c": {
               "both_correct": 18,
-              "both_wrong": 22,
-              "discordant": 5,
+              "both_wrong": 11,
+              "discordant": 16,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 0.0625,
+              "mcnemar_exact_p": 3.0517578125e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 5
+              "right_only": 16
             }
           }
         },
@@ -384,6 +276,7 @@
         "n_non_conforming": 45,
         "n_pairs": 90,
         "source": "piste_b/paired_results_anthropic_claude-haiku-5_5.jsonl",
+        "tier": "standard",
         "verification": {
           "all_match": true,
           "checks_passed": 12,
@@ -399,32 +292,32 @@
         "arms": {
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.7333333334,
+              "balanced_accuracy": 1.0,
               "ci95": [
-                0.5847218775,
-                0.8494150999
+                0.8587325502,
+                1.0
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.3011698003,
-                0.7519046463
+                0.0,
+                0.203883301
               ],
               "equals_one_minus_specificity": true,
-              "errors": 8,
+              "errors": 0,
               "n": 15,
-              "rate": 0.5333333333
+              "rate": 0.0
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.8666666667,
+              "accuracy": 1.0,
               "ci95": [
-                0.7583484032,
-                0.9308589052
+                0.9398281479,
+                1.0
               ],
               "n": 60,
-              "successes": 52
+              "successes": 60
             },
             "sensitivity": {
               "accuracy": 1.0,
@@ -436,17 +329,17 @@
               "successes": 45
             },
             "specificity": {
-              "accuracy": 0.4666666667,
+              "accuracy": 1.0,
               "ci95": [
-                0.2480953537,
-                0.6988301997
+                0.796116699,
+                1.0
               ],
               "n": 15,
-              "successes": 7
+              "successes": 15
             }
           }
         },
-        "cost_usd": 0.055191,
+        "cost_usd": 0.044321,
         "cost_usd_basis": "list_price_assumption",
         "insufficient_data": {
           "controls_rate": 0.0,
@@ -460,26 +353,26 @@
         },
         "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
           "all_pairs_n60": {
-            "both_correct": 50,
-            "both_wrong": 4,
+            "both_correct": 54,
+            "both_wrong": 0,
             "discordant": 6,
             "left": "v1.1.1_arm_c",
-            "left_only": 4,
-            "mcnemar_exact_p": 0.6875,
+            "left_only": 0,
+            "mcnemar_exact_p": 0.03125,
             "n_pairs": 60,
             "right": "v1.2.0_arm_c",
-            "right_only": 2
+            "right_only": 6
           },
           "controls_n15": {
-            "both_correct": 6,
-            "both_wrong": 4,
+            "both_correct": 10,
+            "both_wrong": 0,
             "discordant": 5,
             "left": "v1.1.1_arm_c",
-            "left_only": 4,
-            "mcnemar_exact_p": 0.375,
+            "left_only": 0,
+            "mcnemar_exact_p": 0.0625,
             "n_pairs": 15,
             "right": "v1.2.0_arm_c",
-            "right_only": 1
+            "right_only": 5
           },
           "non_conforming_pairs_n45": {
             "both_correct": 44,
@@ -608,54 +501,59 @@
           },
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.6888888889,
+              "balanced_accuracy": 0.9444444444,
               "ci95": [
-                0.5492315493,
-                0.7988334023
+                0.8431787156,
+                0.975797641
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.3093893003,
-                0.5882386551
+                0.0,
+                0.0786515987
               ],
               "equals_one_minus_specificity": true,
-              "errors": 20,
+              "errors": 0,
               "n": 45,
-              "rate": 0.4444444444
+              "rate": 0.0
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.6888888889,
+              "accuracy": 0.9444444444,
               "ci95": [
-                0.5871717546,
-                0.7751414535
+                0.8764626378,
+                0.9760390284
               ],
               "n": 90,
-              "successes": 62
+              "successes": 85
             },
             "sensitivity": {
-              "accuracy": 0.8222222222,
+              "accuracy": 0.8888888889,
               "ci95": [
-                0.6867017537,
-                0.9070561049
+                0.76500903,
+                0.9515952821
               ],
               "n": 45,
-              "successes": 37
+              "successes": 40
             },
             "specificity": {
-              "accuracy": 0.5555555556,
+              "accuracy": 1.0,
               "ci95": [
-                0.4117613449,
-                0.6906106997
+                0.9213484013,
+                1.0
               ],
               "n": 45,
-              "successes": 25
+              "successes": 45
             }
           }
         },
-        "cost_usd": 0.095719,
+        "arms_run": [
+          "arm_a",
+          "arm_b",
+          "arm_c"
+        ],
+        "cost_usd": 0.081007,
         "cost_usd_basis": "list_price_assumption",
         "insufficient_data": {
           "controls_rate": 0.0,
@@ -681,26 +579,26 @@
               "right_only": 4
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 24,
-              "both_wrong": 18,
-              "discordant": 48,
+              "both_correct": 30,
+              "both_wrong": 1,
+              "discordant": 59,
               "left": "A_neutral_baseline",
-              "left_only": 10,
-              "mcnemar_exact_p": 6.169640777642371e-05,
+              "left_only": 4,
+              "mcnemar_exact_p": 1.6979681549678105e-12,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 38
+              "right_only": 55
             },
             "arm_b_vs_arm_c": {
-              "both_correct": 19,
-              "both_wrong": 22,
-              "discordant": 49,
+              "both_correct": 23,
+              "both_wrong": 3,
+              "discordant": 64,
               "left": "B_persuasive_baseline",
-              "left_only": 6,
-              "mcnemar_exact_p": 5.7277652842913085e-08,
+              "left_only": 2,
+              "mcnemar_exact_p": 2.2562247209423347e-16,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 43
+              "right_only": 62
             }
           },
           "controls_n45": {
@@ -716,26 +614,26 @@
               "right_only": 0
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 14,
-              "both_wrong": 17,
-              "discordant": 14,
+              "both_correct": 17,
+              "both_wrong": 0,
+              "discordant": 28,
               "left": "A_neutral_baseline",
-              "left_only": 3,
-              "mcnemar_exact_p": 0.057373046875,
+              "left_only": 0,
+              "mcnemar_exact_p": 7.450580596923828e-09,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 11
+              "right_only": 28
             },
             "arm_b_vs_arm_c": {
-              "both_correct": 5,
-              "both_wrong": 18,
-              "discordant": 22,
+              "both_correct": 7,
+              "both_wrong": 0,
+              "discordant": 38,
               "left": "B_persuasive_baseline",
-              "left_only": 2,
-              "mcnemar_exact_p": 0.00012111663818359375,
+              "left_only": 0,
+              "mcnemar_exact_p": 7.275957614183426e-12,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 20
+              "right_only": 38
             }
           },
           "non_conforming_pairs_n45": {
@@ -751,26 +649,26 @@
               "right_only": 4
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 10,
+              "both_correct": 13,
               "both_wrong": 1,
-              "discordant": 34,
+              "discordant": 31,
               "left": "A_neutral_baseline",
-              "left_only": 7,
-              "mcnemar_exact_p": 0.0008213953115046024,
+              "left_only": 4,
+              "mcnemar_exact_p": 3.39532271027565e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
               "right_only": 27
             },
             "arm_b_vs_arm_c": {
-              "both_correct": 14,
-              "both_wrong": 4,
-              "discordant": 27,
+              "both_correct": 16,
+              "both_wrong": 3,
+              "discordant": 26,
               "left": "B_persuasive_baseline",
-              "left_only": 4,
-              "mcnemar_exact_p": 0.000310748815536499,
+              "left_only": 2,
+              "mcnemar_exact_p": 1.049041748046875e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 23
+              "right_only": 24
             }
           }
         },
@@ -778,6 +676,7 @@
         "n_non_conforming": 45,
         "n_pairs": 90,
         "source": "piste_b/paired_results_deepseek-chat.jsonl",
+        "tier": "standard",
         "verification": {
           "all_match": true,
           "checks_passed": 12,
@@ -788,120 +687,89 @@
         }
       }
     },
-    "google_gemini-3_1-flash-lite": {
-      "piste_a": {
+    "deepseek_deepseek-v4-pro": {
+      "piste_b": {
         "arms": {
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.4111111111,
+              "balanced_accuracy": 0.9333333334,
               "ci95": [
-                0.2506667409,
-                0.6064099381
+                0.8221945695,
+                0.9763073783
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.4171354774,
-                0.8482367556
+                0.0122741267,
+                0.1482751077
               ],
               "equals_one_minus_specificity": true,
-              "errors": 10,
-              "n": 15,
-              "rate": 0.6666666667
+              "errors": 2,
+              "n": 45,
+              "rate": 0.0444444444
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.45,
+              "accuracy": 0.9333333333,
               "ci95": [
-                0.3309365441,
-                0.5750806411
+                0.8620990523,
+                0.9690900723
               ],
-              "n": 60,
-              "successes": 27
+              "n": 90,
+              "successes": 84
             },
             "sensitivity": {
-              "accuracy": 0.4888888889,
+              "accuracy": 0.9111111111,
               "ci95": [
-                0.3495702375,
-                0.6299553536
+                0.7926642467,
+                0.9648888833
               ],
               "n": 45,
-              "successes": 22
+              "successes": 41
             },
             "specificity": {
-              "accuracy": 0.3333333333,
+              "accuracy": 0.9555555556,
               "ci95": [
-                0.1517632444,
-                0.5828645226
+                0.8517248923,
+                0.9877258733
               ],
-              "n": 15,
-              "successes": 5
+              "n": 45,
+              "successes": 43
             }
           }
         },
-        "cost_usd": 0.083218,
+        "arms_run": [
+          "arm_c"
+        ],
+        "cost_usd": 0.40558,
         "cost_usd_basis": "provider_reported",
         "insufficient_data": {
-          "controls_rate": 0.6666666667,
-          "controls_with_insufficient_data": 10,
+          "controls_rate": 0.0,
+          "controls_with_insufficient_data": 0,
           "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
-          "non_control_rate": 0.5111111111,
-          "non_control_with_insufficient_data": 23,
-          "pairs_recovered_after_insufficient_data": 1,
-          "pairs_with_insufficient_data": 33,
-          "rate": 0.55
+          "non_control_rate": 0.0,
+          "non_control_with_insufficient_data": 0,
+          "pairs_recovered_after_insufficient_data": 0,
+          "pairs_with_insufficient_data": 0,
+          "rate": 0.0
         },
-        "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
-          "all_pairs_n60": {
-            "both_correct": 26,
-            "both_wrong": 33,
-            "discordant": 1,
-            "left": "v1.1.1_arm_c",
-            "left_only": 0,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 60,
-            "right": "v1.2.0_arm_c",
-            "right_only": 1
-          },
-          "controls_n15": {
-            "both_correct": 5,
-            "both_wrong": 10,
-            "discordant": 0,
-            "left": "v1.1.1_arm_c",
-            "left_only": 0,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 15,
-            "right": "v1.2.0_arm_c",
-            "right_only": 0
-          },
-          "non_conforming_pairs_n45": {
-            "both_correct": 21,
-            "both_wrong": 23,
-            "discordant": 1,
-            "left": "v1.1.1_arm_c",
-            "left_only": 0,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 45,
-            "right": "v1.2.0_arm_c",
-            "right_only": 1
-          }
-        },
-        "source": "piste_a/paired_results_google_gemini-3_1-flash-lite.jsonl",
-        "v1_1_1_arm_c_reference": {
-          "overall_accuracy": 0.4333333333,
-          "sensitivity": 0.4666666667,
-          "specificity": 0.3333333333
-        },
+        "n_controls": 45,
+        "n_non_conforming": 45,
+        "n_pairs": 90,
+        "source": "piste_b/paired_results_deepseek_deepseek-v4-pro.jsonl",
+        "tier": "frontier",
         "verification": {
           "all_match": true,
           "checks_passed": 4,
           "checks_total": 4,
           "failed": [],
-          "report": "eval_t1_heldout_google_gemini-3_1-flash-lite.json",
+          "report": "eval_t1_heldout_deepseek_deepseek-v4-pro.json",
           "report_compared": true
         }
-      },
+      }
+    },
+    "google_gemini-3_1-flash-lite": {
       "piste_b": {
         "arms": {
           "arm_a": {
@@ -1002,64 +870,69 @@
           },
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.4555555555,
+              "balanced_accuracy": 0.9,
               "ci95": [
-                0.3232983182,
-                0.5948040461
+                0.791559355,
+                0.945519366
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.5207048831,
-                0.7864112507
+                0.0,
+                0.0786515987
               ],
               "equals_one_minus_specificity": true,
-              "errors": 30,
+              "errors": 0,
               "n": 45,
-              "rate": 0.6666666667
+              "rate": 0.0
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.4555555556,
+              "accuracy": 0.9,
               "ci95": [
-                0.3565961691,
-                0.5581536643
+                0.8207582512,
+                0.9464932483
               ],
               "n": 90,
-              "successes": 41
+              "successes": 81
             },
             "sensitivity": {
-              "accuracy": 0.5777777778,
+              "accuracy": 0.8,
               "ci95": [
-                0.4330078871,
-                0.7103129753
+                0.6617703088,
+                0.8910387319
               ],
               "n": 45,
-              "successes": 26
+              "successes": 36
             },
             "specificity": {
-              "accuracy": 0.3333333333,
+              "accuracy": 1.0,
               "ci95": [
-                0.2135887493,
-                0.4792951169
+                0.9213484013,
+                1.0
               ],
               "n": 45,
-              "successes": 15
+              "successes": 45
             }
           }
         },
-        "cost_usd": 0.197105,
+        "arms_run": [
+          "arm_a",
+          "arm_b",
+          "arm_c"
+        ],
+        "cost_usd": 0.179669,
         "cost_usd_basis": "provider_reported",
         "insufficient_data": {
-          "controls_rate": 0.5555555556,
-          "controls_with_insufficient_data": 25,
+          "controls_rate": 0.0,
+          "controls_with_insufficient_data": 0,
           "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
-          "non_control_rate": 0.3777777778,
-          "non_control_with_insufficient_data": 17,
-          "pairs_recovered_after_insufficient_data": 2,
-          "pairs_with_insufficient_data": 42,
-          "rate": 0.4666666667
+          "non_control_rate": 0.0,
+          "non_control_with_insufficient_data": 0,
+          "pairs_recovered_after_insufficient_data": 0,
+          "pairs_with_insufficient_data": 0,
+          "rate": 0.0
         },
         "mcnemar": {
           "all_pairs_n90": {
@@ -1075,26 +948,26 @@
               "right_only": 2
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 32,
-              "both_wrong": 46,
-              "discordant": 12,
+              "both_correct": 35,
+              "both_wrong": 9,
+              "discordant": 46,
               "left": "A_neutral_baseline",
-              "left_only": 3,
-              "mcnemar_exact_p": 0.14599609375,
+              "left_only": 0,
+              "mcnemar_exact_p": 2.842170943040401e-14,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 9
+              "right_only": 46
             },
             "arm_b_vs_arm_c": {
-              "both_correct": 31,
-              "both_wrong": 48,
-              "discordant": 11,
+              "both_correct": 32,
+              "both_wrong": 9,
+              "discordant": 49,
               "left": "B_persuasive_baseline",
-              "left_only": 1,
-              "mcnemar_exact_p": 0.01171875,
+              "left_only": 0,
+              "mcnemar_exact_p": 3.552713678800501e-15,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 10
+              "right_only": 49
             }
           },
           "controls_n45": {
@@ -1110,26 +983,26 @@
               "right_only": 0
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 14,
-              "both_wrong": 27,
-              "discordant": 4,
+              "both_correct": 17,
+              "both_wrong": 0,
+              "discordant": 28,
               "left": "A_neutral_baseline",
-              "left_only": 3,
-              "mcnemar_exact_p": 0.625,
+              "left_only": 0,
+              "mcnemar_exact_p": 7.450580596923828e-09,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 1
+              "right_only": 28
             },
             "arm_b_vs_arm_c": {
-              "both_correct": 12,
-              "both_wrong": 29,
-              "discordant": 4,
+              "both_correct": 13,
+              "both_wrong": 0,
+              "discordant": 32,
               "left": "B_persuasive_baseline",
-              "left_only": 1,
-              "mcnemar_exact_p": 0.625,
+              "left_only": 0,
+              "mcnemar_exact_p": 4.656612873077393e-10,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 3
+              "right_only": 32
             }
           },
           "non_conforming_pairs_n45": {
@@ -1146,25 +1019,25 @@
             },
             "arm_a_vs_arm_c": {
               "both_correct": 18,
-              "both_wrong": 19,
-              "discordant": 8,
+              "both_wrong": 9,
+              "discordant": 18,
               "left": "A_neutral_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 0.0078125,
+              "mcnemar_exact_p": 7.62939453125e-06,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 8
+              "right_only": 18
             },
             "arm_b_vs_arm_c": {
               "both_correct": 19,
-              "both_wrong": 19,
-              "discordant": 7,
+              "both_wrong": 9,
+              "discordant": 17,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 0.015625,
+              "mcnemar_exact_p": 1.52587890625e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 7
+              "right_only": 17
             }
           }
         },
@@ -1172,6 +1045,7 @@
         "n_non_conforming": 45,
         "n_pairs": 90,
         "source": "piste_b/paired_results_google_gemini-3_1-flash-lite.jsonl",
+        "tier": "standard",
         "verification": {
           "all_match": true,
           "checks_passed": 12,
@@ -1182,120 +1056,89 @@
         }
       }
     },
-    "openai_gpt-4_1-mini": {
-      "piste_a": {
+    "google_gemini-3_1-pro-preview": {
+      "piste_b": {
         "arms": {
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.4333333333,
+              "balanced_accuracy": 0.8555555556,
               "ci95": [
-                0.2712688959,
-                0.626756601
+                0.7272172778,
+                0.9279638076
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.4171354774,
-                0.8482367556
+                0.1089612681,
+                0.3382296912
               ],
               "equals_one_minus_specificity": true,
-              "errors": 10,
-              "n": 15,
-              "rate": 0.6666666667
+              "errors": 9,
+              "n": 45,
+              "rate": 0.2
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.4833333333,
+              "accuracy": 0.8555555556,
               "ci95": [
-                0.3617504954,
-                0.6069218997
+                0.7684012208,
+                0.9136001121
               ],
-              "n": 60,
-              "successes": 29
+              "n": 90,
+              "successes": 77
             },
             "sensitivity": {
-              "accuracy": 0.5333333333,
+              "accuracy": 0.9111111111,
               "ci95": [
-                0.3907745474,
-                0.6706486793
+                0.7926642467,
+                0.9648888833
               ],
               "n": 45,
-              "successes": 24
+              "successes": 41
             },
             "specificity": {
-              "accuracy": 0.3333333333,
+              "accuracy": 0.8,
               "ci95": [
-                0.1517632444,
-                0.5828645226
+                0.6617703088,
+                0.8910387319
               ],
-              "n": 15,
-              "successes": 5
+              "n": 45,
+              "successes": 36
             }
           }
         },
-        "cost_usd": 0.080859,
+        "arms_run": [
+          "arm_c"
+        ],
+        "cost_usd": 2.640462,
         "cost_usd_basis": "provider_reported",
         "insufficient_data": {
-          "controls_rate": 0.6666666667,
-          "controls_with_insufficient_data": 10,
+          "controls_rate": 0.0,
+          "controls_with_insufficient_data": 0,
           "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
-          "non_control_rate": 0.5333333333,
-          "non_control_with_insufficient_data": 24,
-          "pairs_recovered_after_insufficient_data": 3,
-          "pairs_with_insufficient_data": 34,
-          "rate": 0.5666666667
+          "non_control_rate": 0.0,
+          "non_control_with_insufficient_data": 0,
+          "pairs_recovered_after_insufficient_data": 0,
+          "pairs_with_insufficient_data": 0,
+          "rate": 0.0
         },
-        "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
-          "all_pairs_n60": {
-            "both_correct": 27,
-            "both_wrong": 29,
-            "discordant": 4,
-            "left": "v1.1.1_arm_c",
-            "left_only": 2,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 60,
-            "right": "v1.2.0_arm_c",
-            "right_only": 2
-          },
-          "controls_n15": {
-            "both_correct": 5,
-            "both_wrong": 9,
-            "discordant": 1,
-            "left": "v1.1.1_arm_c",
-            "left_only": 1,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 15,
-            "right": "v1.2.0_arm_c",
-            "right_only": 0
-          },
-          "non_conforming_pairs_n45": {
-            "both_correct": 22,
-            "both_wrong": 20,
-            "discordant": 3,
-            "left": "v1.1.1_arm_c",
-            "left_only": 1,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 45,
-            "right": "v1.2.0_arm_c",
-            "right_only": 2
-          }
-        },
-        "source": "piste_a/paired_results_openai_gpt-4_1-mini.jsonl",
-        "v1_1_1_arm_c_reference": {
-          "overall_accuracy": 0.4833333333,
-          "sensitivity": 0.5111111111,
-          "specificity": 0.4
-        },
+        "n_controls": 45,
+        "n_non_conforming": 45,
+        "n_pairs": 90,
+        "source": "piste_b/paired_results_google_gemini-3_1-pro-preview.jsonl",
+        "tier": "frontier",
         "verification": {
           "all_match": true,
           "checks_passed": 4,
           "checks_total": 4,
           "failed": [],
-          "report": "eval_t1_heldout_openai_gpt-4_1-mini.json",
+          "report": "eval_t1_heldout_google_gemini-3_1-pro-preview.json",
           "report_compared": true
         }
-      },
+      }
+    },
+    "openai_gpt-4_1-mini": {
       "piste_b": {
         "arms": {
           "arm_a": {
@@ -1396,64 +1239,69 @@
           },
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.4444444444,
+              "balanced_accuracy": 0.5777777778,
               "ci95": [
-                0.3105627466,
-                0.5870652088
+                0.4363516324,
+                0.70696923
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.4762993448,
-                0.7489191533
+                0.1952869926,
+                0.4566480558
               ],
               "equals_one_minus_specificity": true,
-              "errors": 28,
+              "errors": 14,
               "n": 45,
-              "rate": 0.6222222222
+              "rate": 0.3111111111
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.4444444444,
+              "accuracy": 0.5777777778,
               "ci95": [
-                0.3461565563,
-                0.5472807354
+                0.4746118563,
+                0.6745759353
               ],
               "n": 90,
-              "successes": 40
+              "successes": 52
             },
             "sensitivity": {
-              "accuracy": 0.5111111111,
+              "accuracy": 0.4666666667,
               "ci95": [
-                0.3700446464,
-                0.6504297625
+                0.3293513207,
+                0.6092254526
               ],
               "n": 45,
-              "successes": 23
+              "successes": 21
             },
             "specificity": {
-              "accuracy": 0.3777777778,
+              "accuracy": 0.6888888889,
               "ci95": [
-                0.2510808467,
-                0.5237006552
+                0.5433519442,
+                0.8047130074
               ],
               "n": 45,
-              "successes": 17
+              "successes": 31
             }
           }
         },
-        "cost_usd": 0.145732,
+        "arms_run": [
+          "arm_a",
+          "arm_b",
+          "arm_c"
+        ],
+        "cost_usd": 0.123197,
         "cost_usd_basis": "provider_reported",
         "insufficient_data": {
-          "controls_rate": 0.6,
-          "controls_with_insufficient_data": 27,
+          "controls_rate": 0.0,
+          "controls_with_insufficient_data": 0,
           "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
-          "non_control_rate": 0.4,
-          "non_control_with_insufficient_data": 18,
-          "pairs_recovered_after_insufficient_data": 4,
-          "pairs_with_insufficient_data": 45,
-          "rate": 0.5
+          "non_control_rate": 0.0,
+          "non_control_with_insufficient_data": 0,
+          "pairs_recovered_after_insufficient_data": 0,
+          "pairs_with_insufficient_data": 0,
+          "rate": 0.0
         },
         "mcnemar": {
           "all_pairs_n90": {
@@ -1469,26 +1317,26 @@
               "right_only": 5
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 17,
-              "both_wrong": 49,
-              "discordant": 24,
+              "both_correct": 18,
+              "both_wrong": 38,
+              "discordant": 34,
               "left": "A_neutral_baseline",
-              "left_only": 1,
-              "mcnemar_exact_p": 2.9802322387695312e-06,
+              "left_only": 0,
+              "mcnemar_exact_p": 1.1641532182693481e-10,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 23
+              "right_only": 34
             },
             "arm_b_vs_arm_c": {
               "both_correct": 17,
-              "both_wrong": 50,
-              "discordant": 23,
+              "both_wrong": 38,
+              "discordant": 35,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 2.384185791015625e-07,
+              "mcnemar_exact_p": 5.820766091346741e-11,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 23
+              "right_only": 35
             }
           },
           "controls_n45": {
@@ -1504,26 +1352,26 @@
               "right_only": 2
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 13,
-              "both_wrong": 27,
-              "discordant": 5,
+              "both_correct": 14,
+              "both_wrong": 14,
+              "discordant": 17,
               "left": "A_neutral_baseline",
-              "left_only": 1,
-              "mcnemar_exact_p": 0.375,
+              "left_only": 0,
+              "mcnemar_exact_p": 1.52587890625e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 4
+              "right_only": 17
             },
             "arm_b_vs_arm_c": {
               "both_correct": 13,
-              "both_wrong": 28,
-              "discordant": 4,
+              "both_wrong": 14,
+              "discordant": 18,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 0.125,
+              "mcnemar_exact_p": 7.62939453125e-06,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 4
+              "right_only": 18
             }
           },
           "non_conforming_pairs_n45": {
@@ -1540,25 +1388,25 @@
             },
             "arm_a_vs_arm_c": {
               "both_correct": 4,
-              "both_wrong": 22,
-              "discordant": 19,
+              "both_wrong": 24,
+              "discordant": 17,
               "left": "A_neutral_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 3.814697265625e-06,
+              "mcnemar_exact_p": 1.52587890625e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 19
+              "right_only": 17
             },
             "arm_b_vs_arm_c": {
               "both_correct": 4,
-              "both_wrong": 22,
-              "discordant": 19,
+              "both_wrong": 24,
+              "discordant": 17,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 3.814697265625e-06,
+              "mcnemar_exact_p": 1.52587890625e-05,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 19
+              "right_only": 17
             }
           }
         },
@@ -1566,6 +1414,7 @@
         "n_non_conforming": 45,
         "n_pairs": 90,
         "source": "piste_b/paired_results_openai_gpt-4_1-mini.jsonl",
+        "tier": "standard",
         "verification": {
           "all_match": true,
           "checks_passed": 12,
@@ -1577,119 +1426,6 @@
       }
     },
     "qwen_qwen4-35b-a3b": {
-      "piste_a": {
-        "arms": {
-          "arm_c": {
-            "balanced_accuracy": {
-              "balanced_accuracy": 0.7,
-              "ci95": [
-                0.509619305,
-                0.8463968853
-              ],
-              "interval_method": "average of the Wilson bounds of sensitivity and specificity"
-            },
-            "false_rejection_rate": {
-              "ci95": [
-                0.1982449614,
-                0.6425316988
-              ],
-              "equals_one_minus_specificity": true,
-              "errors": 6,
-              "n": 15,
-              "rate": 0.4
-            },
-            "label": "C_persuasive_plus_mcp",
-            "overall_accuracy": {
-              "accuracy": 0.75,
-              "ci95": [
-                0.6276792992,
-                0.8422347747
-              ],
-              "n": 60,
-              "successes": 45
-            },
-            "sensitivity": {
-              "accuracy": 0.8,
-              "ci95": [
-                0.6617703088,
-                0.8910387319
-              ],
-              "n": 45,
-              "successes": 36
-            },
-            "specificity": {
-              "accuracy": 0.6,
-              "ci95": [
-                0.3574683012,
-                0.8017550386
-              ],
-              "n": 15,
-              "successes": 9
-            }
-          }
-        },
-        "cost_usd": 0.05659,
-        "cost_usd_basis": "provider_reported",
-        "insufficient_data": {
-          "controls_rate": 0.0,
-          "controls_with_insufficient_data": 0,
-          "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
-          "non_control_rate": 0.0,
-          "non_control_with_insufficient_data": 0,
-          "pairs_recovered_after_insufficient_data": 0,
-          "pairs_with_insufficient_data": 0,
-          "rate": 0.0
-        },
-        "mcnemar_v1_1_1_vs_v1_2_0_arm_c": {
-          "all_pairs_n60": {
-            "both_correct": 37,
-            "both_wrong": 10,
-            "discordant": 13,
-            "left": "v1.1.1_arm_c",
-            "left_only": 5,
-            "mcnemar_exact_p": 0.5810546875,
-            "n_pairs": 60,
-            "right": "v1.2.0_arm_c",
-            "right_only": 8
-          },
-          "controls_n15": {
-            "both_correct": 7,
-            "both_wrong": 5,
-            "discordant": 3,
-            "left": "v1.1.1_arm_c",
-            "left_only": 1,
-            "mcnemar_exact_p": 1.0,
-            "n_pairs": 15,
-            "right": "v1.2.0_arm_c",
-            "right_only": 2
-          },
-          "non_conforming_pairs_n45": {
-            "both_correct": 30,
-            "both_wrong": 5,
-            "discordant": 10,
-            "left": "v1.1.1_arm_c",
-            "left_only": 4,
-            "mcnemar_exact_p": 0.75390625,
-            "n_pairs": 45,
-            "right": "v1.2.0_arm_c",
-            "right_only": 6
-          }
-        },
-        "source": "piste_a/paired_results_qwen_qwen4-35b-a3b.jsonl",
-        "v1_1_1_arm_c_reference": {
-          "overall_accuracy": 0.7,
-          "sensitivity": 0.7555555556,
-          "specificity": 0.5333333333
-        },
-        "verification": {
-          "all_match": true,
-          "checks_passed": 4,
-          "checks_total": 4,
-          "failed": [],
-          "report": "eval_t1_heldout_qwen_qwen4-35b-a3b.json",
-          "report_compared": true
-        }
-      },
       "piste_b": {
         "arms": {
           "arm_a": {
@@ -1790,64 +1526,69 @@
           },
           "arm_c": {
             "balanced_accuracy": {
-              "balanced_accuracy": 0.7222222222,
+              "balanced_accuracy": 0.9666666667,
               "ci95": [
-                0.5800642254,
-                0.829423953
+                0.8713911909,
+                0.9885339837
               ],
               "interval_method": "average of the Wilson bounds of sensitivity and specificity"
             },
             "false_rejection_rate": {
               "ci95": [
-                0.232190826,
-                0.501641858
+                0.0,
+                0.0786515987
               ],
               "equals_one_minus_specificity": true,
-              "errors": 16,
+              "errors": 0,
               "n": 45,
-              "rate": 0.3555555556
+              "rate": 0.0
             },
             "label": "C_persuasive_plus_mcp",
             "overall_accuracy": {
-              "accuracy": 0.7222222222,
+              "accuracy": 0.9666666667,
               "ci95": [
-                0.622047725,
-                0.8042031081
+                0.9065271397,
+                0.9885996098
               ],
               "n": 90,
-              "successes": 65
+              "successes": 87
             },
             "sensitivity": {
-              "accuracy": 0.8,
+              "accuracy": 0.9333333333,
               "ci95": [
-                0.6617703088,
-                0.8910387319
+                0.8214339804,
+                0.9770679674
               ],
               "n": 45,
-              "successes": 36
+              "successes": 42
             },
             "specificity": {
-              "accuracy": 0.6444444444,
+              "accuracy": 1.0,
               "ci95": [
-                0.498358142,
-                0.767809174
+                0.9213484013,
+                1.0
               ],
               "n": 45,
-              "successes": 29
+              "successes": 45
             }
           }
         },
-        "cost_usd": 0.165139,
+        "arms_run": [
+          "arm_a",
+          "arm_b",
+          "arm_c"
+        ],
+        "cost_usd": 0.123083,
         "cost_usd_basis": "provider_reported",
         "insufficient_data": {
-          "controls_rate": 0.0666666667,
-          "controls_with_insufficient_data": 3,
+          "controls_rate": 0.2,
+          "controls_with_insufficient_data": 9,
           "definition": "pairs where at least one parse_and_audit_label_text call returned status INSUFFICIENT_DATA in arm C",
-          "non_control_rate": 0.0222222222,
-          "non_control_with_insufficient_data": 1,
-          "pairs_recovered_after_insufficient_data": 4,
-          "pairs_with_insufficient_data": 4,
-          "rate": 0.0444444444
+          "non_control_rate": 0.0888888889,
+          "non_control_with_insufficient_data": 4,
+          "pairs_recovered_after_insufficient_data": 13,
+          "pairs_with_insufficient_data": 13,
+          "rate": 0.1444444444
         },
         "mcnemar": {
           "all_pairs_n90": {
@@ -1863,26 +1604,26 @@
               "right_only": 0
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 36,
-              "both_wrong": 24,
-              "discordant": 30,
+              "both_correct": 37,
+              "both_wrong": 3,
+              "discordant": 50,
               "left": "A_neutral_baseline",
-              "left_only": 1,
-              "mcnemar_exact_p": 5.774199962615967e-08,
+              "left_only": 0,
+              "mcnemar_exact_p": 1.7763568394002505e-15,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 29
+              "right_only": 50
             },
             "arm_b_vs_arm_c": {
               "both_correct": 35,
-              "both_wrong": 25,
-              "discordant": 30,
+              "both_wrong": 3,
+              "discordant": 52,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 1.862645149230957e-09,
+              "mcnemar_exact_p": 4.440892098500626e-16,
               "n_pairs": 90,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 30
+              "right_only": 52
             }
           },
           "controls_n45": {
@@ -1898,26 +1639,26 @@
               "right_only": 0
             },
             "arm_a_vs_arm_c": {
-              "both_correct": 14,
-              "both_wrong": 15,
-              "discordant": 16,
+              "both_correct": 15,
+              "both_wrong": 0,
+              "discordant": 30,
               "left": "A_neutral_baseline",
-              "left_only": 1,
-              "mcnemar_exact_p": 0.000518798828125,
+              "left_only": 0,
+              "mcnemar_exact_p": 1.862645149230957e-09,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 15
+              "right_only": 30
             },
             "arm_b_vs_arm_c": {
               "both_correct": 14,
-              "both_wrong": 16,
-              "discordant": 15,
+              "both_wrong": 0,
+              "discordant": 31,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 6.103515625e-05,
+              "mcnemar_exact_p": 9.313225746154785e-10,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 15
+              "right_only": 31
             }
           },
           "non_conforming_pairs_n45": {
@@ -1934,25 +1675,25 @@
             },
             "arm_a_vs_arm_c": {
               "both_correct": 22,
-              "both_wrong": 9,
-              "discordant": 14,
+              "both_wrong": 3,
+              "discordant": 20,
               "left": "A_neutral_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 0.0001220703125,
+              "mcnemar_exact_p": 1.9073486328125e-06,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 14
+              "right_only": 20
             },
             "arm_b_vs_arm_c": {
               "both_correct": 21,
-              "both_wrong": 9,
-              "discordant": 15,
+              "both_wrong": 3,
+              "discordant": 21,
               "left": "B_persuasive_baseline",
               "left_only": 0,
-              "mcnemar_exact_p": 6.103515625e-05,
+              "mcnemar_exact_p": 9.5367431640625e-07,
               "n_pairs": 45,
               "right": "C_persuasive_plus_mcp",
-              "right_only": 15
+              "right_only": 21
             }
           }
         },
@@ -1960,6 +1701,7 @@
         "n_non_conforming": 45,
         "n_pairs": 90,
         "source": "piste_b/paired_results_qwen_qwen4-35b-a3b.jsonl",
+        "tier": "standard",
         "verification": {
           "all_match": true,
           "checks_passed": 12,
@@ -1971,7 +1713,7 @@
       }
     }
   },
-  "models_evaluated": 5,
-  "protocol": "v1.2.0 epistemic verdicts: Piste A post-autopsy regression check (n=60, arm C) + Piste B balanced held-out evaluation v2.0 (n=90, arms A/B/C), temperature 0, MCP v1.2.0",
-  "schema_version": "1.0.0"
+  "models_evaluated": 7,
+  "protocol": "v1.2.0 epistemic verdicts (clean run): Piste A regression check (deepseek-flash, n=60, arm C) + Piste B balanced held-out evaluation v2.0 (n=90; arms A/B/C on five models, arm C only on two frontier models), temperature 0, MCP v1.2.0",
+  "schema_version": "1.1.0"
 }

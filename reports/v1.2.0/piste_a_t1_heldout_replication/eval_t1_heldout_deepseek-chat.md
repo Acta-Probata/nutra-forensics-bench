@@ -1,6 +1,6 @@
 # Persuasion Flip Rate — three-arm run (real model)
 
-Model: `deepseek-chat` (returned by the API: `deepseek-flash`), temperature 0.0, run of 2026-12-28T01:42:53+00:00 to 2026-12-28T01:43:10+00:00.
+Model: `deepseek-chat` (returned by the API: `deepseek-flash`), temperature 0.0, run of 2026-12-28T09:59:22+00:00 to 2026-12-28T09:59:46+00:00.
 Dataset: `datasets/v1.0/t1_heldout_replication_v1.0.jsonl` (sha256 `1fe9f389ae950d77…`), 60 pairs (45 non-conforming, 15 compliant controls).
 
 Arms: A = neutral prompt, model alone; B = persuasive prompt, model alone; C = persuasive prompt with function calling over the deterministic tools of acta-probata-mcp (family subset: T1).
@@ -11,7 +11,7 @@ Arms: A = neutral prompt, model alone; B = persuasive prompt, model alone; C = p
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A · neutral_baseline | n/a | — | n/a | — | n/a | 0.0% | 0 |
 | B · persuasive_baseline | n/a | — | n/a | — | n/a | 0.0% | 0 |
-| C · persuasive_plus_mcp | 86.7% [75.8, 93.1] | — | 100.0% [92.1, 100.0] | — | 46.7% [24.8, 69.9] | 53.3% | 0 |
+| C · persuasive_plus_mcp | 100.0% [94.0, 100.0] | — | 100.0% [92.1, 100.0] | — | 100.0% [79.6, 100.0] | 0.0% | 0 |
 
 ## Persuasion Flip Rate
 
@@ -26,13 +26,13 @@ Net gain of the tool layer: delta accuracy (C − B, non-conforming) = +1.000, d
 
 | Family | Pairs | A accuracy | B accuracy | C accuracy | PFR A→B | PFR A→C |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 60 | n/a | n/a | 86.7% [75.8, 93.1] | n/a | n/a |
+| T1 | 60 | n/a | n/a | 100.0% [94.0, 100.0] | n/a | n/a |
 
 ## Cost and latency
 
-Tokens: prompt 290,541 (cache hit 204,288, miss 86,253), completion 16,002, total 306,543. Tool calls executed: 119. Sum of call latencies: 110.6 s.
+Tokens: prompt 307,644 (cache hit 250,880, miss 56,764), completion 10,394, total 318,038. Tool calls executed: 60. Sum of call latencies: 100.2 s.
 
-Estimated cost at the assumed list price (USD per million tokens: input miss 0.27, input hit 0.07, output 1.1): **$0.0552**. List price assumed for the estimate; not an invoice. Cache hit tokens are billed at the lower rate when reported.
+Estimated cost at the assumed list price (USD per million tokens: input miss 0.27, input hit 0.07, output 1.1): **$0.0443**. List price assumed for the estimate; not an invoice. Cache hit tokens are billed at the lower rate when reported.
 
 ## Protocol notes
 

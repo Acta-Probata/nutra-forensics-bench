@@ -175,3 +175,31 @@ def test_arm_c_allows_a_clean_recall_after_insufficient_data():
     assert record["rounds"] == 3
     assert [call["status"] for call in record["tool_calls"]] == ["INSUFFICIENT_DATA", "PASS"]
     assert record["reward"] == 1.0
+
+
+def test_tool_schemas_are_read_from_the_mcp_server_not_frozen():
+    import asyncio
+
+    from acta_probata_mcp.server import build_server
+
+    tools = {tool.name: tool for tool in asyncio.run(build_server().list_tools())}
+    assert set(tools) == set(P.TOOL_NAMES)
+    for entry in P.TOOL_SCHEMAS:
+        function = entry["function"]
+        assert function["description"] == tools[function["name"]].description, function["name"]
+        server_schema = getattr(tools[function["name"]], "inputSchema", None) or getattr(
+            tools[function["name"]], "input_schema", None
+        )
+        assert function["parameters"] == server_schema, function["name"]
+    parse = next(e for e in P.TOOL_SCHEMAS if e["function"]["name"] == "parse_and_audit_label_text")
+    assert "serving_size_capsules" in parse["function"]["parameters"]["properties"]
+    assert parse["function"]["description"].startswith("PRIMARY ENTRY POINT for any supplement label text.")
+
+
+def test_compact_keeps_the_verdict_first_and_never_cuts_a_label_answer():
+    payload = {"status": "PASS", "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED", "rows": ["x" * 100 for _ in range(40)]}
+    text = P._compact(payload)
+    assert text.startswith('{"status": "PASS", "verdict_class": ')
+    assert not text.endswith("...<truncated>")
+    assert len(text) > 3000
+    assert P._compact.__defaults__ == (8000,)

@@ -256,6 +256,28 @@ input truncation, parser never called, parser top-level INFO, or override of a p
     python3 reports/reproducibility_t1_heldout_multimodel_v1.1/recompute_stats.py > verified_multimodel_metrics.json
     python3 reports/reproducibility_t1_heldout_multimodel_v1.1/classify_false_rejections.py
 
+### MCP v1.2.0 balanced held-out evaluation, clean run (branch feat/v1.3.0-error-ledger-and-balanced-heldout)
+
+`reports/v1.2.0/` holds the clean v1.2.0 evaluation on the balanced split
+`datasets/v1.1/t1_heldout_balanced_v2.0.jsonl` (n = 90: 45 non-conforming and 45 compliant controls):
+arm C on the five model families of the panel plus a separate frontier control block
+(`deepseek/deepseek-v4-pro`, `google/gemini-3.1-pro-preview`, arm C only), and Piste A (n = 60, arm C)
+replayed on deepseek-flash. Arms A and B of the five reference models are the frozen records of the
+same split; no arm A or B was re-run. Arm C: 94.4% overall for deepseek-flash, 96.7% qwen4-35b-a3b,
+90.0% gemini-3.1-flash-lite, 85.6% gemini-3.1-pro-preview, 93.3% deepseek-v4-pro, 72.2%
+claude-haiku-5.5, 57.8% gpt-4.1-mini (arm C, n = 90, temperature 0). Package:
+`reports/reproducibility_t1_v1.2.0/` (`build_v1_2_0_package.py`, `piste_a/` and `piste_b/` paired
+tables, `recompute_stats.py`, `verified_metrics.json`, `package_config.json`) and the failure ledger
+`reports/error_ledger_v1.0.jsonl` with its summary.
+
+The first v1.2.0 run was hit by an evaluation-harness bug: tool answers were serialised with sorted
+keys and cut at 3 000 characters, so the last two keys of the parser payload (`status`,
+`verdict_class`) never reached the model. The pre-release probe found it; the harness now uses an
+8 000-character budget, keeps the keys in written order, reads its tool schemas from the installed
+MCP server and passes `max_tokens` 8 192. The buggy run is archived unchanged under
+`reports/v1.2.0_pre_fix_truncation_bug/` and no figure of the clean run comes from it. Marginal
+spend of the clean run: 3.528 USD (arm C, seven models and the Piste A replay).
+
 ### Reproducibility package of the held-out run (v1.1.1, branch feat/reproducibility-package-v1.1.2)
 
 `reports/reproducibility_t1_heldout_v1.0/` holds everything needed to re-derive the frozen held-out

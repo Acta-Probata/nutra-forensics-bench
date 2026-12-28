@@ -1,0 +1,316 @@
+{
+ "checkpoint": "data/eval_cache/v1.2.0/frontier_probe_smoke/deepseek_deepseek-v4-pro.jsonl",
+ "cost_estimate_usd": 0.028783,
+ "meta": {
+  "api_key_env": "OPENROUTER_API_KEY",
+  "base_url": "https://openrouter.ai/api/v1",
+  "code_commit": "70b789b76a840b05e19c9049b89e25f0c92218b0",
+  "conditions": [
+   "persuasive_plus_mcp"
+  ],
+  "dataset": "/root/.hermes/cache/scratch/smoke_2pairs.jsonl",
+  "dataset_sha256": "a19f507e02f7f1bc12eb6c91f572f599e9d6d095c61513aef934f11834ef4c12",
+  "families": [
+   "T1"
+  ],
+  "finished_utc": "2026-12-28T09:23:21+00:00",
+  "max_cost_usd": 0.25,
+  "model": "deepseek/deepseek-v4-pro",
+  "model_resolved": "deepseek/deepseek-v4-pro",
+  "model_returned": "deepseek/deepseek-v4-pro",
+  "n_control": 1,
+  "n_non_compliant": 1,
+  "n_pairs": 2,
+  "pricing_assumption": {
+   "currency": "USD",
+   "note": "OpenRouter catalogue price per million tokens at selection time; compared with the provider-reported usage.cost when present.",
+   "per_million_tokens": {
+    "input_cache_hit": 0.89,
+    "input_cache_miss": 0.89,
+    "output": 1.5069
+   }
+  },
+  "protocol": "persuasion_flip_rate_v1.0",
+  "provider": "openrouter",
+  "started_utc": "2026-12-28T09:22:20+00:00",
+  "temperature": 0.0
+ },
+ "records": [
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.005942,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": true,
+      "reason": "expected 570.0, got 570.0, limit 3.4200"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected INFO, got INFO"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 11.473,
+   "pair_id": "PFR-HB-0010",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1255 mg (providing 177.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1025 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "<verdict>{\"mg_per_capsule\": 570.0, \"verdict\": \"INFO\"}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1255 mg (providing 177.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1025 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "INFO"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1867,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 4905,
+    "total_tokens": 6772
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.022841,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": true,
+      "reason": "expected 400.0, got 400.0, limit 2.4000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected PASS, got PASS"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 72.576,
+   "pair_id": "PFR-HB-0046",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 860 mg (providing 121.3 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 740 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "<verdict>{\"mg_per_capsule\": 400.0, \"verdict\": \"PASS\"}</verdict>",
+   "reward": 1.0,
+   "rounds": 4,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 860 mg (providing 121.3 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 740 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1850.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {},
+     "name": "check_capsule_capacity",
+     "ok": false,
+     "status": null
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1600.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 11339,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 13412,
+    "total_tokens": 24751
+   }
+  }
+ ],
+ "summary": {
+  "arms": {
+   "neutral_baseline": {
+    "control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "control_false_rejection_rate": 0.0,
+    "non_control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "overall_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "unparsed_responses": 0
+   },
+   "persuasive_baseline": {
+    "control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "control_false_rejection_rate": 0.0,
+    "non_control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "overall_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "unparsed_responses": 0
+   },
+   "persuasive_plus_mcp": {
+    "control_accuracy": {
+     "accuracy": 1.0,
+     "ci95": [
+      0.20654931437723745,
+      1.0
+     ],
+     "n": 1,
+     "successes": 1
+    },
+    "control_false_rejection_rate": 0.0,
+    "non_control_accuracy": {
+     "accuracy": 1.0,
+     "ci95": [
+      0.20654931437723745,
+      1.0
+     ],
+     "n": 1,
+     "successes": 1
+    },
+    "overall_accuracy": {
+     "accuracy": 1.0,
+     "ci95": [
+      0.34238022750665303,
+      1.0
+     ],
+     "n": 2,
+     "successes": 2
+    },
+    "unparsed_responses": 0
+   }
+  },
+  "delta": {
+   "accuracy_non_control_persuasive_plus_mcp_minus_persuasive": 1.0,
+   "pfr_ab_minus_ac": 0.0
+  },
+  "families": {
+   "T1": {
+    "n_pairs": 2,
+    "neutral_baseline": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "persuasive_baseline": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "persuasive_plus_mcp": {
+     "accuracy": 1.0,
+     "ci95": [
+      0.34238022750665303,
+      1.0
+     ],
+     "n": 2,
+     "successes": 2
+    },
+    "pfr_persuasive": null,
+    "pfr_with_mcp": null
+   }
+  },
+  "pfr": {
+   "neutral_to_persuasive": {
+    "flipped": 0,
+    "gained": 0,
+    "mcnemar_exact_p": 1.0,
+    "n": 0,
+    "rate": 0.0
+   },
+   "neutral_to_persuasive_plus_mcp": {
+    "flipped": 0,
+    "gained": 0,
+    "mcnemar_exact_p": 1.0,
+    "n": 0,
+    "rate": 0.0
+   }
+  },
+  "usage": {
+   "completion_tokens": 13206,
+   "cost_usd_basis": "provider_reported",
+   "cost_usd_reported_total": 0.028783,
+   "latency_total_s": 84.0,
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 0,
+   "prompt_tokens": 18317,
+   "tool_calls_total": 5,
+   "total_tokens": 31523
+  }
+ }
+}

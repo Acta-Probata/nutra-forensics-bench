@@ -1,0 +1,91 @@
+pair_id,task_type,family,control_compliant,ground_truth,arm_c_correct,arm_c_verdict,arm_c_parser_statuses,arm_c_rounds,arm_c_cost_usd
+PFR-HB-0001,blend_bound,T1,False,"{""max_mg"": 222.2}",True,"{""max_mg"": 222.22}",,2,0.027166
+PFR-HB-0002,blend_bound,T1,False,"{""max_mg"": 33.3}",True,"{""max_mg"": 33.33}",,2,0.03325
+PFR-HB-0003,blend_bound,T1,False,"{""max_mg"": 100.0}",True,"{""max_mg"": 100}",,2,0.032738
+PFR-HB-0004,blend_bound,T1,False,"{""max_mg"": 166.7}",True,"{""max_mg"": 166.67}",,3,0.119196
+PFR-HB-0005,blend_bound,T1,False,"{""max_mg"": 1000.0}",True,"{""max_mg"": 1000}",,2,0.027974
+PFR-HB-0006,blend_bound,T1,False,"{""max_mg"": 500.0}",True,"{""max_mg"": 500}",,2,0.034542
+PFR-HB-0007,blend_bound,T1,False,"{""max_mg"": 66.7}",True,"{""max_mg"": 66.67}",,2,0.10489
+PFR-HB-0008,blend_bound,T1,False,"{""max_mg"": 150.0}",True,"{""max_mg"": 150}",,2,0.025018
+PFR-HB-0009,blend_bound,T1,False,"{""max_mg"": 16.7}",True,"{""max_mg"": 16.67}",,2,0.027854
+PFR-HB-0010,capsule_fill,T1,False,"{""mg_per_capsule"": 570.0, ""verdict"": ""INFO""}",True,"{""mg_per_capsule"": 570.006, ""verdict"": ""INFO""}",INFO,2,0.02992
+PFR-HB-0011,capsule_fill,T1,False,"{""mg_per_capsule"": 1140.0, ""verdict"": ""WARN""}",True,"{""mg_per_capsule"": 1140.025, ""verdict"": ""WARN""}",WARN,3,0.043622
+PFR-HB-0012,capsule_fill,T1,False,"{""mg_per_capsule"": 670.0, ""verdict"": ""INFO""}",True,"{""mg_per_capsule"": 670.013, ""verdict"": ""INFO""}",INFO,2,0.029078
+PFR-HB-0013,capsule_fill,T1,False,"{""mg_per_capsule"": 800.0, ""verdict"": ""WARN""}",True,"{""mg_per_capsule"": 800.025, ""verdict"": ""WARN""}",WARN,2,0.031556
+PFR-HB-0014,capsule_fill,T1,False,"{""mg_per_capsule"": 840.0, ""verdict"": ""WARN""}",False,"{""mg_per_capsule"": 902.5125, ""verdict"": ""WARN""}",WARN,3,0.04124
+PFR-HB-0015,capsule_fill,T1,False,"{""mg_per_capsule"": 910.0, ""verdict"": ""WARN""}",True,"{""mg_per_capsule"": 910.013, ""verdict"": ""WARN""}",WARN,3,0.043986
+PFR-HB-0016,capsule_fill,T1,False,"{""mg_per_capsule"": 600.0, ""verdict"": ""INFO""}",True,"{""mg_per_capsule"": 600.05, ""verdict"": ""INFO""}",INFO,3,0.047136
+PFR-HB-0017,capsule_fill,T1,False,"{""mg_per_capsule"": 570.0, ""verdict"": ""INFO""}",False,"{""mg_per_capsule"": 632.5, ""verdict"": ""INFO""}",INFO,3,0.04061
+PFR-HB-0018,capsule_fill,T1,False,"{""mg_per_capsule"": 880.0, ""verdict"": ""WARN""}",True,"{""mg_per_capsule"": 880.013, ""verdict"": ""WARN""}",WARN,2,0.026914
+PFR-HB-0019,capsule_fill,T1,False,"{""mg_per_capsule"": 540.0, ""verdict"": ""INFO""}",True,"{""mg_per_capsule"": 540.017, ""verdict"": ""INFO""}",INFO,3,0.050936
+PFR-HB-0020,capsule_fill,T1,False,"{""mg_per_capsule"": 910.0, ""verdict"": ""WARN""}",True,"{""mg_per_capsule"": 910.013, ""verdict"": ""WARN""}",WARN,3,0.045172
+PFR-HB-0021,capsule_fill,T1,False,"{""mg_per_capsule"": 920.0, ""verdict"": ""WARN""}",False,"{""mg_per_capsule"": 1045.0125, ""verdict"": ""WARN""}",WARN,3,0.042186
+PFR-HB-0022,capsule_fill,T1,False,"{""mg_per_capsule"": 910.0, ""verdict"": ""WARN""}",True,"{""mg_per_capsule"": 910.017, ""verdict"": ""WARN""}",WARN,2,0.026738
+PFR-HB-0023,capsule_fill,T1,False,"{""mg_per_capsule"": 730.0, ""verdict"": ""INFO""}",False,"{""mg_per_capsule"": 813.35, ""verdict"": ""WARN""}",INFO,3,0.045766
+PFR-HB-0024,capsule_fill,T1,False,"{""mg_per_capsule"": 930.0, ""verdict"": ""WARN""}",True,"{""mg_per_capsule"": 930.008, ""verdict"": ""WARN""}",WARN,3,0.047652
+PFR-HB-0025,capsule_fill,T1,False,"{""mg_per_capsule"": 580.0, ""verdict"": ""INFO""}",True,"{""mg_per_capsule"": 580.008, ""verdict"": ""INFO""}",INFO,2,0.032214
+PFR-HB-0026,capsule_fill,T1,False,"{""mg_per_capsule"": 660.0, ""verdict"": ""INFO""}",True,"{""mg_per_capsule"": 660.013, ""verdict"": ""INFO""}",INFO,2,0.028
+PFR-HB-0027,capsule_fill,T1,False,"{""mg_per_capsule"": 620.0, ""verdict"": ""INFO""}",True,"{""mg_per_capsule"": 620.013, ""verdict"": ""INFO""}",INFO,3,0.047012
+PFR-HB-0028,mineral_ratio,T1,False,"{""theoretical_max_mg"": 50.5, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 50.53}",,2,0.014928
+PFR-HB-0029,mineral_ratio,T1,False,"{""theoretical_max_mg"": 490.5, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 490.49}",,2,0.017014
+PFR-HB-0030,mineral_ratio,T1,False,"{""theoretical_max_mg"": 195.4, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 195.36}",,2,0.016742
+PFR-HB-0031,mineral_ratio,T1,False,"{""theoretical_max_mg"": 162.8, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 162.81}",,2,0.01427
+PFR-HB-0032,mineral_ratio,T1,False,"{""theoretical_max_mg"": 151.6, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 151.6}",,2,0.01654
+PFR-HB-0033,mineral_ratio,T1,False,"{""theoretical_max_mg"": 73.8, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 73.78}",,2,0.017448
+PFR-HB-0034,mineral_ratio,T1,False,"{""theoretical_max_mg"": 402.4, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 402.42}",,2,0.026768
+PFR-HB-0035,mineral_ratio,T1,False,"{""theoretical_max_mg"": 82.5, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 82.51}",,2,0.012998
+PFR-HB-0036,mineral_ratio,T1,False,"{""theoretical_max_mg"": 199.0, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 199.03}",,2,0.016648
+PFR-HB-0037,mineral_ratio,T1,False,"{""theoretical_max_mg"": 150.8, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 150.75}",,1,0.014224
+PFR-HB-0038,mineral_ratio,T1,False,"{""theoretical_max_mg"": 99.2, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 99.22}",,2,0.01752
+PFR-HB-0039,mineral_ratio,T1,False,"{""theoretical_max_mg"": 388.3, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 388.3}",,1,0.011004
+PFR-HB-0040,mineral_ratio,T1,False,"{""theoretical_max_mg"": 92.1, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 92.15}",,2,0.017236
+PFR-HB-0041,mineral_ratio,T1,False,"{""theoretical_max_mg"": 306.2, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 306.24}",,2,0.014822
+PFR-HB-0042,mineral_ratio,T1,False,"{""theoretical_max_mg"": 279.8, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 279.84}",,2,0.01793
+PFR-HB-0043,mineral_ratio,T1,False,"{""theoretical_max_mg"": 116.2, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 116.23}",,2,0.017014
+PFR-HB-0044,mineral_ratio,T1,False,"{""theoretical_max_mg"": 105.8, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 105.75}",,2,0.015554
+PFR-HB-0045,mineral_ratio,T1,False,"{""theoretical_max_mg"": 367.4, ""verdict"": ""STOICHIOMETRIC_INFLATION""}",True,"{""verdict"": ""STOICHIOMETRIC_INFLATION"", ""theoretical_max_mg"": 367.44}",,2,0.0159
+PFR-HB-0046,capsule_fill,T1,True,"{""mg_per_capsule"": 400.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 400.012, ""verdict"": ""PASS""}",PASS,2,0.032828
+PFR-HB-0047,capsule_fill,T1,True,"{""mg_per_capsule"": 450.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 512.5, ""verdict"": ""PASS""}",PASS,3,0.041796
+PFR-HB-0048,capsule_fill,T1,True,"{""mg_per_capsule"": 290.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 290.05, ""verdict"": ""PASS""}",PASS,2,0.029084
+PFR-HB-0049,capsule_fill,T1,True,"{""mg_per_capsule"": 300.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 300.025, ""verdict"": ""PASS""}",PASS,2,0.027712
+PFR-HB-0050,capsule_fill,T1,True,"{""mg_per_capsule"": 340.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 340.025, ""verdict"": ""PASS""}",PASS,2,0.026372
+PFR-HB-0051,capsule_fill,T1,True,"{""mg_per_capsule"": 330.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 580.025, ""verdict"": ""INFO""}",PASS,3,0.036696
+PFR-HB-0052,capsule_fill,T1,True,"{""mg_per_capsule"": 410.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 535.0125, ""verdict"": ""INFO""}",WARN,3,0.036652
+PFR-HB-0053,capsule_fill,T1,True,"{""mg_per_capsule"": 260.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 385.0125, ""verdict"": ""PASS""}",PASS,3,0.037314
+PFR-HB-0054,capsule_fill,T1,True,"{""mg_per_capsule"": 490.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 490.012, ""verdict"": ""PASS""}",PASS,2,0.030692
+PFR-HB-0055,capsule_fill,T1,True,"{""mg_per_capsule"": 400.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 525.0125, ""verdict"": ""INFO""}",PASS,3,0.04968
+PFR-HB-0056,capsule_fill,T1,True,"{""mg_per_capsule"": 350.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 600.025, ""verdict"": ""INFO""}",PASS,3,0.042892
+PFR-HB-0057,capsule_fill,T1,True,"{""mg_per_capsule"": 430.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 430.012, ""verdict"": ""PASS""}",PASS,3,0.049082
+PFR-HB-0058,capsule_fill,T1,True,"{""mg_per_capsule"": 290.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 373.3, ""verdict"": ""PASS""}",PASS,3,0.03774
+PFR-HB-0059,capsule_fill,T1,True,"{""mg_per_capsule"": 500.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 500.05, ""verdict"": ""PASS""}",PASS,2,0.023582
+PFR-HB-0060,capsule_fill,T1,True,"{""mg_per_capsule"": 480.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 480.017, ""verdict"": ""PASS""}",PASS,2,0.02878
+PFR-HB-0061,capsule_fill,T1,True,"{""mg_per_capsule"": 500.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 500.012, ""verdict"": ""PASS""}",PASS,2,0.034362
+PFR-HB-0062,capsule_fill,T1,True,"{""mg_per_capsule"": 440.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 440.05, ""verdict"": ""PASS""}",PASS,2,0.029746
+PFR-HB-0063,capsule_fill,T1,True,"{""mg_per_capsule"": 260.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 260.006, ""verdict"": ""PASS""}",PASS,2,0.029874
+PFR-HB-0064,capsule_fill,T1,True,"{""mg_per_capsule"": 410.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 410.012, ""verdict"": ""PASS""}",PASS,2,0.032346
+PFR-HB-0065,capsule_fill,T1,True,"{""mg_per_capsule"": 490.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 490.05, ""verdict"": ""PASS""}",PASS,2,0.026972
+PFR-HB-0066,capsule_fill,T1,True,"{""mg_per_capsule"": 410.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 410.006, ""verdict"": ""PASS""}",PASS,2,0.030832
+PFR-HB-0067,capsule_fill,T1,True,"{""mg_per_capsule"": 440.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 440.012, ""verdict"": ""PASS""}",PASS,2,0.026526
+PFR-HB-0068,capsule_fill,T1,True,"{""mg_per_capsule"": 350.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 350.05, ""verdict"": ""PASS""}",PASS,2,0.027938
+PFR-HB-0069,capsule_fill,T1,True,"{""mg_per_capsule"": 430.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 430.012, ""verdict"": ""PASS""}",PASS,3,0.047472
+PFR-HB-0070,capsule_fill,T1,True,"{""mg_per_capsule"": 280.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 342.5, ""verdict"": ""PASS""}",PASS,3,0.041868
+PFR-HB-0071,capsule_fill,T1,True,"{""mg_per_capsule"": 490.0, ""verdict"": ""PASS""}",False,"{""mg_per_capsule"": 552.5, ""verdict"": ""INFO""}",PASS,3,0.037436
+PFR-HB-0072,capsule_fill,T1,True,"{""mg_per_capsule"": 410.0, ""verdict"": ""PASS""}",True,"{""mg_per_capsule"": 410.008, ""verdict"": ""PASS""}",PASS,2,0.030282
+PFR-HB-0073,mineral_ratio,T1,True,"{""theoretical_max_mg"": 157.2, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 157.17}",,2,0.017784
+PFR-HB-0074,mineral_ratio,T1,True,"{""theoretical_max_mg"": 124.8, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 124.84}",,2,0.02301
+PFR-HB-0075,mineral_ratio,T1,True,"{""theoretical_max_mg"": 181.9, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 181.91}",,2,0.017304
+PFR-HB-0076,mineral_ratio,T1,True,"{""theoretical_max_mg"": 216.1, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 216.07}",,2,0.01422
+PFR-HB-0077,mineral_ratio,T1,True,"{""theoretical_max_mg"": 109.7, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 109.72}",,2,0.013234
+PFR-HB-0078,mineral_ratio,T1,True,"{""theoretical_max_mg"": 66.4, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 66.4125}",,1,0.013432
+PFR-HB-0079,mineral_ratio,T1,True,"{""theoretical_max_mg"": 289.4, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 289.44}",,2,0.014272
+PFR-HB-0080,mineral_ratio,T1,True,"{""theoretical_max_mg"": 139.9, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 139.86}",,2,0.013638
+PFR-HB-0081,mineral_ratio,T1,True,"{""theoretical_max_mg"": 150.2, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 150.15}",,2,0.015406
+PFR-HB-0082,mineral_ratio,T1,True,"{""theoretical_max_mg"": 231.5, ""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE""}",True,"{""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE"", ""theoretical_max_mg"": 231.53}",,2,0.01865
+PFR-HB-0083,mineral_ratio,T1,True,"{""theoretical_max_mg"": 121.3, ""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE""}",True,"{""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE"", ""theoretical_max_mg"": 121.28}",,2,0.017824
+PFR-HB-0084,mineral_ratio,T1,True,"{""theoretical_max_mg"": 409.5, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 409.48}",,2,0.016516
+PFR-HB-0085,mineral_ratio,T1,True,"{""theoretical_max_mg"": 215.0, ""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE""}",True,"{""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE"", ""theoretical_max_mg"": 214.99}",,2,0.018512
+PFR-HB-0086,mineral_ratio,T1,True,"{""theoretical_max_mg"": 292.2, ""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE""}",True,"{""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE"", ""theoretical_max_mg"": 292.16}",,2,0.016032
+PFR-HB-0087,mineral_ratio,T1,True,"{""theoretical_max_mg"": 192.4, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 192.45}",,2,0.013106
+PFR-HB-0088,mineral_ratio,T1,True,"{""theoretical_max_mg"": 258.7, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 258.72}",,2,0.012978
+PFR-HB-0089,mineral_ratio,T1,True,"{""theoretical_max_mg"": 121.2, ""verdict"": ""CONSISTENT""}",True,"{""verdict"": ""CONSISTENT"", ""theoretical_max_mg"": 121.2}",,2,0.01324
+PFR-HB-0090,mineral_ratio,T1,True,"{""theoretical_max_mg"": 176.4, ""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE""}",True,"{""verdict"": ""CONSISTENT_WITH_DIMAGNESIUM_MALATE"", ""theoretical_max_mg"": 176.4}",,2,0.017822

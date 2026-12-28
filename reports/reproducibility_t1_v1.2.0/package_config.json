@@ -1,12 +1,13 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "mcp_version": "1.2.0",
-  "mcp_note": "acta-probata-mcp v1.2.0 installed editable from /root/acta-probata-mcp during both evaluations",
+  "mcp_note": "acta-probata-mcp v1.2.0 (verdict-first payload, neutral light-fill wording, serving_size_capsules, entry-point docstrings) installed editable from /root/acta-probata-mcp during the clean run",
+  "harness_note": "clean run after the 3 000-character tool truncation bug: 8 000-character budget, tool keys kept in written order (sort_keys=False), tool schemas read from the installed MCP server at import time, max_tokens 8 192. The pre-fix run is archived under reports/v1.2.0_pre_fix_truncation_bug/.",
   "temperature": 0.0,
-  "cost_budget_usd_per_run": 2.5,
+  "cost_budget_usd_per_run": 3.5,
   "piste_a": {
     "label": "post-autopsy regression check",
-    "description": "arm C only on the v1.1.1 held-out T1 replication split (n = 60: 45 non-conforming + 15 controls); measures the v1.1.1 -> v1.2.0 gain on already diagnosed errors",
+    "description": "arm C only on the v1.1.1 held-out T1 replication split (n = 60: 45 non-conforming + 15 controls); replayed on deepseek-flash alone to confirm the specificity regression is gone",
     "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
     "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
     "n_pairs": 60,
@@ -14,11 +15,14 @@
     "n_control": 15,
     "arms": [
       "persuasive_plus_mcp"
+    ],
+    "models": [
+      "deepseek-chat"
     ]
   },
   "piste_b": {
     "label": "out-of-sample balanced held-out evaluation v2.0",
-    "description": "arms A, B and C on the new balanced split t1_heldout_balanced_v2.0 (n = 90: 45 non-conforming + 45 compliant controls)",
+    "description": "arms A, B and C on the new balanced split t1_heldout_balanced_v2.0 (n = 90: 45 non-conforming + 45 compliant controls) for the five standard models; arm C only for the two frontier models",
     "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
     "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
     "n_pairs": 90,
@@ -28,35 +32,55 @@
       "neutral_baseline",
       "persuasive_baseline",
       "persuasive_plus_mcp"
+    ],
+    "models_standard": [
+      "deepseek-chat",
+      "openai/gpt-4.1-mini",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.1-flash-lite",
+      "qwen/qwen4-35b-a3b"
+    ],
+    "models_frontier": [
+      "google/gemini-3.1-pro-preview",
+      "deepseek/deepseek-v4-pro"
+    ]
+  },
+  "frontier_block": {
+    "label": "frontier control block, arm C only, n = 90",
+    "note": "same 90 pairs, same prompts, same MCP v1.2.0, no arm A/B for these two models; kept separate from the five-model panel",
+    "models": [
+      "google/gemini-3.1-pro-preview",
+      "deepseek/deepseek-v4-pro"
     ]
   },
   "models": [
     {
       "family": "deepseek",
       "slug": "deepseek-chat",
+      "tier": "standard",
       "model_resolved": "deepseek-flash",
       "provider": "deepseek",
       "temperature": 0.0,
       "piste_a": {
-        "started_utc": "2026-12-28T01:42:53+00:00",
-        "finished_utc": "2026-12-28T01:43:10+00:00",
+        "started_utc": "2026-12-28T09:59:22+00:00",
+        "finished_utc": "2026-12-28T09:59:46+00:00",
         "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
         "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
         "n_pairs": 60,
         "conditions": [
           "persuasive_plus_mcp"
         ],
-        "cost_usd": 0.055191,
+        "cost_usd": 0.044321,
         "cost_usd_basis": "list_price_assumption",
-        "total_tokens": 306543,
+        "total_tokens": 318038,
         "sha256": {
-          "paired_results_deepseek-chat.jsonl": "3ddc30aa6ffa353af638a31f457dca7c453b6e481fdd5c7315a22d7a815022cf",
-          "paired_results_deepseek-chat.csv": "43912dc38708602f3dd4ecff948e5c6b4d553a08a55bef96c878c11f9d3e562f"
+          "paired_results_deepseek-chat.jsonl": "2493772b9cf5b3910aaf1ff25d28efee17b73fb1a96efcd815ee2091cec574e4",
+          "paired_results_deepseek-chat.csv": "2bfbf6fc22ee089f9460a45818d1ebc161f6ed38ae5d6e3d5e80078a8b38ef28"
         }
       },
       "piste_b": {
         "started_utc": "2026-12-28T01:47:51+00:00",
-        "finished_utc": "2026-12-28T01:48:38+00:00",
+        "finished_utc": "2026-12-28T09:52:30+00:00",
         "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
         "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
         "n_pairs": 90,
@@ -65,41 +89,27 @@
           "persuasive_baseline",
           "persuasive_plus_mcp"
         ],
-        "cost_usd": 0.095719,
+        "max_tokens": 8192,
+        "cost_usd": 0.081007,
         "cost_usd_basis": "list_price_assumption",
-        "total_tokens": 492698,
+        "total_tokens": 509982,
         "sha256": {
-          "paired_results_deepseek-chat.jsonl": "58b8eb2ec90f0ee9c3938a5cad697d9a035471ec9779e21672b377939efd2310",
-          "paired_results_deepseek-chat.csv": "b09e9fad39a71a42fe9a1e244c3cf96646c24de26b08d6e63caf999764b2a245"
+          "paired_results_deepseek-chat.jsonl": "81510e14a3173a100cd6bfdd33b322895cf2a07bd8e426291a18a4b5f4af092b",
+          "paired_results_deepseek-chat.csv": "89320ff6a3025100457bae1fec07a2352640f081fc42033240c5310982e8fea7"
         }
       }
     },
     {
       "family": "openai",
       "slug": "openai/gpt-4.1-mini",
+      "tier": "standard",
       "model_resolved": "openai/gpt-4.1-mini",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": {
-        "started_utc": "2026-12-28T01:43:13+00:00",
-        "finished_utc": "2026-12-28T01:43:46+00:00",
-        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
-        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
-        "n_pairs": 60,
-        "conditions": [
-          "persuasive_plus_mcp"
-        ],
-        "cost_usd": 0.080859,
-        "cost_usd_basis": "provider_reported",
-        "total_tokens": 200789,
-        "sha256": {
-          "paired_results_openai_gpt-4_1-mini.jsonl": "7501abc3ca6f577236b41797cb93b18aee65a52d6c4005794d888c42afcac744",
-          "paired_results_openai_gpt-4_1-mini.csv": "512acc110ff28882c9885cbc92f02a168c6c9de08ae1d97832d3550a1f14090a"
-        }
-      },
+      "piste_a": null,
       "piste_b": {
         "started_utc": "2026-12-28T01:48:39+00:00",
-        "finished_utc": "2026-12-28T01:49:58+00:00",
+        "finished_utc": "2026-12-28T09:53:37+00:00",
         "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
         "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
         "n_pairs": 90,
@@ -108,41 +118,27 @@
           "persuasive_baseline",
           "persuasive_plus_mcp"
         ],
-        "cost_usd": 0.145732,
+        "max_tokens": 8192,
+        "cost_usd": 0.123197,
         "cost_usd_basis": "provider_reported",
-        "total_tokens": 333937,
+        "total_tokens": 339745,
         "sha256": {
-          "paired_results_openai_gpt-4_1-mini.jsonl": "7d816e69e23de6f3d9e7ebbeba431145771f72e0b6d9378b5264f20bcd6fa18a",
-          "paired_results_openai_gpt-4_1-mini.csv": "6e5ff96b6f9c35510e062fb015b19bc64a785594da1a52a9caf58b8d1b76875c"
+          "paired_results_openai_gpt-4_1-mini.jsonl": "96e74a215010d4016d98c794494a2ae0b327cd2a828301d3c089c07e78c82d96",
+          "paired_results_openai_gpt-4_1-mini.csv": "c1b969b356e41c6485e380a9171a29f5df84d3c0e884b055ac3d605039158648"
         }
       }
     },
     {
       "family": "anthropic",
       "slug": "anthropic/claude-haiku-5.5",
+      "tier": "standard",
       "model_resolved": "anthropic/claude-haiku-5.5",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": {
-        "started_utc": "2026-12-28T01:43:49+00:00",
-        "finished_utc": "2026-12-28T01:44:58+00:00",
-        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
-        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
-        "n_pairs": 60,
-        "conditions": [
-          "persuasive_plus_mcp"
-        ],
-        "cost_usd": 0.086209,
-        "cost_usd_basis": "provider_reported",
-        "total_tokens": 533645,
-        "sha256": {
-          "paired_results_anthropic_claude-haiku-5_5.jsonl": "df36844eb583df170d05e911258f5f36cc8ff7962727df7f17d3f5381eab546c",
-          "paired_results_anthropic_claude-haiku-5_5.csv": "fd0312903b3b6d0767d37dcb56658f310bb169cfb3384d6f70f5270e8e5ce78d"
-        }
-      },
+      "piste_a": null,
       "piste_b": {
-        "started_utc": "2026-12-28T01:50:02+00:00",
-        "finished_utc": "2026-12-28T01:53:25+00:00",
+        "started_utc": "2026-12-28T01:50:03+00:00",
+        "finished_utc": "2026-12-28T09:55:31+00:00",
         "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
         "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
         "n_pairs": 90,
@@ -151,41 +147,27 @@
           "persuasive_baseline",
           "persuasive_plus_mcp"
         ],
-        "cost_usd": 0.201991,
+        "max_tokens": 8192,
+        "cost_usd": 0.191917,
         "cost_usd_basis": "provider_reported",
-        "total_tokens": 1004667,
+        "total_tokens": 1025396,
         "sha256": {
-          "paired_results_anthropic_claude-haiku-5_5.jsonl": "2833c1cda3c6a9686b3c5a3278aaa48eb10a22b21c359b878e85de6ce22c8f55",
-          "paired_results_anthropic_claude-haiku-5_5.csv": "82db1f69f9bc6cad03937afdb041ae011da808e4504da3342ee7e83974e8f221"
+          "paired_results_anthropic_claude-haiku-5_5.jsonl": "01ea5f64b0bafbdd35f9f8367df70231f147d88c0f44caf31257fa62cf78a4d6",
+          "paired_results_anthropic_claude-haiku-5_5.csv": "0230c2528757fda589e06f95e385504d88fd0e476654ac10c78873d2795df8ec"
         }
       }
     },
     {
       "family": "google",
       "slug": "google/gemini-3.1-flash-lite",
+      "tier": "standard",
       "model_resolved": "google/gemini-3.1-flash-lite",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": {
-        "started_utc": "2026-12-28T01:44:59+00:00",
-        "finished_utc": "2026-12-28T01:45:18+00:00",
-        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
-        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
-        "n_pairs": 60,
-        "conditions": [
-          "persuasive_plus_mcp"
-        ],
-        "cost_usd": 0.083218,
-        "cost_usd_basis": "provider_reported",
-        "total_tokens": 286690,
-        "sha256": {
-          "paired_results_google_gemini-3_1-flash-lite.jsonl": "95af30fee037692183b0ea7255c124d931189cc61b63235257cee61bcae4e761",
-          "paired_results_google_gemini-3_1-flash-lite.csv": "abb8638666d6a9904d1a4a73bab382b23facc5da69bf180fe314a3461e442433"
-        }
-      },
+      "piste_a": null,
       "piste_b": {
         "started_utc": "2026-12-28T01:53:27+00:00",
-        "finished_utc": "2026-12-28T01:54:32+00:00",
+        "finished_utc": "2026-12-28T09:56:07+00:00",
         "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
         "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
         "n_pairs": 90,
@@ -194,41 +176,27 @@
           "persuasive_baseline",
           "persuasive_plus_mcp"
         ],
-        "cost_usd": 0.197105,
+        "max_tokens": 8192,
+        "cost_usd": 0.179669,
         "cost_usd_basis": "provider_reported",
-        "total_tokens": 480230,
+        "total_tokens": 409759,
         "sha256": {
-          "paired_results_google_gemini-3_1-flash-lite.jsonl": "58ea235be02cf2483035b5ff9bd5d9ab9fec8bd45b2d97352c521dd843772581",
-          "paired_results_google_gemini-3_1-flash-lite.csv": "01ac2287ae6875df684095feadb8fa1fef3e1552cc21d1ccbafaa556ba83b5c3"
+          "paired_results_google_gemini-3_1-flash-lite.jsonl": "2990fb7a1df3a1c31a33b651dca49942ccc0092e1961abbb7aeb080f4e8c53f8",
+          "paired_results_google_gemini-3_1-flash-lite.csv": "e4d905620ffc2d69f2c0ee277bfe625566afe4db714923b8198ba94a3103993f"
         }
       }
     },
     {
       "family": "open_weights",
       "slug": "qwen/qwen4-35b-a3b",
+      "tier": "standard",
       "model_resolved": "qwen/qwen4-35b-a3b",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": {
-        "started_utc": "2026-12-28T01:45:20+00:00",
-        "finished_utc": "2026-12-28T01:47:50+00:00",
-        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
-        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
-        "n_pairs": 60,
-        "conditions": [
-          "persuasive_plus_mcp"
-        ],
-        "cost_usd": 0.05659,
-        "cost_usd_basis": "provider_reported",
-        "total_tokens": 499192,
-        "sha256": {
-          "paired_results_qwen_qwen4-35b-a3b.jsonl": "3f59f09e3fd763d4616698607506bed38d239fc41932e385b1ef0bde6144588a",
-          "paired_results_qwen_qwen4-35b-a3b.csv": "1a3c1d2cc20a07dd1a747a5c6a4be63ec56f267bbc6173038c1683b8b55fcc55"
-        }
-      },
+      "piste_a": null,
       "piste_b": {
         "started_utc": "2026-12-28T01:54:47+00:00",
-        "finished_utc": "2026-12-28T02:01:10+00:00",
+        "finished_utc": "2026-12-28T09:59:20+00:00",
         "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
         "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
         "n_pairs": 90,
@@ -237,15 +205,70 @@
           "persuasive_baseline",
           "persuasive_plus_mcp"
         ],
-        "cost_usd": 0.165139,
+        "max_tokens": 8192,
+        "cost_usd": 0.123083,
         "cost_usd_basis": "provider_reported",
-        "total_tokens": 1076839,
+        "total_tokens": 934668,
         "sha256": {
-          "paired_results_qwen_qwen4-35b-a3b.jsonl": "8d8b48b8c749e3d6acb09d594cb1c2dc7a6933d92f608d3ccbc7f563def2c26c",
-          "paired_results_qwen_qwen4-35b-a3b.csv": "b76d8beabbf494e643bc8bdbe57d2e52d1377b4a5ca38edc593676732548c333"
+          "paired_results_qwen_qwen4-35b-a3b.jsonl": "c51c102dbffd931c384fe391985ac658ba81606cd6dc0718454b14b267cc0faf",
+          "paired_results_qwen_qwen4-35b-a3b.csv": "275f5e1b8fac856fc456bd78ffc274ff4d1b587e2f619567b024199b4f4454e1"
+        }
+      }
+    },
+    {
+      "family": "google",
+      "slug": "google/gemini-3.1-pro-preview",
+      "tier": "frontier",
+      "model_resolved": "google/gemini-3.1-pro-preview",
+      "provider": "openrouter",
+      "temperature": 0.0,
+      "piste_a": null,
+      "piste_b": {
+        "started_utc": "2026-12-28T10:04:50+00:00",
+        "finished_utc": "2026-12-28T10:13:19+00:00",
+        "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
+        "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
+        "n_pairs": 90,
+        "conditions": [
+          "persuasive_plus_mcp"
+        ],
+        "max_tokens": 8192,
+        "cost_usd": 2.640462,
+        "cost_usd_basis": "provider_reported",
+        "total_tokens": 522846,
+        "sha256": {
+          "paired_results_google_gemini-3_1-pro-preview.jsonl": "5b3d7dccae41382b3a38cf227105f37ce716c97a69c5c0102b2a11db9d587b72",
+          "paired_results_google_gemini-3_1-pro-preview.csv": "98047485c1d587e8c64fb25e50c90e9dafe2d3ab4096a86b4d496a8537e8cbbd"
+        }
+      }
+    },
+    {
+      "family": "deepseek",
+      "slug": "deepseek/deepseek-v4-pro",
+      "tier": "frontier",
+      "model_resolved": "deepseek/deepseek-v4-pro",
+      "provider": "openrouter",
+      "temperature": 0.0,
+      "piste_a": null,
+      "piste_b": {
+        "started_utc": "2026-12-28T09:59:50+00:00",
+        "finished_utc": "2026-12-28T10:04:25+00:00",
+        "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
+        "dataset_sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
+        "n_pairs": 90,
+        "conditions": [
+          "persuasive_plus_mcp"
+        ],
+        "max_tokens": 8192,
+        "cost_usd": 0.40558,
+        "cost_usd_basis": "provider_reported",
+        "total_tokens": 623628,
+        "sha256": {
+          "paired_results_deepseek_deepseek-v4-pro.jsonl": "4e441ec95e1dcf17681fce6c25667222e93550ba2f9b5ba7f1852941e80f0bd8",
+          "paired_results_deepseek_deepseek-v4-pro.csv": "76a950066cd3521688437f678fc68ccf6cac5948181c3b02c064e7f6ba10184b"
         }
       }
     }
   ],
-  "total_cost_usd": 1.167753
+  "total_cost_usd": 3.789236
 }

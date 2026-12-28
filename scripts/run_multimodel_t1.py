@@ -35,7 +35,7 @@ def main() -> int:
     parser.add_argument("--checkpoint-dir", default="data/eval_cache/multimodel")
     parser.add_argument("--out-dir", default="reports/multimodel_runs")
     parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--max-tokens", type=int, default=4000)
+    parser.add_argument("--max-tokens", type=int, default=8192)
     parser.add_argument("--max-cost-usd", type=float, default=4.5)
     parser.add_argument("--only", default="", help="comma-separated slugs to run")
     parser.add_argument("--arms", default="", help="comma-separated condition filter passed to run_pfr_deepseek.py")

@@ -1,0 +1,138 @@
+{
+ "generated_at_utc": "2026-12-28T03:00:00+00:00",
+ "catalogue": "GET https://openrouter.ai/api/v1/models live, 464 entries, filtered on 'tools' in supported_parameters and positive prompt/completion price",
+ "selection_rule": "frontier / flagship line of distinct families (sonnet / pro / max / flagship grok / GPT-6.1 tier), tools supported, temperature 0, MCP v1.2.0, bras C seul, dataset v1.1 balanced v2.0 n=90; two retained models must project under the 2.50 USD global ceiling from the measured smoke-test token usage",
+ "temperature": 0.0,
+ "mcp_version": "1.2.0",
+ "max_tokens_per_request": 4000,
+ "cost_budget_usd": 2.5,
+ "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
+ "arms": [
+  "persuasive_plus_mcp"
+ ],
+ "candidates": [
+  {
+   "family": "anthropic",
+   "slug": "anthropic/claude-sonnet-5.6",
+   "provider": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "price_input_per_m": 2.0,
+   "price_output_per_m": 10.0,
+   "context_length": 1000000,
+   "status": "candidate",
+   "smoke_cost_usd": 0.072076,
+   "smoke_cost_per_pair_usd": 0.036038,
+   "projected_90_pairs_usd": 2.349,
+   "smoke_rewards": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "family": "google",
+   "slug": "google/gemini-3.1-pro-preview",
+   "provider": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "price_input_per_m": 2.0,
+   "price_output_per_m": 12.0,
+   "context_length": 1048576,
+   "status": "candidate",
+   "smoke_cost_usd": 0.03915,
+   "smoke_cost_per_pair_usd": 0.019575,
+   "projected_90_pairs_usd": 1.276,
+   "smoke_rewards": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "family": "deepseek",
+   "slug": "deepseek/deepseek-v4-pro",
+   "provider": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "price_input_per_m": 0.89,
+   "price_output_per_m": 1.5069,
+   "context_length": 1048576,
+   "status": "candidate",
+   "smoke_cost_usd": 0.028783,
+   "smoke_cost_per_pair_usd": 0.014391,
+   "projected_90_pairs_usd": 0.938,
+   "smoke_rewards": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "family": "x-ai",
+   "slug": "x-ai/grok-4.7",
+   "provider": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "price_input_per_m": 2.0,
+   "price_output_per_m": 6.0,
+   "context_length": 500000,
+   "status": "candidate",
+   "smoke_cost_usd": 0.049438,
+   "smoke_cost_per_pair_usd": 0.024719,
+   "projected_90_pairs_usd": 1.611,
+   "smoke_rewards": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "family": "openai",
+   "slug": "openai/gpt-6.1-terra",
+   "provider": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "price_input_per_m": 1.0,
+   "price_output_per_m": 5.0,
+   "context_length": 1050000,
+   "status": "candidate",
+   "smoke_cost_usd": 0.010289,
+   "smoke_cost_per_pair_usd": 0.005144,
+   "projected_90_pairs_usd": 0.335,
+   "smoke_rewards": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "models": [
+  {
+   "family": "google",
+   "slug": "google/gemini-3.1-pro-preview",
+   "provider": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "price_input_per_m": 2.0,
+   "price_output_per_m": 12.0,
+   "context_length": 1048576,
+   "status": "selected",
+   "smoke_cost_usd": 0.03915,
+   "smoke_cost_per_pair_usd": 0.019575,
+   "projected_90_pairs_usd": 1.276,
+   "smoke_rewards": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "family": "deepseek",
+   "slug": "deepseek/deepseek-v4-pro",
+   "provider": "openrouter",
+   "base_url": "https://openrouter.ai/api/v1",
+   "price_input_per_m": 0.89,
+   "price_output_per_m": 1.5069,
+   "context_length": 1048576,
+   "status": "selected",
+   "smoke_cost_usd": 0.028783,
+   "smoke_cost_per_pair_usd": 0.014391,
+   "projected_90_pairs_usd": 0.938,
+   "smoke_rewards": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "notes": "Les deux modèles retenus sont inscrits dans 'models' après le smoke-test de 2 paires (1 non-conforme capsule_fill PFR-HB-0010 + 1 témoin capsule_fill PFR-HB-0046), avec la projection de coût calculée sur les tokens réellement consommés.",
+ "projection_rule": "45 paires capsule_fill au coût mesuré du smoke + 45 autres paires au coût mesuré / 2.23 (rapport médian capsule_fill / autres strates des quatre runs v1.2.0 à coût rapporté par le fournisseur)"
+}

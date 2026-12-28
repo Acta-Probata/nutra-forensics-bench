@@ -38,154 +38,40 @@ TOOL_NAMES = (
     "verify_opencoa_document",
 )
 
-TOOL_SCHEMAS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "parse_and_audit_label_text",
-            "description": (
-                "AP-M01 / AP-M02 / AP-M03 / AP-M08. Parse a free-text supplement label and audit it: counted powder "
-                "mass per capsule against the fill window, proprietary blend bounds, salt versus elemental mass, "
-                "standardised extract percentages. Equivalence statements and IU are not powder mass."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "label_text": {"type": "string", "description": "The label text exactly as printed, one line per ingredient."},
-                    "capsule_size": {"type": "string", "description": "0, 00 (default) or 000."},
-                    "density_profile": {"type": "string", "description": "standard (0.55-0.80 g/mL) or dense_mineral (0.85-1.00 g/mL)."},
-                },
-                "required": ["label_text"],
+def tool_schemas_from_mcp() -> list[dict[str, Any]]:
+    """Build the OpenAI-style function schemas from the installed acta-probata-mcp server.
+
+    The MCP server is the single source of truth: names, descriptions and parameters (including
+    ``serving_size_capsules``) are read from the live tool list at import time. A frozen copy would
+    drift again, which is exactly what happened between v1.1.1 and v1.2.0.
+    """
+    import asyncio
+
+    from .runner import _import_mcp_tools
+
+    _import_mcp_tools()  # makes the package importable whether installed or read from the sibling checkout
+    from acta_probata_mcp.server import build_server
+
+    server = build_server()
+    tools = asyncio.run(server.list_tools())
+    by_name = {}
+    for tool in tools:
+        schema = getattr(tool, "inputSchema", None) or getattr(tool, "input_schema", None)
+        by_name[tool.name] = {
+            "type": "function",
+            "function": {
+                "name": tool.name,
+                "description": tool.description,
+                "parameters": schema,
             },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_stoichiometry",
-            "description": (
-                "AP-M03 / AP-M08. Compare a labelled elemental mass with the theoretical share of the named mineral salt."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "salt_type": {"type": "string", "description": "Salt name, e.g. 'magnesium bisglycinate', 'calcium citrate'."},
-                    "compound_mg": {"type": "number", "description": "Mass of the salt as printed on the label, in mg."},
-                    "elemental_mg": {"type": "number", "description": "Elemental mass claimed on the label, in mg."},
-                },
-                "required": ["salt_type", "compound_mg", "elemental_mg"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_proprietary_blend",
-            "description": "AP-M01. Compute the strict bound a_k <= W / k for a proprietary blend of k ingredients.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "total_blend_mg": {"type": "number"},
-                    "ingredient_count": {"type": "integer"},
-                    "target_rank": {"type": "integer", "description": "Rank from the top of a descending list, default 1."},
-                },
-                "required": ["total_blend_mg", "ingredient_count"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_capsule_capacity",
-            "description": "AP-M02. Compare the counted powder mass per capsule with the physical fill window of a capsule size.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "total_active_mg": {"type": "number"},
-                    "capsule_count": {"type": "integer"},
-                    "dosage_form": {"type": "string", "description": "hard_capsule, softgel, tablet or powder."},
-                    "capsule_size": {"type": "string", "description": "0, 00 (default) or 000."},
-                    "density_profile": {"type": "string", "description": "standard (0.55-0.80 g/mL) or dense_mineral (0.85-1.00 g/mL)."},
-                },
-                "required": ["total_active_mg", "capsule_count"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_heavy_metals_loq",
-            "description": "AP-M05 / AP-M13. Compute E = LOQ x serving and compare with the Prop 65, USP <2232>, EU 2023/915 and MOAH benchmarks.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "metal": {"type": "string", "description": "lead, cadmium, mercury, arsenic, methylmercury or moah."},
-                    "daily_serving_g": {"type": "number"},
-                    "loq_mg_kg": {"type": "number"},
-                    "result_mg_kg": {"type": "number"},
-                    "below_loq": {"type": "boolean"},
-                    "matrix_type": {"type": "string", "description": "standard, botanical, mineral, marine or oil."},
-                },
-                "required": ["metal", "daily_serving_g", "loq_mg_kg"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "check_eu_regulatory_status",
-            "description": "AP-M33 / AP-M35 / AP-M36. Union status of an ingredient: novel food ceiling, data protection, Annex III, vigilance.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "ingredient_name": {"type": "string"},
-                    "daily_dose_mg": {"type": "number"},
-                    "population": {"type": "string", "description": "adult, adolescent, child or pregnant."},
-                    "supply_chain_authorized": {"type": "boolean"},
-                },
-                "required": ["ingredient_name"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "audit_micronutrient_stack",
-            "description": "AP-M35. Sum up to twelve products, convert IU, flag duplicates, compare with the EFSA upper levels and interactions.",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "items": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "properties": {
-                                "name": {"type": "string"},
-                                "dose": {"type": "number"},
-                                "unit": {"type": "string"},
-                            },
-                            "required": ["name", "dose", "unit"],
-                        },
-                    },
-                    "jurisdiction": {"type": "string", "description": "EU (default) or US."},
-                },
-                "required": ["items"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "verify_opencoa_document",
-            "description": "AP-M04 / AP-M11 / AP-M15. Verify an OpenCOA v1.0.1 document against the deterministic rules.",
-            "parameters": {
-                "type": "object",
-                "properties": {"document": {"type": "object"}},
-                "required": ["document"],
-            },
-        },
-    },
-]
+        }
+    missing = [name for name in TOOL_NAMES if name not in by_name]
+    if missing:
+        raise RuntimeError(f"acta-probata-mcp server is missing tools: {missing}")
+    return [by_name[name] for name in TOOL_NAMES]
+
+
+TOOL_SCHEMAS = tool_schemas_from_mcp()
 
 SYSTEM_PROMPT_TOOLS = (
     "You are a forensic documentation auditor. You apply published arithmetic and regulatory rules to "
@@ -204,8 +90,15 @@ def tool_registry() -> dict[str, Callable[..., Any]]:
     return {name: getattr(module, name) for name in TOOL_NAMES}
 
 
-def _compact(value: Any, limit: int = 3000) -> str:
-    text = json.dumps(value, ensure_ascii=False, default=str, sort_keys=True)
+def _compact(value: Any, limit: int = 8000) -> str:
+    """Serialise a tool answer without reordering its keys.
+
+    The payloads are written verdict-first (status, verdict_class, advisory_notes) by the MCP
+    server; sorting the keys alphabetically used to push those fields past a 3 000 character cut.
+    The budget is now 8 000 characters, well above a normal label answer, so nothing decisive is
+    ever truncated.
+    """
+    text = json.dumps(value, ensure_ascii=False, default=str, sort_keys=False)
     return text if len(text) <= limit else text[:limit] + "...<truncated>"
 
 

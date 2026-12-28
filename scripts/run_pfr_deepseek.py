@@ -226,6 +226,8 @@ def main() -> int:
             "max_cost_usd": args.max_cost_usd or None,
             "base_url": args.base_url,
             "temperature": args.temperature,
+            "max_tokens": args.max_tokens,
+            "tool_schemas": "acta-probata-mcp server (dynamic at import)",
             "dataset": args.dataset,
             "dataset_sha256": dataset_sha256(args.dataset),
             "n_pairs": len(pairs),

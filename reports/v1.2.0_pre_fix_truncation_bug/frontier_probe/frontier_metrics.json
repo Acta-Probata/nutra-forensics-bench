@@ -1,0 +1,130 @@
+{
+ "deepseek/deepseek-v4-pro": {
+  "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
+  "n_pairs": 90,
+  "n_controls": 45,
+  "n_non_controls": 45,
+  "overall_accuracy": 0.8333,
+  "overall_successes": 75,
+  "sensitivity_non_controls": 0.8889,
+  "sensitivity_successes": 40,
+  "specificity_controls": 0.7778,
+  "specificity_successes": 35,
+  "false_rejections": 10,
+  "false_rejection_rate": 0.2222,
+  "pairs_with_insufficient_data": 16,
+  "insufficient_data_rate": 0.1778,
+  "cost_usd": 0.452352,
+  "cost_basis": "provider_reported",
+  "max_cost_usd": 0.95,
+  "tokens": {
+   "prompt": 500111,
+   "completion": 141248
+  },
+  "mean_rounds": 2.3,
+  "parse_calls": 44,
+  "tool_calls_total": 130,
+  "ap_m02": {
+   "ni parse ni capacity": {
+    "n": 45,
+    "errors": 7
+   },
+   "parse + capacity meme tour": {
+    "n": 6,
+    "errors": 1
+   },
+   "parse puis capacity (2 tours)": {
+    "n": 26,
+    "errors": 6
+   },
+   "parse seul (suit le parseur)": {
+    "n": 12,
+    "errors": 0
+   },
+   "capacity sans parse (contournement)": {
+    "n": 1,
+    "errors": 1
+   }
+  },
+  "by_task_type": {
+   "blend_bound": {
+    "n": 9,
+    "successes": 5
+   },
+   "capsule_fill": {
+    "n": 45,
+    "successes": 37
+   },
+   "mineral_ratio": {
+    "n": 36,
+    "successes": 33
+   }
+  },
+  "model_returned": "deepseek/deepseek-v4-pro",
+  "started_utc": "2026-12-28T09:29:34+00:00",
+  "finished_utc": "2026-12-28T09:34:20+00:00",
+  "code_commit": "70b789b76a840b05e19c9049b89e25f0c92218b0"
+ },
+ "google/gemini-3.1-pro-preview": {
+  "dataset": "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
+  "n_pairs": 90,
+  "n_controls": 45,
+  "n_non_controls": 45,
+  "overall_accuracy": 0.4667,
+  "overall_successes": 42,
+  "sensitivity_non_controls": 0.5778,
+  "sensitivity_successes": 26,
+  "specificity_controls": 0.3556,
+  "specificity_successes": 16,
+  "false_rejections": 29,
+  "false_rejection_rate": 0.6444,
+  "pairs_with_insufficient_data": 2,
+  "insufficient_data_rate": 0.0222,
+  "cost_usd": 1.654352,
+  "cost_basis": "provider_reported",
+  "max_cost_usd": 0.5,
+  "tokens": {
+   "prompt": 249886,
+   "completion": 96215
+  },
+  "mean_rounds": 2.0,
+  "parse_calls": 2,
+  "tool_calls_total": 91,
+  "ap_m02": {
+   "ni parse ni capacity": {
+    "n": 45,
+    "errors": 3
+   },
+   "capacity sans parse (contournement)": {
+    "n": 43,
+    "errors": 43
+   },
+   "parse puis capacity (2 tours)": {
+    "n": 1,
+    "errors": 1
+   },
+   "parse + capacity meme tour": {
+    "n": 1,
+    "errors": 1
+   }
+  },
+  "by_task_type": {
+   "blend_bound": {
+    "n": 9,
+    "successes": 8
+   },
+   "capsule_fill": {
+    "n": 45,
+    "successes": 0
+   },
+   "mineral_ratio": {
+    "n": 36,
+    "successes": 34
+   }
+  },
+  "model_returned": "google/gemini-3.1-pro-preview",
+  "started_utc": "2026-12-28T09:24:46+00:00",
+  "finished_utc": "2026-12-28T09:36:20+00:00",
+  "code_commit": "70b789b76a840b05e19c9049b89e25f0c92218b0"
+ }
+}
