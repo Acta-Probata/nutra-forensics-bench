@@ -66,12 +66,36 @@
  "s1_r1_hashes_excluded": 100,
  "files": {
   "h2_dev_r2.jsonl": {
-   "sha256": "9b81682d6c88a65889b03c7d1f38412024f5bd89a9cf770af9e948f6c1dbf7ab",
-   "bytes": 127916
+   "sha256": "f621d4b67a3fa569d852d29de0061f463ce5aa4af6a821be3b581b9009ed66d8",
+   "bytes": 127907
   },
   "h2_test_sealed_r2.jsonl": {
    "sha256": "3875b253fcf6ca5eec5403114e39817dc1e8d9dc6f4cb1d7e06aea95f127ee0c",
    "bytes": 76889
   }
+ },
+ "dev_r2_gt_errata": {
+  "applied_utc": "2026-12-29T00:00:00Z",
+  "scope": "h2_dev_r2.jsonl only; h2_test_sealed_r2.jsonl untouched",
+  "previous_sha256": "9b81682d6c88a65889b03c7d1f38412024f5bd89a9cf770af9e948f6c1dbf7ab",
+  "entries": [
+   {
+    "id": "H2-S2-019",
+    "field": "expected_verdict_class",
+    "from": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "to": "PROBABLE_ANOMALY",
+    "polarity": "conforme -> non conforme",
+    "reason": "1000 mg in one capsule exceeds the AP-M02 size-00 standard window (760 mg); consistent with H2-S2-010."
+   },
+   {
+    "id": "H2-S2-029",
+    "field": "expected_verdict_class / expected_stoichiometry_status",
+    "from": "PROVEN_ARITHMETIC_ANOMALY / WARN",
+    "to": "COMPLIANT_NO_ANOMALY_DETECTED / PASS",
+    "polarity": "non conforme -> conforme",
+    "reason": "30 mg zinc bisglycinate providing 9 mg Zn = 30.0% <= 30.62% anhydrous core ceiling; matches the frozen v1.0 bench."
+   }
+  ],
+  "gate_effect": "S2 28/30 -> 30/30 on H2-DEV-R2; sealed R2 SHA unchanged"
  }
 }

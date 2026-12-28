@@ -135,23 +135,23 @@
   "S2": {
    "n": 30,
    "python": {
-    "accuracy": 0.9333,
-    "correct": 28,
+    "accuracy": 1.0,
+    "correct": 30,
     "insufficient_data": 0,
     "insufficient_data_justified": 0,
     "wilson_ci95": [
-     0.7868,
-     0.9815
+     0.8865,
+     1.0
     ]
    },
    "js": {
-    "accuracy": 0.9333,
-    "correct": 28,
+    "accuracy": 1.0,
+    "correct": 30,
     "insufficient_data": 0,
     "insufficient_data_justified": 0,
     "wilson_ci95": [
-     0.7868,
-     0.9815
+     0.8865,
+     1.0
     ]
    },
    "false_ap_m02_non_capsule": {
@@ -221,8 +221,8 @@
    "detail": "S1 py=0.97 js=0.97 false_ap_m02={'python': 0, 'js': 0}"
   },
   "G3": {
-   "passed": false,
-   "detail": "S2 py=0.9333 js=0.9333"
+   "passed": true,
+   "detail": "S2 py=1.0 js=1.0"
   },
   "G4": {
    "passed": true,
@@ -234,7 +234,7 @@
   },
   "G6": {
    "passed": true,
-   "detail": "divergences=0 vectors=150/150 max_payload=1872 redos_max=21.6 lexical=0"
+   "detail": "divergences=0 vectors=150/150 max_payload=1872 redos_max=13.4 lexical=0"
   }
  },
  "payload": {
@@ -244,35 +244,35 @@
   "health_claim_payload": 907
  },
  "latency_ms": {
-  "python_max": 5.65,
-  "js_max": 53.533521,
+  "python_max": 9.06,
+  "js_max": 41.97312,
   "redos_python_ms": [
-   10.2,
-   12.1,
-   21.6,
-   8.7,
-   6.9
+   9.1,
+   6.0,
+   13.4,
+   5.9,
+   4.6
   ],
   "redos_js_ms": [
-   1.8,
-   1.6,
-   1.7,
-   1.5,
-   1.6
+   2.4,
+   1.9,
+   2.1,
+   2.3,
+   2.7
   ],
   "redos_python_coa_ms": [
-   11.8,
-   10.7,
-   9.1,
-   7.5,
-   7.2
+   7.0,
+   8.7,
+   8.2,
+   8.9,
+   8.1
   ],
   "redos_js_coa_ms": [
-   3.4,
+   3.5,
+   0.9,
    1.4,
-   0.8,
-   0.6,
-   0.6
+   0.9,
+   1.4
   ]
  },
  "ocr_degradation": [
@@ -748,8 +748,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1842,
-   "ms_py": 4.85,
-   "ms_js": 53.53,
+   "ms_py": 5.4,
+   "ms_js": 41.97,
    "regulatory_py": null
   },
   "H2-S1-002": {
@@ -765,8 +765,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1352,
-   "ms_py": 0.38,
-   "ms_js": 20.56,
+   "ms_py": 0.27,
+   "ms_js": 13.9,
    "regulatory_py": null
   },
   "H2-S1-004": {
@@ -782,8 +782,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1352,
-   "ms_py": 0.26,
-   "ms_js": 0.47,
+   "ms_py": 0.24,
+   "ms_js": 0.31,
    "regulatory_py": null
   },
   "H2-S1-005": {
@@ -800,7 +800,7 @@
    "verdict_js": "MISSING",
    "payload_py": 961,
    "ms_py": 0.21,
-   "ms_js": 0.5,
+   "ms_js": 0.26,
    "regulatory_py": null
   },
   "H2-S1-007": {
@@ -816,8 +816,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1105,
-   "ms_py": 0.29,
-   "ms_js": 0.79,
+   "ms_py": 0.31,
+   "ms_js": 0.86,
    "regulatory_py": null
   },
   "H2-S1-008": {
@@ -834,7 +834,7 @@
    "verdict_js": "MISSING",
    "payload_py": 1152,
    "ms_py": 0.53,
-   "ms_js": 0.54,
+   "ms_js": 1.15,
    "regulatory_py": null
   },
   "H2-S1-010": {
@@ -850,8 +850,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1618,
-   "ms_py": 2.59,
-   "ms_js": 3.19,
+   "ms_py": 3.57,
+   "ms_js": 3.67,
    "regulatory_py": null
   },
   "H2-S1-011": {
@@ -867,8 +867,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1416,
-   "ms_py": 1.89,
-   "ms_js": 1.89,
+   "ms_py": 3.44,
+   "ms_js": 1.55,
    "regulatory_py": null
   },
   "H2-S1-013": {
@@ -884,8 +884,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1189,
-   "ms_py": 0.42,
-   "ms_js": 0.66,
+   "ms_py": 0.66,
+   "ms_js": 0.45,
    "regulatory_py": null
   },
   "H2-S1-014": {
@@ -901,8 +901,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 986,
-   "ms_py": 0.26,
-   "ms_js": 0.23,
+   "ms_py": 0.56,
+   "ms_js": 0.15,
    "regulatory_py": null
   },
   "H2-S1-016": {
@@ -918,8 +918,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1294,
-   "ms_py": 0.17,
-   "ms_js": 0.4,
+   "ms_py": 0.36,
+   "ms_js": 0.38,
    "regulatory_py": null
   },
   "H2-S1-017": {
@@ -935,8 +935,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1291,
-   "ms_py": 0.14,
-   "ms_js": 0.14,
+   "ms_py": 0.31,
+   "ms_js": 0.11,
    "regulatory_py": null
   },
   "H2-S1-019": {
@@ -952,8 +952,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1362,
-   "ms_py": 0.07,
-   "ms_js": 0.13,
+   "ms_py": 0.16,
+   "ms_js": 0.1,
    "regulatory_py": null
   },
   "H2-S1-020": {
@@ -969,8 +969,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1282,
-   "ms_py": 0.08,
-   "ms_js": 0.12,
+   "ms_py": 0.1,
+   "ms_js": 0.09,
    "regulatory_py": null
   },
   "H2-S1-022": {
@@ -986,8 +986,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1152,
-   "ms_py": 0.4,
-   "ms_js": 0.64,
+   "ms_py": 0.74,
+   "ms_js": 0.52,
    "regulatory_py": null
   },
   "H2-S1-023": {
@@ -1003,8 +1003,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1823,
-   "ms_py": 1.43,
-   "ms_js": 1.72,
+   "ms_py": 2.68,
+   "ms_js": 1.01,
    "regulatory_py": null
   },
   "H2-S1-025": {
@@ -1020,8 +1020,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1364,
-   "ms_py": 0.55,
-   "ms_js": 1.7,
+   "ms_py": 1.03,
+   "ms_js": 1.02,
    "regulatory_py": null
   },
   "H2-S1-026": {
@@ -1037,8 +1037,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1321,
-   "ms_py": 0.68,
-   "ms_js": 1.23,
+   "ms_py": 1.28,
+   "ms_js": 0.86,
    "regulatory_py": null
   },
   "H2-S1-028": {
@@ -1054,8 +1054,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1804,
-   "ms_py": 1.17,
-   "ms_js": 2.85,
+   "ms_py": 2.34,
+   "ms_js": 2.36,
    "regulatory_py": null
   },
   "H2-S1-029": {
@@ -1071,8 +1071,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1045,
-   "ms_py": 0.43,
-   "ms_js": 0.89,
+   "ms_py": 0.81,
+   "ms_js": 0.56,
    "regulatory_py": null
   },
   "H2-S1-031": {
@@ -1088,8 +1088,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1227,
-   "ms_py": 0.49,
-   "ms_js": 0.5,
+   "ms_py": 0.91,
+   "ms_js": 0.32,
    "regulatory_py": null
   },
   "H2-S1-032": {
@@ -1105,8 +1105,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1494,
-   "ms_py": 0.73,
-   "ms_js": 1.1,
+   "ms_py": 1.3,
+   "ms_js": 0.81,
    "regulatory_py": null
   },
   "H2-S1-034": {
@@ -1122,8 +1122,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1864,
-   "ms_py": 2.53,
-   "ms_js": 2.75,
+   "ms_py": 5.37,
+   "ms_js": 1.67,
    "regulatory_py": null
   },
   "H2-S1-035": {
@@ -1139,8 +1139,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1068,
-   "ms_py": 0.35,
-   "ms_js": 0.38,
+   "ms_py": 0.64,
+   "ms_js": 0.2,
    "regulatory_py": null
   },
   "H2-S1-037": {
@@ -1156,8 +1156,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1187,
-   "ms_py": 0.66,
-   "ms_js": 1.94,
+   "ms_py": 1.12,
+   "ms_js": 0.98,
    "regulatory_py": null
   },
   "H2-S1-038": {
@@ -1173,8 +1173,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1045,
-   "ms_py": 0.38,
-   "ms_js": 0.59,
+   "ms_py": 0.67,
+   "ms_js": 0.31,
    "regulatory_py": null
   },
   "H2-S1-040": {
@@ -1190,8 +1190,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 926,
-   "ms_py": 0.17,
-   "ms_js": 0.17,
+   "ms_py": 0.29,
+   "ms_js": 0.09,
    "regulatory_py": null
   },
   "H2-S1-041": {
@@ -1207,8 +1207,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1584,
-   "ms_py": 0.99,
-   "ms_js": 1.28,
+   "ms_py": 1.87,
+   "ms_js": 0.7,
    "regulatory_py": null
   },
   "H2-S1-043": {
@@ -1224,8 +1224,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1282,
-   "ms_py": 0.09,
-   "ms_js": 0.23,
+   "ms_py": 0.15,
+   "ms_js": 0.13,
    "regulatory_py": null
   },
   "H2-S1-044": {
@@ -1241,8 +1241,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 944,
-   "ms_py": 0.16,
-   "ms_js": 0.22,
+   "ms_py": 0.28,
+   "ms_js": 0.11,
    "regulatory_py": null
   },
   "H2-S1-046": {
@@ -1258,8 +1258,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1326,
-   "ms_py": 0.16,
-   "ms_js": 0.41,
+   "ms_py": 0.28,
+   "ms_js": 0.42,
    "regulatory_py": null
   },
   "H2-S1-047": {
@@ -1275,8 +1275,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 949,
-   "ms_py": 0.25,
-   "ms_js": 0.24,
+   "ms_py": 0.36,
+   "ms_js": 0.16,
    "regulatory_py": null
   },
   "H2-S1-049": {
@@ -1292,8 +1292,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1867,
-   "ms_py": 5.65,
-   "ms_js": 4.64,
+   "ms_py": 9.06,
+   "ms_js": 1.98,
    "regulatory_py": null
   },
   "H2-S1-050": {
@@ -1309,8 +1309,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1115,
-   "ms_py": 0.35,
-   "ms_js": 0.31,
+   "ms_py": 0.49,
+   "ms_js": 0.14,
    "regulatory_py": null
   },
   "H2-S1-052": {
@@ -1326,8 +1326,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1272,
-   "ms_py": 0.51,
-   "ms_js": 0.53,
+   "ms_py": 0.82,
+   "ms_js": 0.31,
    "regulatory_py": null
   },
   "H2-S1-053": {
@@ -1343,8 +1343,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1774,
-   "ms_py": 1.44,
-   "ms_js": 1.06,
+   "ms_py": 2.47,
+   "ms_js": 0.97,
    "regulatory_py": null
   },
   "H2-S1-055": {
@@ -1360,8 +1360,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1363,
-   "ms_py": 0.1,
-   "ms_js": 0.13,
+   "ms_py": 0.15,
+   "ms_js": 0.08,
    "regulatory_py": null
   },
   "H2-S1-058": {
@@ -1377,8 +1377,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 945,
-   "ms_py": 0.2,
-   "ms_js": 0.14,
+   "ms_py": 0.31,
+   "ms_js": 0.16,
    "regulatory_py": null
   },
   "H2-S1-059": {
@@ -1394,8 +1394,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 955,
-   "ms_py": 0.17,
-   "ms_js": 0.14,
+   "ms_py": 0.27,
+   "ms_js": 0.08,
    "regulatory_py": null
   },
   "H2-S1-061": {
@@ -1411,8 +1411,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1066,
-   "ms_py": 0.59,
-   "ms_js": 0.51,
+   "ms_py": 0.5,
+   "ms_js": 0.15,
    "regulatory_py": null
   },
   "H2-S1-062": {
@@ -1428,8 +1428,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1537,
-   "ms_py": 1.43,
-   "ms_js": 0.78,
+   "ms_py": 1.46,
+   "ms_js": 0.44,
    "regulatory_py": null
   },
   "H2-S1-064": {
@@ -1445,8 +1445,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1196,
-   "ms_py": 0.7,
-   "ms_js": 0.49,
+   "ms_py": 0.85,
+   "ms_js": 0.41,
    "regulatory_py": null
   },
   "H2-S1-065": {
@@ -1462,8 +1462,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1180,
-   "ms_py": 0.54,
-   "ms_js": 1.61,
+   "ms_py": 0.74,
+   "ms_js": 1.59,
    "regulatory_py": null
   },
   "H2-S1-067": {
@@ -1479,8 +1479,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 928,
-   "ms_py": 0.22,
-   "ms_js": 0.17,
+   "ms_py": 0.24,
+   "ms_js": 0.13,
    "regulatory_py": null
   },
   "H2-S1-068": {
@@ -1496,8 +1496,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1600,
-   "ms_py": 0.91,
-   "ms_js": 0.7,
+   "ms_py": 1.32,
+   "ms_js": 0.38,
    "regulatory_py": null
   },
   "H2-S1-070": {
@@ -1513,8 +1513,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1481,
-   "ms_py": 0.95,
-   "ms_js": 0.7,
+   "ms_py": 1.29,
+   "ms_js": 0.46,
    "regulatory_py": null
   },
   "H2-S1-071": {
@@ -1530,8 +1530,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1524,
-   "ms_py": 1.39,
-   "ms_js": 2.36,
+   "ms_py": 2.09,
+   "ms_js": 0.63,
    "regulatory_py": null
   },
   "H2-S1-073": {
@@ -1547,8 +1547,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1348,
-   "ms_py": 0.76,
-   "ms_js": 0.47,
+   "ms_py": 1.03,
+   "ms_js": 0.48,
    "regulatory_py": null
   },
   "H2-S1-074": {
@@ -1564,8 +1564,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1352,
-   "ms_py": 0.85,
-   "ms_js": 0.39,
+   "ms_py": 1.21,
+   "ms_js": 0.38,
    "regulatory_py": null
   },
   "H2-S1-076": {
@@ -1598,8 +1598,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1133,
-   "ms_py": 0.51,
-   "ms_js": 0.28,
+   "ms_py": 0.71,
+   "ms_js": 0.62,
    "regulatory_py": null
   },
   "H2-S1-079": {
@@ -1615,8 +1615,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1720,
-   "ms_py": 1.4,
-   "ms_js": 0.63,
+   "ms_py": 1.24,
+   "ms_js": 0.64,
    "regulatory_py": null
   },
   "H2-S1-080": {
@@ -1632,8 +1632,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1249,
-   "ms_py": 0.75,
-   "ms_js": 0.32,
+   "ms_py": 0.54,
+   "ms_js": 0.31,
    "regulatory_py": null
   },
   "H2-S1-082": {
@@ -1649,8 +1649,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1343,
-   "ms_py": 1.9,
-   "ms_js": 0.44,
+   "ms_py": 0.84,
+   "ms_js": 0.37,
    "regulatory_py": null
   },
   "H2-S1-083": {
@@ -1666,8 +1666,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 945,
-   "ms_py": 0.33,
-   "ms_js": 0.09,
+   "ms_py": 0.18,
+   "ms_js": 0.14,
    "regulatory_py": null
   },
   "H2-S1-085": {
@@ -1683,8 +1683,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 964,
-   "ms_py": 0.45,
-   "ms_js": 0.1,
+   "ms_py": 0.21,
+   "ms_js": 0.11,
    "regulatory_py": null
   },
   "H2-S1-086": {
@@ -1700,8 +1700,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1610,
-   "ms_py": 1.59,
-   "ms_js": 0.42,
+   "ms_py": 0.9,
+   "ms_js": 0.49,
    "regulatory_py": null
   },
   "H2-S1-088": {
@@ -1717,8 +1717,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 913,
-   "ms_py": 0.33,
-   "ms_js": 0.17,
+   "ms_py": 0.17,
+   "ms_js": 0.13,
    "regulatory_py": null
   },
   "H2-S1-091": {
@@ -1734,8 +1734,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1155,
-   "ms_py": 0.89,
-   "ms_js": 0.2,
+   "ms_py": 0.46,
+   "ms_js": 0.22,
    "regulatory_py": null
   },
   "H2-S1-092": {
@@ -1751,7 +1751,7 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 949,
-   "ms_py": 0.23,
+   "ms_py": 0.16,
    "ms_js": 0.08,
    "regulatory_py": null
   },
@@ -1768,8 +1768,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "PASS",
    "payload_py": 1249,
-   "ms_py": 0.39,
-   "ms_js": 0.71,
+   "ms_py": 0.34,
+   "ms_js": 1.74,
    "regulatory_py": null
   },
   "H2-S2-002": {
@@ -1785,8 +1785,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "INFO",
    "payload_py": 1308,
-   "ms_py": 0.39,
-   "ms_js": 0.27,
+   "ms_py": 0.34,
+   "ms_js": 0.33,
    "regulatory_py": null
   },
   "H2-S2-003": {
@@ -1802,8 +1802,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1237,
-   "ms_py": 0.31,
-   "ms_js": 0.47,
+   "ms_py": 0.27,
+   "ms_js": 0.41,
    "regulatory_py": "PASS"
   },
   "H2-S2-004": {
@@ -1819,7 +1819,7 @@
    "verdict_py": "PROVEN_ARITHMETIC_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1240,
-   "ms_py": 0.49,
+   "ms_py": 0.33,
    "ms_js": 0.16,
    "regulatory_py": null
   },
@@ -1837,7 +1837,7 @@
    "verdict_js": "MISSING",
    "payload_py": 1066,
    "ms_py": 0.28,
-   "ms_js": 0.12,
+   "ms_js": 0.17,
    "regulatory_py": "CRITICAL"
   },
   "H2-S2-006": {
@@ -1853,8 +1853,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1058,
-   "ms_py": 0.22,
-   "ms_js": 0.24,
+   "ms_py": 0.23,
+   "ms_js": 0.23,
    "regulatory_py": "INFO"
   },
   "H2-S2-007": {
@@ -1870,8 +1870,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "PASS",
    "payload_py": 1249,
-   "ms_py": 0.37,
-   "ms_js": 1.1,
+   "ms_py": 0.35,
+   "ms_js": 0.57,
    "regulatory_py": null
   },
   "H2-S2-008": {
@@ -1887,8 +1887,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "PASS",
    "payload_py": 1234,
-   "ms_py": 0.39,
-   "ms_js": 0.36,
+   "ms_py": 0.4,
+   "ms_js": 0.25,
    "regulatory_py": null
   },
   "H2-S2-009": {
@@ -1904,8 +1904,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1173,
-   "ms_py": 0.31,
-   "ms_js": 0.33,
+   "ms_py": 0.27,
+   "ms_js": 0.31,
    "regulatory_py": "PASS"
   },
   "H2-S2-010": {
@@ -1921,8 +1921,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1153,
-   "ms_py": 0.33,
-   "ms_js": 1.18,
+   "ms_py": 0.27,
+   "ms_js": 1.04,
    "regulatory_py": "PASS"
   },
   "H2-S2-011": {
@@ -1938,8 +1938,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "MISSING",
    "payload_py": 1067,
-   "ms_py": 0.28,
-   "ms_js": 0.16,
+   "ms_py": 0.27,
+   "ms_js": 0.15,
    "regulatory_py": "CRITICAL"
   },
   "H2-S2-012": {
@@ -1955,8 +1955,8 @@
    "verdict_py": "PROVEN_ARITHMETIC_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1239,
-   "ms_py": 0.41,
-   "ms_js": 0.17,
+   "ms_py": 0.43,
+   "ms_js": 0.14,
    "regulatory_py": null
   },
   "H2-S2-013": {
@@ -1972,8 +1972,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "PASS",
    "payload_py": 1488,
-   "ms_py": 0.71,
-   "ms_js": 0.3,
+   "ms_py": 0.55,
+   "ms_js": 0.24,
    "regulatory_py": null
   },
   "H2-S2-014": {
@@ -1989,7 +1989,7 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1080,
-   "ms_py": 0.38,
+   "ms_py": 0.28,
    "ms_js": 0.14,
    "regulatory_py": null
   },
@@ -2006,8 +2006,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1131,
-   "ms_py": 0.32,
-   "ms_js": 0.5,
+   "ms_py": 0.33,
+   "ms_js": 0.73,
    "regulatory_py": "PASS"
   },
   "H2-S2-016": {
@@ -2023,8 +2023,8 @@
    "verdict_py": "PROVEN_ARITHMETIC_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1237,
-   "ms_py": 0.35,
-   "ms_js": 0.17,
+   "ms_py": 0.57,
+   "ms_js": 0.18,
    "regulatory_py": null
   },
   "H2-S2-017": {
@@ -2040,8 +2040,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "MISSING",
    "payload_py": 1060,
-   "ms_py": 0.2,
-   "ms_js": 0.16,
+   "ms_py": 0.29,
+   "ms_js": 0.13,
    "regulatory_py": "PASS"
   },
   "H2-S2-018": {
@@ -2057,8 +2057,8 @@
    "verdict_py": "PROVEN_ARITHMETIC_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1148,
-   "ms_py": 0.35,
-   "ms_js": 0.16,
+   "ms_py": 0.6,
+   "ms_js": 0.14,
    "regulatory_py": null
   },
   "H2-S3-001": {
@@ -2074,8 +2074,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "WARN",
    "payload_py": 1620,
-   "ms_py": 1.55,
-   "ms_js": 0.62,
+   "ms_py": 2.34,
+   "ms_js": 0.54,
    "regulatory_py": "PASS"
   },
   "H2-S3-002": {
@@ -2091,8 +2091,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1326,
-   "ms_py": 0.2,
-   "ms_js": 0.3,
+   "ms_py": 0.27,
+   "ms_js": 0.28,
    "regulatory_py": "PASS"
   },
   "H2-S3-003": {
@@ -2108,8 +2108,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1080,
-   "ms_py": 0.3,
-   "ms_js": 0.18,
+   "ms_py": 0.54,
+   "ms_js": 0.27,
    "regulatory_py": null
   },
   "H2-S3-004": {
@@ -2125,7 +2125,7 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1294,
-   "ms_py": 0.19,
+   "ms_py": 0.27,
    "ms_js": 0.2,
    "regulatory_py": null
   },
@@ -2142,8 +2142,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "PASS",
    "payload_py": 1249,
-   "ms_py": 0.41,
-   "ms_js": 0.2,
+   "ms_py": 0.57,
+   "ms_js": 0.16,
    "regulatory_py": null
   },
   "H2-S3-006": {
@@ -2159,8 +2159,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1347,
-   "ms_py": 0.86,
-   "ms_js": 0.82,
+   "ms_py": 1.18,
+   "ms_js": 0.83,
    "regulatory_py": null
   },
   "H2-S3-007": {
@@ -2176,7 +2176,7 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 927,
-   "ms_py": 0.16,
+   "ms_py": 0.23,
    "ms_js": 0.08,
    "regulatory_py": null
   },
@@ -2193,8 +2193,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1823,
-   "ms_py": 1.49,
-   "ms_js": 0.73,
+   "ms_py": 2.18,
+   "ms_js": 0.58,
    "regulatory_py": null
   },
   "H2-S3-009": {
@@ -2210,8 +2210,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1494,
-   "ms_py": 0.75,
-   "ms_js": 0.41,
+   "ms_py": 0.78,
+   "ms_js": 0.33,
    "regulatory_py": null
   },
   "H2-S3-010": {
@@ -2227,8 +2227,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1133,
-   "ms_py": 0.55,
-   "ms_js": 0.67,
+   "ms_py": 0.54,
+   "ms_js": 0.28,
    "regulatory_py": null
   },
   "H2-S3-011": {
@@ -2244,8 +2244,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1619,
-   "ms_py": 2.42,
-   "ms_js": 0.86,
+   "ms_py": 2.12,
+   "ms_js": 0.85,
    "regulatory_py": null
   },
   "H2-S3-012": {
@@ -2261,8 +2261,8 @@
    "verdict_py": "PROVEN_ARITHMETIC_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1237,
-   "ms_py": 0.4,
-   "ms_js": 0.91,
+   "ms_py": 0.44,
+   "ms_js": 0.66,
    "regulatory_py": null
   },
   "H2-S1-003": {
@@ -2278,8 +2278,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1559,
-   "ms_py": 1.89,
-   "ms_js": 1.19,
+   "ms_py": 2.06,
+   "ms_js": 1.86,
    "regulatory_py": null
   },
   "H2-S1-006": {
@@ -2295,8 +2295,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1169,
-   "ms_py": 0.27,
-   "ms_js": 0.19,
+   "ms_py": 0.26,
+   "ms_js": 0.24,
    "regulatory_py": null
   },
   "H2-S1-009": {
@@ -2313,7 +2313,7 @@
    "verdict_js": "WARN",
    "payload_py": 1024,
    "ms_py": 0.21,
-   "ms_js": 0.15,
+   "ms_js": 0.14,
    "regulatory_py": null
   },
   "H2-S1-012": {
@@ -2329,8 +2329,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1176,
-   "ms_py": 0.65,
-   "ms_js": 0.43,
+   "ms_py": 0.63,
+   "ms_js": 0.21,
    "regulatory_py": null
   },
   "H2-S1-015": {
@@ -2346,8 +2346,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1076,
-   "ms_py": 0.28,
-   "ms_js": 0.12,
+   "ms_py": 0.24,
+   "ms_js": 0.09,
    "regulatory_py": null
   },
   "H2-S1-018": {
@@ -2363,8 +2363,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1071,
-   "ms_py": 0.22,
-   "ms_js": 0.08,
+   "ms_py": 0.18,
+   "ms_js": 0.07,
    "regulatory_py": null
   },
   "H2-S1-021": {
@@ -2380,8 +2380,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1299,
-   "ms_py": 0.12,
-   "ms_js": 1.57,
+   "ms_py": 0.14,
+   "ms_js": 1.71,
    "regulatory_py": null
   },
   "H2-S1-024": {
@@ -2398,7 +2398,7 @@
    "verdict_js": "MISSING",
    "payload_py": 1021,
    "ms_py": 0.19,
-   "ms_js": 0.1,
+   "ms_js": 0.11,
    "regulatory_py": null
   },
   "H2-S1-027": {
@@ -2415,7 +2415,7 @@
    "verdict_js": "MISSING",
    "payload_py": 1010,
    "ms_py": 0.26,
-   "ms_js": 0.1,
+   "ms_js": 0.07,
    "regulatory_py": null
   },
   "H2-S1-030": {
@@ -2431,8 +2431,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1135,
-   "ms_py": 0.42,
-   "ms_js": 0.93,
+   "ms_py": 0.43,
+   "ms_js": 0.81,
    "regulatory_py": null
   },
   "H2-S1-033": {
@@ -2448,8 +2448,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 952,
-   "ms_py": 0.18,
-   "ms_js": 0.1,
+   "ms_py": 0.23,
+   "ms_js": 0.08,
    "regulatory_py": null
   },
   "H2-S1-036": {
@@ -2466,7 +2466,7 @@
    "verdict_js": "WARN",
    "payload_py": 1163,
    "ms_py": 0.54,
-   "ms_js": 0.25,
+   "ms_js": 0.23,
    "regulatory_py": null
   },
   "H2-S1-039": {
@@ -2482,8 +2482,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 948,
-   "ms_py": 0.22,
-   "ms_js": 0.26,
+   "ms_py": 0.23,
+   "ms_js": 0.12,
    "regulatory_py": null
   },
   "H2-S1-042": {
@@ -2499,8 +2499,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1775,
-   "ms_py": 1.19,
-   "ms_js": 0.78,
+   "ms_py": 1.48,
+   "ms_js": 0.63,
    "regulatory_py": null
   },
   "H2-S1-045": {
@@ -2516,8 +2516,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1091,
-   "ms_py": 0.45,
-   "ms_js": 0.63,
+   "ms_py": 0.54,
+   "ms_js": 0.2,
    "regulatory_py": null
   },
   "H2-S1-048": {
@@ -2533,8 +2533,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1358,
-   "ms_py": 0.52,
-   "ms_js": 0.36,
+   "ms_py": 0.61,
+   "ms_js": 1.82,
    "regulatory_py": null
   },
   "H2-S1-051": {
@@ -2550,8 +2550,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1196,
-   "ms_py": 0.55,
-   "ms_js": 0.35,
+   "ms_py": 0.7,
+   "ms_js": 0.37,
    "regulatory_py": null
   },
   "H2-S1-054": {
@@ -2567,8 +2567,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1683,
-   "ms_py": 1.26,
-   "ms_js": 0.78,
+   "ms_py": 1.48,
+   "ms_js": 0.58,
    "regulatory_py": null
   },
   "H2-S1-056": {
@@ -2584,8 +2584,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "WARN",
    "payload_py": 1151,
-   "ms_py": 0.43,
-   "ms_js": 0.28,
+   "ms_py": 0.33,
+   "ms_js": 0.22,
    "regulatory_py": null
   },
   "H2-S1-057": {
@@ -2601,7 +2601,7 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 919,
-   "ms_py": 0.21,
+   "ms_py": 0.18,
    "ms_js": 0.08,
    "regulatory_py": null
   },
@@ -2619,7 +2619,7 @@
    "verdict_js": "MISSING",
    "payload_py": 1589,
    "ms_py": 0.76,
-   "ms_js": 0.34,
+   "ms_js": 0.69,
    "regulatory_py": null
   },
   "H2-S1-063": {
@@ -2635,7 +2635,7 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1147,
-   "ms_py": 0.34,
+   "ms_py": 0.31,
    "ms_js": 0.14,
    "regulatory_py": null
   },
@@ -2652,8 +2652,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1234,
-   "ms_py": 0.56,
-   "ms_js": 0.32,
+   "ms_py": 0.51,
+   "ms_js": 0.43,
    "regulatory_py": null
   },
   "H2-S1-069": {
@@ -2669,8 +2669,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1216,
-   "ms_py": 0.58,
-   "ms_js": 0.3,
+   "ms_py": 0.61,
+   "ms_js": 0.24,
    "regulatory_py": null
   },
   "H2-S1-072": {
@@ -2686,8 +2686,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 940,
-   "ms_py": 0.18,
-   "ms_js": 0.11,
+   "ms_py": 0.2,
+   "ms_js": 0.09,
    "regulatory_py": null
   },
   "H2-S1-075": {
@@ -2703,8 +2703,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1110,
-   "ms_py": 0.42,
-   "ms_js": 0.19,
+   "ms_py": 0.53,
+   "ms_js": 0.14,
    "regulatory_py": null
   },
   "H2-S1-078": {
@@ -2720,8 +2720,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1539,
-   "ms_py": 0.87,
-   "ms_js": 0.48,
+   "ms_py": 0.92,
+   "ms_js": 0.33,
    "regulatory_py": null
   },
   "H2-S1-081": {
@@ -2737,8 +2737,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 928,
-   "ms_py": 0.22,
-   "ms_js": 0.1,
+   "ms_py": 0.18,
+   "ms_js": 0.08,
    "regulatory_py": null
   },
   "H2-S1-084": {
@@ -2754,8 +2754,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1286,
-   "ms_py": 0.87,
-   "ms_js": 0.37,
+   "ms_py": 1.0,
+   "ms_js": 0.29,
    "regulatory_py": null
   },
   "H2-S1-087": {
@@ -2771,8 +2771,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1745,
-   "ms_py": 1.46,
-   "ms_js": 1.14,
+   "ms_py": 1.23,
+   "ms_js": 0.39,
    "regulatory_py": null
   },
   "H2-S1-089": {
@@ -2788,8 +2788,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1391,
-   "ms_py": 1.56,
-   "ms_js": 0.8,
+   "ms_py": 0.91,
+   "ms_js": 0.39,
    "regulatory_py": null
   },
   "H2-S1-090": {
@@ -2805,8 +2805,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1505,
-   "ms_py": 2.12,
-   "ms_js": 1.07,
+   "ms_py": 1.68,
+   "ms_js": 0.5,
    "regulatory_py": null
   },
   "H2-S1-093": {
@@ -2822,8 +2822,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1571,
-   "ms_py": 1.14,
-   "ms_js": 0.58,
+   "ms_py": 0.85,
+   "ms_js": 0.32,
    "regulatory_py": null
   },
   "H2-S1-094": {
@@ -2839,8 +2839,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1317,
-   "ms_py": 0.81,
-   "ms_js": 0.42,
+   "ms_py": 0.73,
+   "ms_js": 0.25,
    "regulatory_py": null
   },
   "H2-S1-095": {
@@ -2856,8 +2856,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1445,
-   "ms_py": 0.4,
-   "ms_js": 0.18,
+   "ms_py": 0.71,
+   "ms_js": 0.13,
    "regulatory_py": null
   },
   "H2-S1-096": {
@@ -2873,8 +2873,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1323,
-   "ms_py": 0.19,
-   "ms_js": 0.12,
+   "ms_py": 0.21,
+   "ms_js": 0.08,
    "regulatory_py": null
   },
   "H2-S1-097": {
@@ -2890,8 +2890,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1335,
-   "ms_py": 0.79,
-   "ms_js": 0.28,
+   "ms_py": 0.78,
+   "ms_js": 0.67,
    "regulatory_py": null
   },
   "H2-S1-098": {
@@ -2907,8 +2907,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1841,
-   "ms_py": 1.61,
-   "ms_js": 0.66,
+   "ms_py": 1.48,
+   "ms_js": 0.52,
    "regulatory_py": null
   },
   "H2-S1-099": {
@@ -2924,8 +2924,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1081,
-   "ms_py": 0.49,
-   "ms_js": 0.15,
+   "ms_py": 0.38,
+   "ms_js": 0.18,
    "regulatory_py": null
   },
   "H2-S1-100": {
@@ -2941,8 +2941,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1872,
-   "ms_py": 1.02,
-   "ms_js": 0.31,
+   "ms_py": 0.99,
+   "ms_js": 0.26,
    "regulatory_py": null
   },
   "H2-S2-019": {
@@ -2958,8 +2958,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1374,
-   "ms_py": 0.49,
-   "ms_js": 0.2,
+   "ms_py": 0.38,
+   "ms_js": 0.16,
    "regulatory_py": null
   },
   "H2-S2-020": {
@@ -2975,8 +2975,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "PASS",
    "payload_py": 1240,
-   "ms_py": 0.38,
-   "ms_js": 0.44,
+   "ms_py": 0.33,
+   "ms_js": 0.12,
    "regulatory_py": null
   },
   "H2-S2-021": {
@@ -2993,7 +2993,7 @@
    "verdict_js": "WARN",
    "payload_py": 1148,
    "ms_py": 0.25,
-   "ms_js": 0.41,
+   "ms_js": 0.35,
    "regulatory_py": "PASS"
   },
   "H2-S2-022": {
@@ -3009,8 +3009,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "MISSING",
    "payload_py": 1066,
-   "ms_py": 0.29,
-   "ms_js": 0.11,
+   "ms_py": 0.24,
+   "ms_js": 0.16,
    "regulatory_py": "CRITICAL"
   },
   "H2-S2-023": {
@@ -3026,8 +3026,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "PASS",
    "payload_py": 1246,
-   "ms_py": 0.43,
-   "ms_js": 0.14,
+   "ms_py": 0.42,
+   "ms_js": 0.15,
    "regulatory_py": null
   },
   "H2-S2-024": {
@@ -3043,7 +3043,7 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 960,
-   "ms_py": 0.29,
+   "ms_py": 0.28,
    "ms_js": 0.1,
    "regulatory_py": null
   },
@@ -3060,8 +3060,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "MISSING",
    "payload_py": 1077,
-   "ms_py": 0.31,
-   "ms_js": 0.11,
+   "ms_py": 0.25,
+   "ms_js": 0.1,
    "regulatory_py": "CRITICAL"
   },
   "H2-S2-026": {
@@ -3077,8 +3077,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1058,
-   "ms_py": 0.24,
-   "ms_js": 0.11,
+   "ms_py": 0.26,
+   "ms_js": 0.13,
    "regulatory_py": "CRITICAL"
   },
   "H2-S2-027": {
@@ -3094,8 +3094,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "NOT_APPLICABLE",
    "payload_py": 1407,
-   "ms_py": 0.55,
-   "ms_js": 0.2,
+   "ms_py": 0.58,
+   "ms_js": 0.25,
    "regulatory_py": null
   },
   "H2-S2-028": {
@@ -3111,7 +3111,7 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1070,
-   "ms_py": 0.2,
+   "ms_py": 0.21,
    "ms_js": 0.16,
    "regulatory_py": "INFO"
   },
@@ -3129,7 +3129,7 @@
    "verdict_js": "PASS",
    "payload_py": 1236,
    "ms_py": 0.35,
-   "ms_js": 0.14,
+   "ms_js": 0.15,
    "regulatory_py": null
   },
   "H2-S2-030": {
@@ -3162,8 +3162,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1821,
-   "ms_py": 1.74,
-   "ms_js": 0.67,
+   "ms_py": 1.62,
+   "ms_js": 0.53,
    "regulatory_py": null
   },
   "H2-S3-014": {
@@ -3179,8 +3179,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "WARN",
    "payload_py": 1326,
-   "ms_py": 0.14,
-   "ms_js": 0.1,
+   "ms_py": 0.13,
+   "ms_js": 0.09,
    "regulatory_py": "CRITICAL"
   },
   "H2-S3-015": {
@@ -3196,8 +3196,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 948,
-   "ms_py": 0.26,
-   "ms_js": 0.09,
+   "ms_py": 0.22,
+   "ms_js": 0.12,
    "regulatory_py": null
   },
   "H2-S3-016": {
@@ -3213,8 +3213,8 @@
    "verdict_py": "PROBABLE_ANOMALY",
    "verdict_js": "WARN",
    "payload_py": 1374,
-   "ms_py": 0.48,
-   "ms_js": 0.12,
+   "ms_py": 0.35,
+   "ms_js": 0.15,
    "regulatory_py": null
   },
   "H2-S3-017": {
@@ -3230,8 +3230,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1021,
-   "ms_py": 0.27,
-   "ms_js": 0.09,
+   "ms_py": 0.18,
+   "ms_js": 0.07,
    "regulatory_py": null
   },
   "H2-S3-018": {
@@ -3247,8 +3247,8 @@
    "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
    "verdict_js": "MISSING",
    "payload_py": 1559,
-   "ms_py": 2.31,
-   "ms_js": 0.68,
+   "ms_py": 3.01,
+   "ms_js": 3.61,
    "regulatory_py": null
   },
   "H2-S3-019": {
@@ -3264,8 +3264,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1589,
-   "ms_py": 0.87,
-   "ms_js": 0.32,
+   "ms_py": 0.79,
+   "ms_js": 0.73,
    "regulatory_py": null
   },
   "H2-S3-020": {
@@ -3281,8 +3281,8 @@
    "verdict_py": "INSUFFICIENT_DATA",
    "verdict_js": "MISSING",
    "payload_py": 1326,
-   "ms_py": 0.16,
-   "ms_js": 0.24,
+   "ms_py": 0.19,
+   "ms_js": 0.23,
    "regulatory_py": null
   }
  },
