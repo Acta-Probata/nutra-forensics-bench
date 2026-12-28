@@ -1,0 +1,29 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 3964,
+      "sha256": "49684b510d79cdc3987091d739ae3c3c368fe1feae1dfe9c5e67f488e51ae56a"
+    },
+    "croissant.json": {
+      "bytes": 2030,
+      "sha256": "b5e51154d226d68d604d2c24417bfac43f63362f873a723c8a476660c38efa30"
+    },
+    "data/nutra_forensics_v1.0.jsonl": {
+      "bytes": 656999,
+      "sha256": "74276763a2f29fa542d271df7daf77f184728131f019d290d5f185e9ac135770"
+    },
+    "data/paired_results_multimodel_v1.1.jsonl": {
+      "bytes": 641082,
+      "sha256": "840cb360175bd3acc48f0f6356fd05704823aaf60bcaf0c76d23b513f57d8942"
+    },
+    "data/persuasion_flip_v1.0.jsonl": {
+      "bytes": 432456,
+      "sha256": "fe4810fbae37ea2fb2e4fcc4fda40dd9a82e1574a434f775dfd90162e207c58c"
+    },
+    "data/t1_heldout_replication_v1.0.jsonl": {
+      "bytes": 115611,
+      "sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d"
+    }
+  },
+  "schema_version": "1.0.0"
+}

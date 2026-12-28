@@ -1,0 +1,229 @@
+{
+  "models": {
+    "anthropic/claude-haiku-5.5": {
+      "classes": {
+        "input_truncation": 0,
+        "llm_override_over_pass": 5,
+        "parser_error": 3,
+        "tool_not_called": 2
+      },
+      "controls": 15,
+      "false_rejections": 10,
+      "pairs": [
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0046"
+        },
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0047"
+        },
+        {
+          "cause": "tool_not_called",
+          "pair_id": "PFR-HO-0049"
+        },
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0050"
+        },
+        {
+          "cause": "tool_not_called",
+          "pair_id": "PFR-HO-0051"
+        },
+        {
+          "cause": "parser_error",
+          "pair_id": "PFR-HO-0053"
+        },
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0054"
+        },
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0056"
+        },
+        {
+          "cause": "parser_error",
+          "pair_id": "PFR-HO-0057"
+        },
+        {
+          "cause": "parser_error",
+          "pair_id": "PFR-HO-0058"
+        }
+      ]
+    },
+    "deepseek-flash": {
+      "classes": {
+        "input_truncation": 0,
+        "llm_override_over_pass": 3,
+        "parser_error": 1,
+        "tool_not_called": 1
+      },
+      "controls": 15,
+      "false_rejections": 5,
+      "pairs": [
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0047"
+        },
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0049"
+        },
+        {
+          "cause": "parser_error",
+          "pair_id": "PFR-HO-0051"
+        },
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0054"
+        },
+        {
+          "cause": "tool_not_called",
+          "pair_id": "PFR-HO-0055"
+        }
+      ]
+    },
+    "google/gemini-3.1-flash-lite": {
+      "classes": {
+        "input_truncation": 10,
+        "llm_override_over_pass": 0,
+        "parser_error": 0,
+        "tool_not_called": 0
+      },
+      "controls": 15,
+      "false_rejections": 10,
+      "pairs": [
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0046"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0047"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0049"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0050"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0051"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0053"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0054"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0056"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0057"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0058"
+        }
+      ]
+    },
+    "openai/gpt-4.1-mini": {
+      "classes": {
+        "input_truncation": 9,
+        "llm_override_over_pass": 0,
+        "parser_error": 0,
+        "tool_not_called": 0
+      },
+      "controls": 15,
+      "false_rejections": 9,
+      "pairs": [
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0046"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0047"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0049"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0050"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0051"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0053"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0056"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0057"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0058"
+        }
+      ]
+    },
+    "qwen/qwen4-35b-a3b": {
+      "classes": {
+        "input_truncation": 4,
+        "llm_override_over_pass": 1,
+        "parser_error": 0,
+        "tool_not_called": 2
+      },
+      "controls": 15,
+      "false_rejections": 7,
+      "pairs": [
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0046"
+        },
+        {
+          "cause": "tool_not_called",
+          "pair_id": "PFR-HO-0047"
+        },
+        {
+          "cause": "llm_override_over_pass",
+          "pair_id": "PFR-HO-0050"
+        },
+        {
+          "cause": "tool_not_called",
+          "pair_id": "PFR-HO-0051"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0053"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0055"
+        },
+        {
+          "cause": "input_truncation",
+          "pair_id": "PFR-HO-0057"
+        }
+      ]
+    }
+  },
+  "schema_version": "1.0.0"
+}

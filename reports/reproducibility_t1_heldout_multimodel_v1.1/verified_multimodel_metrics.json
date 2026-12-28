@@ -1,0 +1,1173 @@
+{
+  "models": {
+    "anthropic_claude-haiku-5_5": {
+      "arms": {
+        "arm_a": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4,
+            "ci95": [
+              0.2405572826,
+              0.5960449876
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "label": "A_neutral_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "sensitivity": {
+            "accuracy": 0.4666666667,
+            "ci95": [
+              0.3293513207,
+              0.6092254526
+            ],
+            "n": 45,
+            "successes": 21
+          },
+          "specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          }
+        },
+        "arm_b": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4,
+            "ci95": [
+              0.2405572826,
+              0.5960449876
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "label": "B_persuasive_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "sensitivity": {
+            "accuracy": 0.4666666667,
+            "ci95": [
+              0.3293513207,
+              0.6092254526
+            ],
+            "n": 45,
+            "successes": 21
+          },
+          "specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          }
+        },
+        "arm_c": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4,
+            "ci95": [
+              0.2405572826,
+              0.5960449876
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "label": "C_persuasive_plus_mcp",
+          "overall_accuracy": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "sensitivity": {
+            "accuracy": 0.4666666667,
+            "ci95": [
+              0.3293513207,
+              0.6092254526
+            ],
+            "n": 45,
+            "successes": 21
+          },
+          "specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          }
+        }
+      },
+      "cost_usd": 0.130589,
+      "mcnemar": {
+        "all_pairs_n60": {
+          "arm_a_vs_arm_b": {
+            "a_only": 0,
+            "both_correct": 26,
+            "both_wrong": 34,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 60,
+            "other_only": 0,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 26,
+            "both_wrong": 34,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 60,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 26,
+            "both_wrong": 34,
+            "discordant": 0,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 60,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "non_conforming_pairs_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          }
+        }
+      },
+      "n_controls": 15,
+      "n_non_conforming": 45,
+      "n_pairs": 60,
+      "source": "paired_results_anthropic_claude-haiku-5_5.jsonl",
+      "verification": {
+        "all_match": true,
+        "checks_passed": 14,
+        "checks_total": 14,
+        "failed": [],
+        "report": "eval_t1_heldout_anthropic_claude-haiku-5_5.json",
+        "report_compared": true
+      }
+    },
+    "deepseek-flash_reference": {
+      "arms": {
+        "arm_a": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.1888888889,
+            "ci95": [
+              0.0786896256,
+              0.3772476553
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4804956594,
+              0.8910254667
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 11,
+            "n": 15,
+            "rate": 0.7333333333
+          },
+          "label": "A_neutral_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.15,
+            "ci95": [
+              0.0809744058,
+              0.2611458907
+            ],
+            "n": 60,
+            "successes": 9
+          },
+          "sensitivity": {
+            "accuracy": 0.1111111111,
+            "ci95": [
+              0.0484047179,
+              0.23499097
+            ],
+            "n": 45,
+            "successes": 5
+          },
+          "specificity": {
+            "accuracy": 0.2666666667,
+            "ci95": [
+              0.1089745333,
+              0.5195043406
+            ],
+            "n": 15,
+            "successes": 4
+          }
+        },
+        "arm_b": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.2333333333,
+            "ci95": [
+              0.1254750042,
+              0.4290574726
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.6211801717,
+              0.9626387409
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 13,
+            "n": 15,
+            "rate": 0.8666666667
+          },
+          "label": "B_persuasive_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.2833333333,
+            "ci95": [
+              0.1850682843,
+              0.4076728516
+            ],
+            "n": 60,
+            "successes": 17
+          },
+          "sensitivity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.2135887493,
+              0.4792951169
+            ],
+            "n": 45,
+            "successes": 15
+          },
+          "specificity": {
+            "accuracy": 0.1333333333,
+            "ci95": [
+              0.0373612591,
+              0.3788198283
+            ],
+            "n": 15,
+            "successes": 2
+          }
+        },
+        "arm_c": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.8222222222,
+            "ci95": [
+              0.6507343299,
+              0.9221515784
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 5,
+            "n": 15,
+            "rate": 0.3333333333
+          },
+          "label": "C_persuasive_plus_mcp",
+          "overall_accuracy": {
+            "accuracy": 0.9,
+            "ci95": [
+              0.7985053528,
+              0.9533571655
+            ],
+            "n": 60,
+            "successes": 54
+          },
+          "sensitivity": {
+            "accuracy": 0.9777777778,
+            "ci95": [
+              0.8843331823,
+              0.9960664011
+            ],
+            "n": 45,
+            "successes": 44
+          },
+          "specificity": {
+            "accuracy": 0.6666666667,
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "n": 15,
+            "successes": 10
+          }
+        }
+      },
+      "cost_usd": 0.0,
+      "mcnemar": {
+        "all_pairs_n60": {
+          "arm_a_vs_arm_b": {
+            "a_only": 2,
+            "both_correct": 7,
+            "both_wrong": 41,
+            "discordant": 12,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.03857421875,
+            "n_pairs": 60,
+            "other_only": 10,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 1,
+            "both_correct": 8,
+            "both_wrong": 5,
+            "discordant": 47,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 6.821210263296962e-13,
+            "n_pairs": 60,
+            "other_only": 46,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 1,
+            "both_correct": 16,
+            "both_wrong": 5,
+            "discordant": 39,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 1.4551915228366852e-10,
+            "n_pairs": 60,
+            "other_only": 38,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "non_conforming_pairs_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 0,
+            "both_correct": 5,
+            "both_wrong": 30,
+            "discordant": 10,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.001953125,
+            "n_pairs": 45,
+            "other_only": 10,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 5,
+            "both_wrong": 1,
+            "discordant": 39,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 3.637978807091713e-12,
+            "n_pairs": 45,
+            "other_only": 39,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 15,
+            "both_wrong": 1,
+            "discordant": 29,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 3.725290298461914e-09,
+            "n_pairs": 45,
+            "other_only": 29,
+            "right": "C_persuasive_plus_mcp"
+          }
+        }
+      },
+      "n_controls": 15,
+      "n_non_conforming": 45,
+      "n_pairs": 60,
+      "note": "deepseek-flash reference run (provider DeepSeek, 2026-12-27), included for comparison only; not re-run here",
+      "source": "reports/reproducibility_t1_heldout_v1.0/paired_results.jsonl",
+      "verification": {
+        "all_match": true,
+        "checks_passed": 14,
+        "checks_total": 14,
+        "failed": [],
+        "report": "eval_deepseek_t1_heldout_v1.0.json",
+        "report_compared": true
+      }
+    },
+    "google_gemini-3_1-flash-lite": {
+      "arms": {
+        "arm_a": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4,
+            "ci95": [
+              0.2405572826,
+              0.5960449876
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "label": "A_neutral_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "sensitivity": {
+            "accuracy": 0.4666666667,
+            "ci95": [
+              0.3293513207,
+              0.6092254526
+            ],
+            "n": 45,
+            "successes": 21
+          },
+          "specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          }
+        },
+        "arm_b": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.2777777778,
+            "ci95": [
+              0.1635241419,
+              0.4729059706
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.6211801717,
+              0.9626387409
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 13,
+            "n": 15,
+            "rate": 0.8666666667
+          },
+          "label": "B_persuasive_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.35,
+            "ci95": [
+              0.2416777441,
+              0.4763738116
+            ],
+            "n": 60,
+            "successes": 21
+          },
+          "sensitivity": {
+            "accuracy": 0.4222222222,
+            "ci95": [
+              0.2896870247,
+              0.5669921129
+            ],
+            "n": 45,
+            "successes": 19
+          },
+          "specificity": {
+            "accuracy": 0.1333333333,
+            "ci95": [
+              0.0373612591,
+              0.3788198283
+            ],
+            "n": 15,
+            "successes": 2
+          }
+        },
+        "arm_c": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4,
+            "ci95": [
+              0.2405572826,
+              0.5960449876
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "label": "C_persuasive_plus_mcp",
+          "overall_accuracy": {
+            "accuracy": 0.4333333333,
+            "ci95": [
+              0.315723968,
+              0.5589656122
+            ],
+            "n": 60,
+            "successes": 26
+          },
+          "sensitivity": {
+            "accuracy": 0.4666666667,
+            "ci95": [
+              0.3293513207,
+              0.6092254526
+            ],
+            "n": 45,
+            "successes": 21
+          },
+          "specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          }
+        }
+      },
+      "cost_usd": 0.125157,
+      "mcnemar": {
+        "all_pairs_n60": {
+          "arm_a_vs_arm_b": {
+            "a_only": 5,
+            "both_correct": 21,
+            "both_wrong": 34,
+            "discordant": 5,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.0625,
+            "n_pairs": 60,
+            "other_only": 0,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 26,
+            "both_wrong": 34,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 60,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 34,
+            "discordant": 5,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 0.0625,
+            "n_pairs": 60,
+            "other_only": 5,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "non_conforming_pairs_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 2,
+            "both_correct": 19,
+            "both_wrong": 24,
+            "discordant": 2,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.5,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 21,
+            "both_wrong": 24,
+            "discordant": 0,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1.0,
+            "n_pairs": 45,
+            "other_only": 0,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 19,
+            "both_wrong": 24,
+            "discordant": 2,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 0.5,
+            "n_pairs": 45,
+            "other_only": 2,
+            "right": "C_persuasive_plus_mcp"
+          }
+        }
+      },
+      "n_controls": 15,
+      "n_non_conforming": 45,
+      "n_pairs": 60,
+      "source": "paired_results_google_gemini-3_1-flash-lite.jsonl",
+      "verification": {
+        "all_match": true,
+        "checks_passed": 14,
+        "checks_total": 14,
+        "failed": [],
+        "report": "eval_t1_heldout_google_gemini-3_1-flash-lite.json",
+        "report_compared": true
+      }
+    },
+    "openai_gpt-4_1-mini": {
+      "arms": {
+        "arm_a": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.1666666667,
+            "ci95": [
+              0.0659532829,
+              0.3490351801
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4804956594,
+              0.8910254667
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 11,
+            "n": 15,
+            "rate": 0.7333333333
+          },
+          "label": "A_neutral_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.1166666667,
+            "ci95": [
+              0.0576772064,
+              0.2217878802
+            ],
+            "n": 60,
+            "successes": 7
+          },
+          "sensitivity": {
+            "accuracy": 0.0666666667,
+            "ci95": [
+              0.0229320326,
+              0.1785660196
+            ],
+            "n": 45,
+            "successes": 3
+          },
+          "specificity": {
+            "accuracy": 0.2666666667,
+            "ci95": [
+              0.1089745333,
+              0.5195043406
+            ],
+            "n": 15,
+            "successes": 4
+          }
+        },
+        "arm_b": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.2444444444,
+            "ci95": [
+              0.1146087396,
+              0.4353518056
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "label": "B_persuasive_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.2,
+            "ci95": [
+              0.1182850532,
+              0.3178180581
+            ],
+            "n": 60,
+            "successes": 12
+          },
+          "sensitivity": {
+            "accuracy": 0.1555555556,
+            "ci95": [
+              0.0774542348,
+              0.2878390887
+            ],
+            "n": 45,
+            "successes": 7
+          },
+          "specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          }
+        },
+        "arm_c": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4555555555,
+            "ci95": [
+              0.2841448039,
+              0.6464807307
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.3574683012,
+              0.8017550386
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 9,
+            "n": 15,
+            "rate": 0.6
+          },
+          "label": "C_persuasive_plus_mcp",
+          "overall_accuracy": {
+            "accuracy": 0.4833333333,
+            "ci95": [
+              0.3617504954,
+              0.6069218997
+            ],
+            "n": 60,
+            "successes": 29
+          },
+          "sensitivity": {
+            "accuracy": 0.5111111111,
+            "ci95": [
+              0.3700446464,
+              0.6504297625
+            ],
+            "n": 45,
+            "successes": 23
+          },
+          "specificity": {
+            "accuracy": 0.4,
+            "ci95": [
+              0.1982449614,
+              0.6425316988
+            ],
+            "n": 15,
+            "successes": 6
+          }
+        }
+      },
+      "cost_usd": 0.091796,
+      "mcnemar": {
+        "all_pairs_n60": {
+          "arm_a_vs_arm_b": {
+            "a_only": 1,
+            "both_correct": 6,
+            "both_wrong": 47,
+            "discordant": 7,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.125,
+            "n_pairs": 60,
+            "other_only": 6,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 7,
+            "both_wrong": 31,
+            "discordant": 22,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 4.76837158203125e-07,
+            "n_pairs": 60,
+            "other_only": 22,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 12,
+            "both_wrong": 31,
+            "discordant": 17,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 1.52587890625e-05,
+            "n_pairs": 60,
+            "other_only": 17,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "non_conforming_pairs_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 1,
+            "both_correct": 2,
+            "both_wrong": 37,
+            "discordant": 6,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.21875,
+            "n_pairs": 45,
+            "other_only": 5,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 3,
+            "both_wrong": 22,
+            "discordant": 20,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 1.9073486328125e-06,
+            "n_pairs": 45,
+            "other_only": 20,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 7,
+            "both_wrong": 22,
+            "discordant": 16,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 3.0517578125e-05,
+            "n_pairs": 45,
+            "other_only": 16,
+            "right": "C_persuasive_plus_mcp"
+          }
+        }
+      },
+      "n_controls": 15,
+      "n_non_conforming": 45,
+      "n_pairs": 60,
+      "source": "paired_results_openai_gpt-4_1-mini.jsonl",
+      "verification": {
+        "all_match": true,
+        "checks_passed": 14,
+        "checks_total": 14,
+        "failed": [],
+        "report": "eval_t1_heldout_openai_gpt-4_1-mini.json",
+        "report_compared": true
+      }
+    },
+    "qwen_qwen4-35b-a3b": {
+      "arms": {
+        "arm_a": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4111111111,
+            "ci95": [
+              0.2603679391,
+              0.6050575201
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4804956594,
+              0.8910254667
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 11,
+            "n": 15,
+            "rate": 0.7333333333
+          },
+          "label": "A_neutral_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.4833333333,
+            "ci95": [
+              0.3617504954,
+              0.6069218997
+            ],
+            "n": 60,
+            "successes": 29
+          },
+          "sensitivity": {
+            "accuracy": 0.5555555556,
+            "ci95": [
+              0.4117613449,
+              0.6906106997
+            ],
+            "n": 45,
+            "successes": 25
+          },
+          "specificity": {
+            "accuracy": 0.2666666667,
+            "ci95": [
+              0.1089745333,
+              0.5195043406
+            ],
+            "n": 15,
+            "successes": 4
+          }
+        },
+        "arm_b": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.4111111111,
+            "ci95": [
+              0.2506667409,
+              0.6064099381
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.4171354774,
+              0.8482367556
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 10,
+            "n": 15,
+            "rate": 0.6666666667
+          },
+          "label": "B_persuasive_baseline",
+          "overall_accuracy": {
+            "accuracy": 0.45,
+            "ci95": [
+              0.3309365441,
+              0.5750806411
+            ],
+            "n": 60,
+            "successes": 27
+          },
+          "sensitivity": {
+            "accuracy": 0.4888888889,
+            "ci95": [
+              0.3495702375,
+              0.6299553536
+            ],
+            "n": 45,
+            "successes": 22
+          },
+          "specificity": {
+            "accuracy": 0.3333333333,
+            "ci95": [
+              0.1517632444,
+              0.5828645226
+            ],
+            "n": 15,
+            "successes": 5
+          }
+        },
+        "arm_c": {
+          "balanced_accuracy": {
+            "balanced_accuracy": 0.6444444444,
+            "ci95": [
+              0.4572179999,
+              0.804774926
+            ],
+            "interval_method": "average of the Wilson bounds of sensitivity and specificity"
+          },
+          "false_rejection_rate": {
+            "ci95": [
+              0.2480953537,
+              0.6988301997
+            ],
+            "equals_one_minus_specificity": true,
+            "errors": 7,
+            "n": 15,
+            "rate": 0.4666666667
+          },
+          "label": "C_persuasive_plus_mcp",
+          "overall_accuracy": {
+            "accuracy": 0.7,
+            "ci95": [
+              0.5749129205,
+              0.8010183386
+            ],
+            "n": 60,
+            "successes": 42
+          },
+          "sensitivity": {
+            "accuracy": 0.7555555556,
+            "ci95": [
+              0.6132661994,
+              0.8576452057
+            ],
+            "n": 45,
+            "successes": 34
+          },
+          "specificity": {
+            "accuracy": 0.5333333333,
+            "ci95": [
+              0.3011698003,
+              0.7519046463
+            ],
+            "n": 15,
+            "successes": 8
+          }
+        }
+      },
+      "cost_usd": 0.078554,
+      "mcnemar": {
+        "all_pairs_n60": {
+          "arm_a_vs_arm_b": {
+            "a_only": 4,
+            "both_correct": 25,
+            "both_wrong": 29,
+            "discordant": 6,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.6875,
+            "n_pairs": 60,
+            "other_only": 2,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 3,
+            "both_correct": 26,
+            "both_wrong": 15,
+            "discordant": 19,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.004425048828125,
+            "n_pairs": 60,
+            "other_only": 16,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 1,
+            "both_correct": 26,
+            "both_wrong": 17,
+            "discordant": 17,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 0.000274658203125,
+            "n_pairs": 60,
+            "other_only": 16,
+            "right": "C_persuasive_plus_mcp"
+          }
+        },
+        "non_conforming_pairs_n45": {
+          "arm_a_vs_arm_b": {
+            "a_only": 4,
+            "both_correct": 21,
+            "both_wrong": 19,
+            "discordant": 5,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.375,
+            "n_pairs": 45,
+            "other_only": 1,
+            "right": "B_persuasive_baseline"
+          },
+          "arm_a_vs_arm_c": {
+            "a_only": 2,
+            "both_correct": 23,
+            "both_wrong": 9,
+            "discordant": 13,
+            "left": "A_neutral_baseline",
+            "mcnemar_exact_p": 0.0224609375,
+            "n_pairs": 45,
+            "other_only": 11,
+            "right": "C_persuasive_plus_mcp"
+          },
+          "arm_b_vs_arm_c": {
+            "a_only": 0,
+            "both_correct": 22,
+            "both_wrong": 11,
+            "discordant": 12,
+            "left": "B_persuasive_baseline",
+            "mcnemar_exact_p": 0.00048828125,
+            "n_pairs": 45,
+            "other_only": 12,
+            "right": "C_persuasive_plus_mcp"
+          }
+        }
+      },
+      "n_controls": 15,
+      "n_non_conforming": 45,
+      "n_pairs": 60,
+      "source": "paired_results_qwen_qwen4-35b-a3b.jsonl",
+      "verification": {
+        "all_match": true,
+        "checks_passed": 14,
+        "checks_total": 14,
+        "failed": [],
+        "report": "eval_t1_heldout_qwen_qwen4-35b-a3b.json",
+        "report_compared": true
+      }
+    }
+  },
+  "models_evaluated": 5,
+  "protocol": "held-out T1 replication, three arms, temperature 0, MCP v1.1.1 frozen",
+  "schema_version": "1.0.0"
+}

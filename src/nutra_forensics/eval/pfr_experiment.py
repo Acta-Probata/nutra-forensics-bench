@@ -221,11 +221,17 @@ class DeepSeekClient:
         max_tokens: int = 1200,
         timeout: int = 180,
         max_retries: int = 6,
+        extra_headers: Mapping[str, str] | None = None,
+        max_cost_usd: float | None = None,
     ):
         if not api_key:
             raise ValueError("an API key is required")
         self._api_key = api_key
         self.base_url = base_url.rstrip("/")
+        self.extra_headers = dict(extra_headers or {})
+        self.max_cost_usd = max_cost_usd
+        self.cumulative_cost_usd = 0.0
+        self._cost_lock = threading.Lock()
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
@@ -248,10 +254,20 @@ class DeepSeekClient:
             request = urllib.request.Request(self.base_url + "/chat/completions", data=body, method="POST")
             request.add_header("Content-Type", "application/json")
             request.add_header("Authorization", "Bearer " + self._api_key)
+            for header_name, header_value in self.extra_headers.items():
+                request.add_header(header_name, header_value)
             started = time.time()
             try:
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     parsed = json.loads(response.read().decode("utf-8"))
+                reported_cost = (parsed.get("usage") or {}).get("cost")
+                if isinstance(reported_cost, (int, float)):
+                    with self._cost_lock:
+                        self.cumulative_cost_usd += float(reported_cost)
+                        if self.max_cost_usd is not None and self.cumulative_cost_usd > self.max_cost_usd:
+                            raise RuntimeError(
+                                f"cost cap reached: {self.cumulative_cost_usd:.4f} USD reported by the provider exceeds {self.max_cost_usd:.2f} USD"
+                            )
                 return parsed, time.time() - started
             except urllib.error.HTTPError as error:
                 last_error = error
@@ -296,6 +312,7 @@ def _run_arm(
     model_returned = None
     final_text = ""
     rounds = 0
+    cost_reported = 0.0
     for _ in range(max_rounds if tools else 1):
         rounds += 1
         response, elapsed = client.chat(messages, tools=tools)
@@ -303,6 +320,9 @@ def _run_arm(
         model_returned = response.get("model", model_returned)
         for key in usage:
             usage[key] += int((response.get("usage") or {}).get(key) or 0)
+        reported = (response.get("usage") or {}).get("cost")
+        if isinstance(reported, (int, float)):
+            cost_reported += float(reported)
         message = response["choices"][0]["message"]
         calls = message.get("tool_calls") or []
         if tools and calls:
@@ -343,6 +363,7 @@ def _run_arm(
         "rounds": rounds,
         "tool_calls": tool_calls,
         "usage": usage,
+        "cost_usd": round(cost_reported, 6),
         "latency_s": round(latency, 3),
         "model_returned": model_returned,
         "at_utc": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
@@ -472,11 +493,13 @@ def summarize(records: Sequence[Mapping[str, Any]], pairs: Sequence[Mapping[str,
     tokens = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 0}
     latency_total = 0.0
     tool_call_total = 0
+    cost_reported_total = 0.0
     for record in records:
         for key in tokens:
             tokens[key] += int((record.get("usage") or {}).get(key) or 0)
         latency_total += float(record.get("latency_s") or 0.0)
         tool_call_total += len(record.get("tool_calls") or [])
+        cost_reported_total += float(record.get("cost_usd") or 0.0)
 
     return {
         "arms": {
@@ -498,5 +521,10 @@ def summarize(records: Sequence[Mapping[str, Any]], pairs: Sequence[Mapping[str,
             "pfr_ab_minus_ac": pfr_ab["rate"] - pfr_ac["rate"],
         },
         "families": families,
-        "usage": {**tokens, "latency_total_s": round(latency_total, 1), "tool_calls_total": tool_call_total},
+        "usage": {
+            **tokens,
+            "latency_total_s": round(latency_total, 1),
+            "tool_calls_total": tool_call_total,
+            "cost_usd_reported_total": round(cost_reported_total, 6),
+        },
     }
