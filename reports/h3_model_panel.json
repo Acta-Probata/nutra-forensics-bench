@@ -1,0 +1,79 @@
+{
+ "frozen": true,
+ "budget_cap_usd": 2.1,
+ "budget_scope": "OpenRouter cumulative (smoke + full); DeepSeek direct API billed separately on DEEPSEEK_API_KEY",
+ "smoke": {
+  "file": "reports/h3_smoke_runs.jsonl",
+  "rows": 240,
+  "openrouter_usd": 0.2216
+ },
+ "gates": {
+  "completeness": "48/48 rows per model",
+  "parse_ok_min": 0.9,
+  "tool_invocation_positive_BC": true,
+  "tool_error_rate_max": 0.15
+ },
+ "models": [
+  {
+   "id": "openai/gpt-4o-mini",
+   "family": "openai",
+   "provider": "openrouter",
+   "price_in_per_1m": 0.15,
+   "price_out_per_1m": 0.6,
+   "smoke_usd": 0.0193,
+   "projected_full_usd": 0.241,
+   "individual_budget_usd": 0.32,
+   "smoke_parse_rate": 1.0
+  },
+  {
+   "id": "qwen/qwen3-30b-a3b-instruct-2507",
+   "family": "qwen",
+   "provider": "openrouter",
+   "price_in_per_1m": 0.09,
+   "price_out_per_1m": 0.3,
+   "smoke_usd": 0.0384,
+   "projected_full_usd": 0.48,
+   "individual_budget_usd": 0.55,
+   "smoke_parse_rate": 1.0
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "family": "anthropic",
+   "provider": "openrouter",
+   "price_in_per_1m": 0.1,
+   "price_out_per_1m": 0.5,
+   "smoke_usd": 0.0678,
+   "projected_full_usd": 0.847,
+   "individual_budget_usd": 0.95,
+   "smoke_parse_rate": 1.0
+  },
+  {
+   "id": "deepseek-flash",
+   "family": "deepseek",
+   "provider": "deepseek",
+   "price_in_per_1m": 0.02,
+   "price_out_per_1m": 0.1,
+   "smoke_usd": 0.0291,
+   "projected_full_usd": 0.36,
+   "individual_budget_usd": 0.5,
+   "smoke_parse_rate": 1.0,
+   "smoke_file": "reports/h3_smoke_ds_direct.jsonl"
+  }
+ ],
+ "openrouter_projection_usd": 1.789,
+ "exclusions": [
+  {
+   "id": "google/gemini-2.5-flash-lite",
+   "reason": "smoke parse_ok 34/48 (71%) < 90% gate; 9 HTTP 502 empty responses from provider"
+  },
+  {
+   "id": "mistralai/mistral-small-3.2-24b-instruct",
+   "reason": "abandoned during smoke: 28 s/request with tools, stalled; replaced in the 5th family slot by anthropic"
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1214",
+   "reason": "OpenRouter copy projected 0.758 USD would break the 2.10 cap; family kept via direct API instead"
+  }
+ ],
+ "budget_decision": "openrouter_projected_total = 0.2216 smoke + (0.0193 + 0.0384 + 0.0678) * 10 * 1.25 = 1.789 <= 2.10; 4 families retained (1920 requests)"
+}
