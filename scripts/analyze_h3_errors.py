@@ -76,9 +76,16 @@ def confusion(records: list[dict], dataset: list[dict]) -> dict:
 
 
 def main() -> int:
-    runs = load(ROOT / "reports/h3_v2.2_all_runs.jsonl")
-    dataset = load(ROOT / "datasets/h3_evidence_gate/h3_shopping_eval.jsonl")
-    panel = json.loads((ROOT / "reports/h3_model_panel.json").read_text(encoding="utf-8"))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--runs", default="reports/h3_v2.2_all_runs.jsonl")
+    parser.add_argument("--dataset", default="datasets/h3_evidence_gate/h3_shopping_eval.jsonl")
+    parser.add_argument("--panel", default="reports/h3_model_panel.json")
+    parser.add_argument("--out", default="reports/h3_error_autopsy.json")
+    args = parser.parse_args()
+    runs = load(ROOT / args.runs)
+    dataset = load(ROOT / args.dataset)
+    panel = json.loads((ROOT / args.panel).read_text(encoding="utf-8"))
     expected = {row["id"]: row["expected_level"] for row in dataset}
 
     catalog = json.loads((ROOT / "data/eval_cache/openrouter_models_price.json").read_text(encoding="utf-8"))
@@ -162,7 +169,7 @@ def main() -> int:
             out["top_errors_arm_c"].append({"condition": condition, "expected": lvl, "answered": got, "count": count,
                                             "per_model": dict(per_model_counter[(lvl, got)])})
 
-    (ROOT / "reports/h3_error_autopsy.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (ROOT / args.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print("model_ids:", out["model_ids"]["panel"], "| panel==runs:", out["model_ids"]["panel_equals_runs"])
     print("name check:", out["model_ids"]["name_check"])

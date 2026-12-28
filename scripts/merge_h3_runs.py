@@ -12,6 +12,17 @@ OUT = ROOT / "reports/h3_v2.2_all_runs.jsonl"
 
 
 def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sources", default=",".join(SOURCES))
+    parser.add_argument("--out", default="reports/h3_v2.2_all_runs.jsonl")
+    parser.add_argument("--panel", default="reports/h3_model_panel.json")
+    parser.add_argument("--dataset", default="")
+    args = parser.parse_args()
+    globals()["SOURCES"] = [x.strip() for x in args.sources.split(",") if x.strip()]
+    globals()["OUT"] = ROOT / args.out
+    globals()["PANEL"] = ROOT / args.panel
+    globals()["DATASET"] = ROOT / args.dataset if args.dataset else None
     best: dict[tuple, dict] = {}
     total_rows = 0
     for name in SOURCES:
@@ -29,9 +40,12 @@ def main() -> int:
             if previous is None or (previous.get("error") and not row.get("error")):
                 best[key] = row
     rows = list(best.values())
-    panel = json.loads((ROOT / "reports/h3_model_panel.json").read_text(encoding="utf-8"))
+    panel = json.loads(PANEL.read_text(encoding="utf-8"))
     models = [model["id"] for model in panel["models"]]
-    expected = 480 * len(models)
+    items = 80
+    if DATASET is not None and DATASET.exists():
+        items = sum(1 for line in DATASET.read_text(encoding="utf-8").splitlines() if line.strip())
+    expected = items * 3 * 2 * len(models)
     duplicates = total_rows - len(rows)
     OUT.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8")
     summary = {

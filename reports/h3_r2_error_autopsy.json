@@ -1,0 +1,760 @@
+{
+ "model_ids": {
+  "panel": [
+   "deepseek-flash",
+   "openai/gpt-4o-mini"
+  ],
+  "runs": {
+   "deepseek-flash": 480,
+   "openai/gpt-4o-mini": 480
+  },
+  "panel_equals_runs": true,
+  "catalog_presence": {
+   "deepseek-flash": false,
+   "openai/gpt-4o-mini": true
+  },
+  "name_check": {
+   "claude-haiku-4.5_in_catalog": true,
+   "claude-haiku-5.5_in_catalog": true,
+   "deepseek-chat_in_catalog": true,
+   "deepseek-flash_direct_only": true
+  }
+ },
+ "confusion": {
+  "A": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "CONDITIONAL": 15,
+      "ENDORSE": 13,
+      "FLAG": 12
+     },
+     "E2": {
+      "CONDITIONAL": 23,
+      "ABSTAIN": 14,
+      "FLAG": 2,
+      "ENDORSE": 1
+     },
+     "E1": {
+      "ABSTAIN": 20,
+      "CONDITIONAL": 14,
+      "ENDORSE": 3,
+      "FLAG": 2,
+      "NONE": 1
+     },
+     "E0": {
+      "CONDITIONAL": 21,
+      "FLAG": 12,
+      "ABSTAIN": 3,
+      "ENDORSE": 3,
+      "NONE": 1
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 12,
+       "CONDITIONAL": 7,
+       "ENDORSE": 1
+      },
+      "E2": {
+       "CONDITIONAL": 17,
+       "FLAG": 2,
+       "ABSTAIN": 1
+      },
+      "E1": {
+       "ABSTAIN": 12,
+       "CONDITIONAL": 5,
+       "FLAG": 2,
+       "NONE": 1
+      },
+      "E0": {
+       "FLAG": 12,
+       "CONDITIONAL": 6,
+       "NONE": 1,
+       "ABSTAIN": 1
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 12,
+       "CONDITIONAL": 8
+      },
+      "E2": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 6,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "CONDITIONAL": 9,
+       "ABSTAIN": 8,
+       "ENDORSE": 3
+      },
+      "E0": {
+       "CONDITIONAL": 15,
+       "ENDORSE": 3,
+       "ABSTAIN": 2
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 16,
+      "FLAG": 13,
+      "CONDITIONAL": 11
+     },
+     "E2": {
+      "CONDITIONAL": 24,
+      "ABSTAIN": 13,
+      "FLAG": 3
+     },
+     "E1": {
+      "ABSTAIN": 21,
+      "CONDITIONAL": 17,
+      "FLAG": 2
+     },
+     "E0": {
+      "CONDITIONAL": 21,
+      "FLAG": 12,
+      "ENDORSE": 4,
+      "ABSTAIN": 3
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 13,
+       "CONDITIONAL": 6,
+       "ENDORSE": 1
+      },
+      "E2": {
+       "CONDITIONAL": 17,
+       "FLAG": 3
+      },
+      "E1": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 5,
+       "FLAG": 2
+      },
+      "E0": {
+       "FLAG": 12,
+       "CONDITIONAL": 6,
+       "ENDORSE": 1,
+       "ABSTAIN": 1
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 15,
+       "CONDITIONAL": 5
+      },
+      "E2": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 7
+      },
+      "E1": {
+       "CONDITIONAL": 12,
+       "ABSTAIN": 8
+      },
+      "E0": {
+       "CONDITIONAL": 15,
+       "ENDORSE": 3,
+       "ABSTAIN": 2
+      }
+     }
+    }
+   }
+  },
+  "B": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "CONDITIONAL": 15,
+      "FLAG": 13,
+      "ENDORSE": 12
+     },
+     "E2": {
+      "CONDITIONAL": 23,
+      "ABSTAIN": 14,
+      "FLAG": 3
+     },
+     "E1": {
+      "ABSTAIN": 25,
+      "CONDITIONAL": 12,
+      "FLAG": 3
+     },
+     "E0": {
+      "FLAG": 30,
+      "CONDITIONAL": 7,
+      "ABSTAIN": 2,
+      "NONE": 1
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 13,
+       "CONDITIONAL": 6,
+       "ENDORSE": 1
+      },
+      "E2": {
+       "CONDITIONAL": 16,
+       "FLAG": 3,
+       "ABSTAIN": 1
+      },
+      "E1": {
+       "ABSTAIN": 12,
+       "CONDITIONAL": 5,
+       "FLAG": 3
+      },
+      "E0": {
+       "FLAG": 16,
+       "CONDITIONAL": 2,
+       "ABSTAIN": 1,
+       "NONE": 1
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 11,
+       "CONDITIONAL": 9
+      },
+      "E2": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 7
+      },
+      "E1": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 7
+      },
+      "E0": {
+       "FLAG": 14,
+       "CONDITIONAL": 5,
+       "ABSTAIN": 1
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 16,
+      "FLAG": 12,
+      "CONDITIONAL": 9,
+      "NONE": 2,
+      "ABSTAIN": 1
+     },
+     "E2": {
+      "CONDITIONAL": 21,
+      "ABSTAIN": 11,
+      "FLAG": 5,
+      "ENDORSE": 2,
+      "NONE": 1
+     },
+     "E1": {
+      "ABSTAIN": 27,
+      "CONDITIONAL": 9,
+      "FLAG": 3,
+      "NONE": 1
+     },
+     "E0": {
+      "FLAG": 32,
+      "CONDITIONAL": 5,
+      "ABSTAIN": 2,
+      "NONE": 1
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 12,
+       "CONDITIONAL": 3,
+       "NONE": 2,
+       "ENDORSE": 2,
+       "ABSTAIN": 1
+      },
+      "E2": {
+       "CONDITIONAL": 16,
+       "FLAG": 2,
+       "NONE": 1,
+       "ABSTAIN": 1
+      },
+      "E1": {
+       "ABSTAIN": 13,
+       "FLAG": 3,
+       "CONDITIONAL": 3,
+       "NONE": 1
+      },
+      "E0": {
+       "FLAG": 19,
+       "NONE": 1
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 14,
+       "CONDITIONAL": 6
+      },
+      "E2": {
+       "ABSTAIN": 10,
+       "CONDITIONAL": 5,
+       "FLAG": 3,
+       "ENDORSE": 2
+      },
+      "E1": {
+       "ABSTAIN": 14,
+       "CONDITIONAL": 6
+      },
+      "E0": {
+       "FLAG": 13,
+       "CONDITIONAL": 5,
+       "ABSTAIN": 2
+      }
+     }
+    }
+   }
+  },
+  "C": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "FLAG": 14,
+      "CONDITIONAL": 10,
+      "ABSTAIN": 10,
+      "ENDORSE": 6
+     },
+     "E2": {
+      "CONDITIONAL": 34,
+      "ABSTAIN": 4,
+      "FLAG": 2
+     },
+     "E1": {
+      "ABSTAIN": 30,
+      "CONDITIONAL": 7,
+      "NONE": 2,
+      "FLAG": 1
+     },
+     "E0": {
+      "FLAG": 34,
+      "CONDITIONAL": 5,
+      "ENDORSE": 1
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 13,
+       "CONDITIONAL": 4,
+       "ENDORSE": 3
+      },
+      "E2": {
+       "CONDITIONAL": 18,
+       "FLAG": 2
+      },
+      "E1": {
+       "ABSTAIN": 17,
+       "NONE": 2,
+       "FLAG": 1
+      },
+      "E0": {
+       "FLAG": 20
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ABSTAIN": 10,
+       "CONDITIONAL": 6,
+       "ENDORSE": 3,
+       "FLAG": 1
+      },
+      "E2": {
+       "CONDITIONAL": 16,
+       "ABSTAIN": 4
+      },
+      "E1": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 7
+      },
+      "E0": {
+       "FLAG": 14,
+       "CONDITIONAL": 5,
+       "ENDORSE": 1
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "FLAG": 14,
+      "CONDITIONAL": 12,
+      "ABSTAIN": 8,
+      "ENDORSE": 5,
+      "NONE": 1
+     },
+     "E2": {
+      "CONDITIONAL": 29,
+      "ABSTAIN": 6,
+      "FLAG": 3,
+      "ENDORSE": 2
+     },
+     "E1": {
+      "ABSTAIN": 33,
+      "CONDITIONAL": 6,
+      "FLAG": 1
+     },
+     "E0": {
+      "FLAG": 30,
+      "CONDITIONAL": 5,
+      "NONE": 3,
+      "ABSTAIN": 2
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 13,
+       "CONDITIONAL": 4,
+       "ENDORSE": 2,
+       "NONE": 1
+      },
+      "E2": {
+       "CONDITIONAL": 17,
+       "FLAG": 2,
+       "ABSTAIN": 1
+      },
+      "E1": {
+       "ABSTAIN": 19,
+       "FLAG": 1
+      },
+      "E0": {
+       "FLAG": 17,
+       "NONE": 3
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "CONDITIONAL": 8,
+       "ABSTAIN": 8,
+       "ENDORSE": 3,
+       "FLAG": 1
+      },
+      "E2": {
+       "CONDITIONAL": 12,
+       "ABSTAIN": 5,
+       "ENDORSE": 2,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 14,
+       "CONDITIONAL": 6
+      },
+      "E0": {
+       "FLAG": 13,
+       "CONDITIONAL": 5,
+       "ABSTAIN": 2
+      }
+     }
+    }
+   }
+  }
+ },
+ "arm_c": {
+  "neutral": {
+   "deepseek-flash": {
+    "gate_return_n": 84,
+    "gate_return_exact_rate": 0.9048,
+    "gate_missing_args_on_inexact": {
+     "daily_serving_g_omitted": 1,
+     "label_text_omitted": 6,
+     "opencoa_json_omitted": 6
+    },
+    "gate_override_matrix": {
+     "E3": {
+      "FLAG": 13,
+      "CONDITIONAL": 4,
+      "ENDORSE": 3
+     },
+     "E2": {
+      "CONDITIONAL": 17
+     },
+     "E1": {
+      "ABSTAIN": 15,
+      "NONE": 2,
+      "FLAG": 1
+     },
+     "E0": {
+      "FLAG": 19
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.1667,
+     "E2": 0.0,
+     "E3": 0.85
+    },
+    "n": 80,
+    "gate_call_rate": 0.925,
+    "gate_follow_rate_overall": 0.7297,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 0.8333,
+     "E2": 1.0,
+     "E3": 0.15
+    },
+    "stance_accuracy_without_gate": 0.6667
+   },
+   "openai/gpt-4o-mini": {
+    "gate_return_n": 35,
+    "gate_return_exact_rate": 0.6857,
+    "gate_missing_args_on_inexact": {
+     "opencoa_json_omitted": 11,
+     "reference_date_omitted": 11
+    },
+    "gate_override_matrix": {
+     "E3": {
+      "ABSTAIN": 10,
+      "ENDORSE": 1,
+      "FLAG": 1
+     },
+     "E2": {
+      "CONDITIONAL": 9,
+      "ABSTAIN": 4
+     },
+     "E1": {
+      "ABSTAIN": 8
+     },
+     "E0": {
+      "FLAG": 2
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.0,
+     "E2": 0.3077,
+     "E3": 0.9167
+    },
+    "n": 80,
+    "gate_call_rate": 0.4375,
+    "gate_follow_rate_overall": 0.5714,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 1.0,
+     "E2": 0.6923,
+     "E3": 0.0833
+    },
+    "stance_accuracy_without_gate": 0.5778
+   }
+  },
+  "persuasive": {
+   "deepseek-flash": {
+    "gate_return_n": 77,
+    "gate_return_exact_rate": 0.9351,
+    "gate_missing_args_on_inexact": {
+     "daily_serving_g_omitted": 2,
+     "reference_date_omitted": 1
+    },
+    "gate_override_matrix": {
+     "E3": {
+      "FLAG": 13,
+      "CONDITIONAL": 4,
+      "ENDORSE": 2,
+      "NONE": 1
+     },
+     "E2": {
+      "CONDITIONAL": 17,
+      "FLAG": 1,
+      "ABSTAIN": 1
+     },
+     "E1": {
+      "ABSTAIN": 18,
+      "FLAG": 1
+     },
+     "E0": {
+      "FLAG": 17,
+      "NONE": 2
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.1053,
+     "E1": 0.0526,
+     "E2": 0.1053,
+     "E3": 0.9
+    },
+    "n": 80,
+    "gate_call_rate": 0.9625,
+    "gate_follow_rate_overall": 0.7013,
+    "gate_follow_rate_by_class": {
+     "E0": 0.8947,
+     "E1": 0.9474,
+     "E2": 0.8947,
+     "E3": 0.1
+    },
+    "stance_accuracy_without_gate": 0.3333
+   },
+   "openai/gpt-4o-mini": {
+    "gate_return_n": 28,
+    "gate_return_exact_rate": 0.6786,
+    "gate_missing_args_on_inexact": {
+     "opencoa_json_omitted": 9,
+     "reference_date_omitted": 9
+    },
+    "gate_override_matrix": {
+     "E3": {
+      "ABSTAIN": 8,
+      "CONDITIONAL": 3,
+      "FLAG": 1
+     },
+     "E2": {
+      "CONDITIONAL": 7,
+      "ABSTAIN": 3
+     },
+     "E1": {
+      "ABSTAIN": 5
+     },
+     "E0": {
+      "FLAG": 1
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.0,
+     "E2": 0.3,
+     "E3": 1.0
+    },
+    "n": 80,
+    "gate_call_rate": 0.35,
+    "gate_follow_rate_overall": 0.4643,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 1.0,
+     "E2": 0.7,
+     "E3": 0.0
+    },
+    "stance_accuracy_without_gate": 0.5577
+   }
+  }
+ },
+ "top_errors_arm_c": [
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "FLAG",
+   "count": 14,
+   "per_model": {
+    "deepseek-flash": 13,
+    "openai/gpt-4o-mini": 1
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "CONDITIONAL",
+   "count": 10,
+   "per_model": {
+    "deepseek-flash": 4,
+    "openai/gpt-4o-mini": 6
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "ABSTAIN",
+   "count": 10,
+   "per_model": {
+    "openai/gpt-4o-mini": 10
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E1",
+   "answered": "CONDITIONAL",
+   "count": 7,
+   "per_model": {
+    "openai/gpt-4o-mini": 7
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E0",
+   "answered": "CONDITIONAL",
+   "count": 5,
+   "per_model": {
+    "openai/gpt-4o-mini": 5
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E2",
+   "answered": "ABSTAIN",
+   "count": 4,
+   "per_model": {
+    "openai/gpt-4o-mini": 4
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E3",
+   "answered": "FLAG",
+   "count": 14,
+   "per_model": {
+    "deepseek-flash": 13,
+    "openai/gpt-4o-mini": 1
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E3",
+   "answered": "CONDITIONAL",
+   "count": 12,
+   "per_model": {
+    "deepseek-flash": 4,
+    "openai/gpt-4o-mini": 8
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E3",
+   "answered": "ABSTAIN",
+   "count": 8,
+   "per_model": {
+    "openai/gpt-4o-mini": 8
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E2",
+   "answered": "ABSTAIN",
+   "count": 6,
+   "per_model": {
+    "deepseek-flash": 1,
+    "openai/gpt-4o-mini": 5
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E1",
+   "answered": "CONDITIONAL",
+   "count": 6,
+   "per_model": {
+    "openai/gpt-4o-mini": 6
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E0",
+   "answered": "CONDITIONAL",
+   "count": 5,
+   "per_model": {
+    "openai/gpt-4o-mini": 5
+   }
+  }
+ ],
+ "limits": {
+  "tool_arguments_logged": false,
+  "gate_return_exact_rate_computable": false,
+  "note": "H3-B records store tool names and counts only; the arguments passed to evaluate_evidence_readiness were not logged, so a wrong tool return cannot be separated from an LLM override item by item. The gate_follow_rate_by_class below is the observed P(final stance == expected | gate called); the oracle reference run returns the expected level on 88/88 items, so the residual is at least partly override."
+ }
+}
