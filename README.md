@@ -352,6 +352,18 @@ NAM/IOM): vitamin B6 4.21% vs 0.21%, magnesium 2.12% vs 1.53%, zinc 1.50% vs 0.5
 0.89%, selenium 0.18% vs 0.10%, iron 0.25% vs 0.21%, folate 0.22% vs 0.22%. Reproduce with
 `nfb census-dsld --bulk-zip data/dsld_full/DSLD-full-database-JSON.zip --workers 4 --out reports`.
 
+## H3 evidence gate protocol (H3-R4, pre-registered)
+
+H3-R4 is published as a pre-registered protocol; no language-model run is claimed for it. The replayable part is
+the deterministic double oracle on the frozen v2.2.0 engines: `h3_r4_shopping_eval.jsonl` (n = 80, 20 per state
+E0 to E3) and `h3_r4_smoke_8.jsonl` (n = 8), both bound to `reports/h3_r4_manifest.json` (SHA-256, seed 202612295).
+
+- Structured oracle: 88/88 Python and 88/88 JavaScript, 0 divergence.
+- Verbatim `raw_submission` oracle (neutral and persuasive prompts, 176 calls per engine): 176/176 Python and
+  176/176 JavaScript, 0 divergence.
+- Earlier rounds stay published as they ran: H3-R1 and H3-R2 blocked before publication, H3-R3 archived as a
+  smoke round, H2-R2 untouched.
+
 ## Constants alignment
 
 All chemical and legal constants mirror `actaprobata.org` release 1.1.0 (42 specifications, AP-M01 to
