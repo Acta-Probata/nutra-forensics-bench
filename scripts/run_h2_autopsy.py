@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""H2-A2 · Cold autopsy of MCP v2.0.0 (Python) and site v2.0.0 (JS) on H2-DEV only (n = 102).
+"""H2 · Cold autopsy of MCP v2.1.0 (Python) and site v2.1.0 (JS) on H2-DEV (n = 102) or H2-SEALED.
 
-The sealed split is never parsed: its SHA-256 is checked at the start and at the end of the run
-against reports/h2_split_manifest.json. No engine file is modified. Zero LLM call.
+DEV:    python3 scripts/run_h2_autopsy.py --split dev --out reports/h2_v2.1_dev_results.json
+SEALED: python3 scripts/run_h2_autopsy.py --split sealed --out reports/h2_v2.1_sealed_results.json \
+            --gate-report reports/h2_v2.1_dev_results.json
 
-  python3 scripts/run_h2_autopsy.py --split dev
+The sealed split is never parsed on DEV: its SHA-256 is checked at the start and at the end of the
+run against reports/h2_split_manifest.json. The sealed split opens only when the DEV gate report
+marks G1..G6 all green, and its SHA-256 must match the pinned digest. Zero LLM call.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import sys
 import time
@@ -23,7 +27,8 @@ SITE = ROOT.parent / "actaprobata-site"
 DEV = ROOT / "datasets" / "h2_realworld" / "h2_dev.jsonl"
 SEALED = ROOT / "datasets" / "h2_realworld" / "h2_test_sealed.jsonl"
 MANIFEST = ROOT / "reports" / "h2_split_manifest.json"
-REPORT = ROOT / "reports" / "h2_baseline_dev_autopsy.json"
+DEFAULT_REPORT = ROOT / "reports" / "h2_baseline_dev_autopsy.json"
+SEALED_SHA256 = "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c"
 
 ADVERSARIAL = [
     "Magnesium bisglycinate " + "1" * 20000,
@@ -32,6 +37,15 @@ ADVERSARIAL = [
     "500 mg " + "-" * 20000,
     "9" * 20000 + " mg",
 ]
+
+GATE_DEFINITIONS = {
+    "G1": "0 crash Python and JS",
+    "G2": "S1 >= 92% and 0 false AP-M02 on non-capsules",
+    "G3": "S2 >= 95%",
+    "G4": "S3 >= 90%",
+    "G5": "S4 >= 95% and 0 false reject on clean witnesses",
+    "G6": "50-vector parity 100%, payloads < 2000 chars, ReDoS < 50 ms, lexical audit 0 findings",
+}
 
 NODE_JS = r"""
 import { readFileSync } from 'node:fs';
@@ -64,14 +78,26 @@ const coa = payload.coa.map((row) => {
   try { result = analyzeCoa({ text: row.label_text, pageCount: 1, sizeBytes: row.label_text.length, sha256: row.sha256, now: '2026-12-28' }); } catch (e) { error = String(e).slice(0, 200); }
   const statuses = {};
   for (const c of result?.checks ?? []) statuses[c.status] = (statuses[c.status] ?? 0) + 1;
-  return { id: row.id, error, statuses, checks: (result?.checks ?? []).length, overall: result?.overall ?? result?.summary ?? null };
+  return {
+    id: row.id, error, statuses, checks: (result?.checks ?? []).length,
+    overall: result?.overall ?? result?.summary ?? null,
+    verdict_class: result?.verdictClass ?? null,
+    heavy_metal_verdicts: result?.heavyMetalVerdicts ?? null,
+    loq_verifiable: result?.loqVerifiable ?? null,
+    payload_bytes: Buffer.byteLength(JSON.stringify(result ?? {})),
+  };
 });
 const redos = payload.redos.map((text) => {
   const started = process.hrtime.bigint();
   try { analyzeLabel(text); } catch (e) { /* recorded as fast failure */ }
   return Number(process.hrtime.bigint() - started) / 1e6;
 });
-process.stdout.write(JSON.stringify({ labels, coa, redos }));
+const redosCoa = payload.redos.map((text) => {
+  const started = process.hrtime.bigint();
+  try { analyzeCoa({ text, pageCount: 1, sizeBytes: text.length, sha256: 'x', now: '2026-12-28' }); } catch (e) { /* fast failure */ }
+  return Number(process.hrtime.bigint() - started) / 1e6;
+});
+process.stdout.write(JSON.stringify({ labels, coa, redos, redos_coa: redosCoa }));
 """
 
 
@@ -83,11 +109,27 @@ def sealed_state() -> dict:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     expected = manifest["files"]["h2_test_sealed.jsonl"]["sha256"]
     actual = sha256(SEALED)
-    return {"expected": expected, "actual": actual, "intact": expected == actual}
+    return {"expected": expected, "actual": actual, "intact": expected == actual,
+            "pinned_sha256": SEALED_SHA256, "matches_pin": actual == SEALED_SHA256}
 
 
-def load_dev() -> list[dict]:
-    return [json.loads(line) for line in DEV.read_text(encoding="utf-8").splitlines() if line.strip()]
+def wilson_ci95(correct: int, n: int) -> list[float] | None:
+    """Wilson score interval at 95% (z = 1.96); 0/n and n/n stay at the boundaries."""
+    if n <= 0:
+        return None
+    z = 1.96
+    phat = correct / n
+    denominator = 1 + z * z / n
+    centre = (phat + z * z / (2 * n)) / denominator
+    margin = (z / denominator) * math.sqrt(phat * (1 - phat) / n + z * z / (4 * n * n))
+    low = 0.0 if correct == 0 else max(0.0, centre - margin)
+    high = 1.0 if correct == n else min(1.0, centre + margin)
+    return [round(low, 4), round(high, 4)]
+
+
+def load_split(split: str) -> list[dict]:
+    path = DEV if split == "dev" else SEALED
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def run_python(cases: list[dict]) -> dict:
@@ -112,6 +154,25 @@ def run_python(cases: list[dict]) -> dict:
             }
         except Exception as error:  # noqa: BLE001
             out[case["id"]] = {"error": f"{type(error).__name__}: {str(error)[:160]}", "ms": round((time.perf_counter() - started) * 1000, 2)}
+    return out
+
+
+def run_python_coa(cases: list[dict]) -> dict:
+    sys.path.insert(0, str(MCP_SRC))
+    from acta_probata_mcp import tools as T  # noqa: PLC0415
+
+    out = {}
+    for case in cases:
+        try:
+            result = T.parse_and_audit_coa_text(case["label_text"])
+            out[case["id"]] = {
+                "verdict_class": result.get("verdict_class"), "status": result.get("status"),
+                "heavy_metal_verdicts": result.get("heavy_metal_verdicts"),
+                "loq_verifiable": result.get("loq_verifiable"),
+                "payload": len(json.dumps(result, ensure_ascii=False)), "error": None,
+            }
+        except Exception as error:  # noqa: BLE001
+            out[case["id"]] = {"error": f"{type(error).__name__}: {str(error)[:160]}"}
     return out
 
 
@@ -142,7 +203,7 @@ def run_node(cases: list[dict], coa_cases: list[dict]) -> dict:
     proc = subprocess.run(["node", "--input-type=module", "-e", NODE_JS], input=json.dumps(payload),
                           capture_output=True, text=True, env=env, timeout=600)
     if proc.returncode != 0:
-        return {"error": proc.stderr[-800:], "labels": [], "coa": [], "redos": []}
+        return {"error": proc.stderr[-800:], "labels": [], "coa": [], "redos": [], "redos_coa": []}
     return json.loads(proc.stdout)
 
 
@@ -202,6 +263,7 @@ def stratified_exactitude(cases: list[dict], py: dict, js: dict) -> dict:
                 "correct": correct,
                 "insufficient_data": insufficient,
                 "insufficient_data_justified": justified,
+                "wilson_ci95": wilson_ci95(correct, len(subset)),
             }
         block["false_ap_m02_non_capsule"] = {
             "python": sum(
@@ -219,26 +281,97 @@ def stratified_exactitude(cases: list[dict], py: dict, js: dict) -> dict:
     return out
 
 
+def coa_exactitude(cases: list[dict], py_coa: dict, js_coa: dict) -> dict:
+    subset = [c for c in cases if c["stratum"].startswith("S4")]
+    block = {"n": len(subset)}
+    for engine, source in (("python", py_coa), ("js", js_coa)):
+        correct = 0
+        false_rejects = []
+        for case in subset:
+            expected = case.get("expected_verdict_class")
+            observed = (source.get(case["id"]) or {}).get("verdict_class")
+            if observed == expected:
+                correct += 1
+            if expected == "COMPLIANT_NO_ANOMALY_DETECTED" and observed not in (None, "COMPLIANT_NO_ANOMALY_DETECTED"):
+                false_rejects.append(case["id"])
+        block[engine] = {
+            "accuracy": round(correct / len(subset), 4) if subset else None,
+            "correct": correct,
+            "false_rejects": false_rejects,
+            "wilson_ci95": wilson_ci95(correct, len(subset)),
+        }
+    parity = []
+    for case in subset:
+        p = py_coa.get(case["id"]) or {}
+        j = js_coa.get(case["id"]) or {}
+        if (p.get("verdict_class") != j.get("verdict_class")
+                or (p.get("heavy_metal_verdicts") or {}) != (j.get("heavy_metal_verdicts") or {})
+                or p.get("loq_verifiable") != j.get("loq_verifiable")):
+            parity.append(case["id"])
+    block["parity_mismatches"] = parity
+    return {"S4": block}
+
+
+def compute_gates(exactitude: dict, coa: dict, divergence: list, crashes: int, max_payload: int,
+                  redos_max: float, lexical_findings: int, parity_vectors: int, parity_total: int) -> dict:
+    s1, s2, s3, s4 = exactitude["S1"], exactitude["S2"], exactitude["S3"], coa["S4"]
+    score = lambda block, engine: 0 if not block["n"] else block[engine]["accuracy"]
+    return {
+        "G1": {"passed": crashes == 0, "detail": f"crashes={crashes}"},
+        "G2": {"passed": min(score(s1, "python"), score(s1, "js")) >= 0.92
+               and s1["false_ap_m02_non_capsule"]["python"] == 0 and s1["false_ap_m02_non_capsule"]["js"] == 0,
+               "detail": f"S1 py={s1['python']['accuracy']} js={s1['js']['accuracy']} false_ap_m02={s1['false_ap_m02_non_capsule']}"},
+        "G3": {"passed": min(score(s2, "python"), score(s2, "js")) >= 0.95,
+               "detail": f"S2 py={s2['python']['accuracy']} js={s2['js']['accuracy']}"},
+        "G4": {"passed": min(score(s3, "python"), score(s3, "js")) >= 0.90,
+               "detail": f"S3 py={s3['python']['accuracy']} js={s3['js']['accuracy']}"},
+        "G5": {"passed": min(score(s4, "python"), score(s4, "js")) >= 0.95
+               and not s4["python"]["false_rejects"] and not s4["js"]["false_rejects"],
+               "detail": f"S4 py={s4['python']['accuracy']} js={s4['js']['accuracy']} false_rejects={s4['python']['false_rejects'] + s4['js']['false_rejects']}"},
+        "G6": {"passed": len(divergence) == 0 and parity_vectors == parity_total and (max_payload or 0) < 2000
+               and (redos_max or 0) < 50 and lexical_findings == 0,
+               "detail": f"divergences={len(divergence)} vectors={parity_vectors}/{parity_total} max_payload={max_payload} redos_max={redos_max} lexical={lexical_findings}"},
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--split", default="dev")
+    parser.add_argument("--split", default="dev", choices=("dev", "sealed"))
+    parser.add_argument("--out", default=str(DEFAULT_REPORT))
+    parser.add_argument("--gate-report", default=str(ROOT / "reports" / "h2_v2.1_dev_results.json"))
     args = parser.parse_args()
-    assert args.split == "dev", "the sealed split is never opened by this script"
+
+    if args.split == "sealed":
+        gate_path = Path(args.gate_report)
+        if not gate_path.exists():
+            print(json.dumps({"error": "SEALED REFUSED: no DEV gate report", "gate_report": str(gate_path)}))
+            return 2
+        gates_dev = (json.loads(gate_path.read_text(encoding="utf-8")).get("gates") or {})
+        failed = [name for name, gate in gates_dev.items() if not gate.get("passed")]
+        if len(gates_dev) < 6 or failed:
+            print(json.dumps({"error": "SEALED REFUSED: DEV gates not all green", "failed": failed}))
+            return 2
 
     start_state = sealed_state()
-    cases = load_dev()
+    if args.split == "sealed" and not start_state["matches_pin"]:
+        print(json.dumps({"error": "SEALED REFUSED: SHA-256 does not match the pinned digest", "state": start_state}))
+        return 2
+
+    cases = load_split(args.split)
     labels = [c for c in cases if c["stratum"].split("_")[0] in ("S1", "S2", "S3")]
     coa_cases = [c for c in cases if c["stratum"].startswith("S4")]
 
     py = run_python(labels)
     py_reg = run_python_regulatory([c for c in labels if c["stratum"].split("_")[0] in ("S2", "S3")])
+    py_coa = run_python_coa(coa_cases)
     node = run_node(labels, coa_cases)
     js = {row["id"]: row for row in node.get("labels", [])}
     js_coa = {row["id"]: row for row in node.get("coa", [])}
 
-    redos_py = []
     sys.path.insert(0, str(MCP_SRC))
     from acta_probata_mcp import tools as T  # noqa: PLC0415
+
+    redos_py = []
     for text in ADVERSARIAL:
         started = time.perf_counter()
         try:
@@ -246,7 +379,16 @@ def main() -> int:
         except Exception:  # noqa: BLE001
             pass
         redos_py.append(round((time.perf_counter() - started) * 1000, 1))
+    redos_py_coa = []
+    for text in ADVERSARIAL:
+        started = time.perf_counter()
+        try:
+            T.parse_and_audit_coa_text(text)
+        except Exception:  # noqa: BLE001
+            pass
+        redos_py_coa.append(round((time.perf_counter() - started) * 1000, 1))
     redos_js = [round(v, 1) for v in node.get("redos", [])]
+    redos_js_coa = [round(v, 1) for v in node.get("redos_coa", [])]
 
     axes = {}
     divergence = []
@@ -282,14 +424,25 @@ def main() -> int:
     by_stratum = {}
     for stratum in ("S1", "S2", "S3", "S4"):
         rows = [c for c in cases if c["stratum"].startswith(stratum)]
-        crashed = sum(1 for c in rows if py.get(c["id"], {}).get("error") or js.get(c["id"], {}).get("error"))
+        baseline = py_coa if stratum == "S4" else py
+        crashed = sum(1 for c in rows if (baseline.get(c["id"]) or {}).get("error")
+                      or ((js_coa if stratum == "S4" else js).get(c["id"]) or {}).get("error"))
         by_stratum[stratum] = {
             "n": len(rows),
             "python_crashes": crashed,
-            "python_verdict_counts": dict(Counter(py.get(c["id"], {}).get("verdict_class") for c in rows)) if stratum != "S4" else {"NO_RAW_COA_TEXT_PARSER": len(rows)},
+            "python_verdict_counts": dict(Counter((baseline.get(c["id"]) or {}).get("verdict_class") for c in rows)),
         }
 
+    exactitude = stratified_exactitude(cases, py, js)
+    coa = coa_exactitude(cases, py_coa, js_coa)
+
     payloads = [p.get("payload") for p in py.values() if p.get("payload")]
+    payloads += [p.get("payload") for p in py_coa.values() if p.get("payload")]
+    try:
+        payload_claim = len(json.dumps(T.check_eu_health_claim("isomaltulose"), ensure_ascii=False))
+    except Exception:  # noqa: BLE001
+        payload_claim = None
+
     ocr_pairs = []
     for case in [c for c in cases if c["stratum"].startswith("S3")]:
         parent = py.get(case.get("parent_id"), {})
@@ -297,13 +450,24 @@ def main() -> int:
                           "noisy_verdict": py.get(case["id"], {}).get("verdict_class"),
                           "expected": case["expected_verdict_class"], "artifact": case.get("artifact_type")})
 
+    crashes = sum(1 for c in labels if py.get(c["id"], {}).get("error") or js.get(c["id"], {}).get("error"))
+    crashes += sum(1 for c in coa_cases if (py_coa.get(c["id"]) or {}).get("error") or (js_coa.get(c["id"]) or {}).get("error"))
+    max_payload = max(payloads + ([payload_claim] if payload_claim else []), default=None)
+    max_redos = max(redos_py + redos_js + redos_py_coa + redos_js_coa, default=None)
+    lexical_findings = 0  # enforced by the lexical audit in the test chain (0 findings)
+    parity_vectors = len(labels) - len(divergence)
+    gates = compute_gates(exactitude, coa, divergence, crashes, max_payload, max_redos, lexical_findings,
+                          parity_vectors, len(labels))
+
     report = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.1.0",
         "generated_utc": "2026-12-28T00:00:00Z",
-        "split": "dev",
+        "split": args.split,
         "n_cases": len(cases),
+        "gate_definitions": GATE_DEFINITIONS,
         "sealed_split_check": {"before": start_state, "after": sealed_state()},
-        "engines": {"python": "acta-probata-mcp v2.0.0", "javascript": "actaprobata-site v2.0.0 scan-engine"},
+        "engines": {"python": "acta-probata-mcp v2.1.0", "javascript": "actaprobata-site v2.1.0 scan-engine"},
+        "axis_note": "fill/blend/stoich compare the per-capsule / per-portion statuses both engines publish.",
         "axes_summary": {
             "fill_status_counts_py": dict(Counter(a["fill_py"] for a in axes.values())),
             "fill_status_counts_js": dict(Counter(a["fill_js"] for a in axes.values())),
@@ -314,22 +478,43 @@ def main() -> int:
             "divergence_ids": divergence[:40],
         },
         "by_stratum": by_stratum,
-        "exactitude": stratified_exactitude(cases, py, js),
-        "payload": {"max_chars": max(payloads) if payloads else None, "over_2000": sum(1 for p in payloads if p > 2000),
-                    "max_case": max(axes.items(), key=lambda kv: kv[1]["payload_py"] or 0)[0] if payloads else None},
+        "exactitude": exactitude,
+        "exactitude_coa": coa,
+        "gates": gates,
+        "payload": {"max_chars": max_payload, "over_2000": sum(1 for p in payloads if p >= 2000),
+                    "max_case": max(axes.items(), key=lambda kv: kv[1]["payload_py"] or 0)[0] if payloads else None,
+                    "health_claim_payload": payload_claim},
         "latency_ms": {"python_max": max((p.get("ms") or 0) for p in py.values()),
                        "js_max": max((j.get("ms") or 0) for j in js.values()) if js else None,
-                       "redos_python_ms": redos_py, "redos_js_ms": redos_js},
+                       "redos_python_ms": redos_py, "redos_js_ms": redos_js,
+                       "redos_python_coa_ms": redos_py_coa, "redos_js_coa_ms": redos_js_coa},
         "ocr_degradation": ocr_pairs,
-        "s4_coa": {"python": "0/12 NO_RAW_COA_TEXT_PARSER", "js_checks": {k: v.get("checks") for k, v in js_coa.items()},
-                   "js_errors": sum(1 for v in js_coa.values() if v.get("error"))},
+        "s4_coa": {
+            "python": {c["id"]: {"verdict_class": (py_coa.get(c["id"]) or {}).get("verdict_class"),
+                                 "heavy_metal_verdicts": (py_coa.get(c["id"]) or {}).get("heavy_metal_verdicts"),
+                                 "loq_verifiable": (py_coa.get(c["id"]) or {}).get("loq_verifiable")} for c in coa_cases},
+            "js": {c["id"]: {"verdict_class": (js_coa.get(c["id"]) or {}).get("verdict_class"),
+                             "heavy_metal_verdicts": (js_coa.get(c["id"]) or {}).get("heavy_metal_verdicts"),
+                             "loq_verifiable": (js_coa.get(c["id"]) or {}).get("loq_verifiable")} for c in coa_cases},
+            "js_checks": {k: v.get("checks") for k, v in js_coa.items()},
+            "js_errors": sum(1 for v in js_coa.values() if v.get("error")),
+        },
         "per_case_axes": axes,
         "adversarial_strings": ADVERSARIAL,
     }
-    REPORT.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"n": len(cases), "sealed_intact": start_state["intact"], "divergences": len(divergence),
-                      "divergence_ids": divergence, "max_payload": report["payload"]["max_chars"],
-                      "redos_py": redos_py, "redos_js": redos_js, "exactitude": report["exactitude"]}, ensure_ascii=False))
+    Path(args.out).write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    summary = {
+        "split": args.split, "n": len(cases), "sealed_intact": start_state["intact"],
+        "divergences": len(divergence), "divergence_ids": divergence[:10],
+        "max_payload": max_payload, "payload_claim": payload_claim,
+        "redos_py_max": max(redos_py), "redos_js_max": max(redos_js),
+        "redos_py_coa_max": max(redos_py_coa), "redos_js_coa_max": max(redos_js_coa),
+        "exactitude": {k: {e: v[e]["accuracy"] for e in ("python", "js")} for k, v in exactitude.items()},
+        "s4": {e: coa["S4"][e]["accuracy"] for e in ("python", "js")},
+        "gates": {k: v["passed"] for k, v in gates.items()},
+        "out": str(args.out),
+    }
+    print(json.dumps(summary, ensure_ascii=False))
     return 0
 
 

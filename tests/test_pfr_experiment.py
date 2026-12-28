@@ -8,8 +8,8 @@ from nutra_forensics.eval import pfr_experiment as P
 from nutra_forensics.eval.runner import ToolAssistedModel
 
 
-def test_eight_tools_are_exposed_with_schemas():
-    assert len(P.TOOL_SCHEMAS) == 8
+def test_ten_tools_are_exposed_with_schemas():
+    assert len(P.TOOL_SCHEMAS) == 10
     names = [entry["function"]["name"] for entry in P.TOOL_SCHEMAS]
     assert tuple(names) == P.TOOL_NAMES
     registry = P.tool_registry()

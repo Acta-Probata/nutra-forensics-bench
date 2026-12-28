@@ -36,6 +36,8 @@ TOOL_NAMES = (
     "check_eu_regulatory_status",
     "audit_micronutrient_stack",
     "verify_opencoa_document",
+    "check_eu_health_claim",
+    "parse_and_audit_coa_text",
 )
 
 def tool_schemas_from_mcp() -> list[dict[str, Any]]:
