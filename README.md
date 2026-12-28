@@ -351,3 +351,11 @@ logs, and accompanied by a regeneration of the affected datasets.
 
 Code under MIT (`LICENSE-CODE`). Datasets, schemas and reports under CC BY 4.0 (`LICENSE-DATA`).
 Citation metadata in `CITATION.cff`. Initiated and funded by Maison XIX through Acta Probata.
+
+## Public links
+
+- Preprint submitted to MetaArXiv (h8tbq_v1): https://osf.io/preprints/metaarxiv/h8tbq_v1
+- Zenodo archive, version v1.2.0 (multi-model replication, reproducibility package, preprint): https://doi.org/10.5281/zenodo.25701383 (concept DOI 10.5281/zenodo.25699907)
+- Hugging Face dataset: https://huggingface.co/datasets/Acta-Probata/nutra-forensics-bench
+- Hugging Face Space (client-side forensic tools mirror): https://huggingface.co/spaces/Acta-Probata/forensic-tools
+- Website and results tables: https://actaprobata.org/benchmark/

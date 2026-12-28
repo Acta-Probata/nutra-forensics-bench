@@ -122,6 +122,13 @@ non-conforming, 50 compliant controls), an independent held-out T1 replication s
 
 `croissant.json` is the MLCommons Croissant 1.0 descriptor of the benchmark distribution.
 
+## Preprint, archive and tools
+
+- Preprint submitted to MetaArXiv (h8tbq_v1): https://osf.io/preprints/metaarxiv/h8tbq_v1
+- Zenodo archive v1.2.0: https://doi.org/10.5281/zenodo.25701383 (concept DOI 10.5281/zenodo.25699907)
+- Results and corrections: https://actaprobata.org/benchmark/ and https://actaprobata.org/corrections-log/
+- Client-side forensic tools mirror: https://huggingface.co/spaces/Acta-Probata/forensic-tools
+
 ## Held-out T1 replication, per model (n = 60 pairs: 45 non-conforming, 15 compliant controls)
 
 | Model | Arm A overall | Arm C sensitivity | Arm C specificity | Arm C balanced accuracy | Arm C false rejection rate | Arm C overall |
