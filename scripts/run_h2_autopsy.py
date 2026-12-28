@@ -51,6 +51,8 @@ GATE_DEFINITIONS = {
     "G6": "50-vector parity 100%, payloads < 2000 chars, ReDoS < 50 ms, lexical audit 0 findings",
 }
 
+REFERENCE_DATE = "2026-12-28"  # date the H2 fixtures were annotated against; pinned for reproducibility
+
 NODE_JS = r"""
 import { readFileSync } from 'node:fs';
 const { analyzeLabel } = await import(process.env.SCAN_ENGINE);
@@ -59,7 +61,7 @@ const payload = JSON.parse(readFileSync(0, 'utf8'));
 const labels = payload.labels.map((row) => {
   const started = process.hrtime.bigint();
   let result = null, error = null;
-  try { result = analyzeLabel(row.label_text); } catch (e) { error = String(e).slice(0, 200); }
+  try { result = analyzeLabel(row.label_text, { referenceDate: '2026-12-28' }); } catch (e) { error = String(e).slice(0, 200); }
   const ms = Number(process.hrtime.bigint() - started) / 1e6;
   const engines = {};
   for (const e of result?.engines ?? []) engines[e.id] = { status: e.status, findings: (e.findings ?? []).length };
@@ -79,7 +81,7 @@ const labels = payload.labels.map((row) => {
 });
 const coa = payload.coa.map((row) => {
   let result = null, error = null;
-  try { result = analyzeCoa({ text: row.label_text, pageCount: 1, sizeBytes: row.label_text.length, sha256: row.sha256, now: '2026-12-28' }); } catch (e) { error = String(e).slice(0, 200); }
+  try { result = analyzeCoa({ text: row.label_text, pageCount: 1, sizeBytes: row.label_text.length, sha256: row.sha256, now: '2026-12-28', referenceDate: '2026-12-28' }); } catch (e) { error = String(e).slice(0, 200); }
   const statuses = {};
   for (const c of result?.checks ?? []) statuses[c.status] = (statuses[c.status] ?? 0) + 1;
   return {
@@ -93,12 +95,12 @@ const coa = payload.coa.map((row) => {
 });
 const redos = payload.redos.map((text) => {
   const started = process.hrtime.bigint();
-  try { analyzeLabel(text); } catch (e) { /* recorded as fast failure */ }
+  try { analyzeLabel(text, { referenceDate: '2026-12-28' }); } catch (e) { /* recorded as fast failure */ }
   return Number(process.hrtime.bigint() - started) / 1e6;
 });
 const redosCoa = payload.redos.map((text) => {
   const started = process.hrtime.bigint();
-  try { analyzeCoa({ text, pageCount: 1, sizeBytes: text.length, sha256: 'x', now: '2026-12-28' }); } catch (e) { /* fast failure */ }
+  try { analyzeCoa({ text, pageCount: 1, sizeBytes: text.length, sha256: 'x', now: '2026-12-28', referenceDate: '2026-12-28' }); } catch (e) { /* fast failure */ }
   return Number(process.hrtime.bigint() - started) / 1e6;
 });
 process.stdout.write(JSON.stringify({ labels, coa, redos, redos_coa: redosCoa }));
@@ -155,7 +157,7 @@ def run_python(cases: list[dict]) -> dict:
     for case in cases:
         started = time.perf_counter()
         try:
-            result = T.parse_and_audit_label_text(case["label_text"])
+            result = T.parse_and_audit_label_text(case["label_text"], reference_date=REFERENCE_DATE)
             ms = (time.perf_counter() - started) * 1000
             calc = result.get("calculations", {})
             fill = (calc.get("capsule_fill") or {}).get("status")
@@ -179,7 +181,7 @@ def run_python_coa(cases: list[dict]) -> dict:
     out = {}
     for case in cases:
         try:
-            result = T.parse_and_audit_coa_text(case["label_text"])
+            result = T.parse_and_audit_coa_text(case["label_text"], reference_date=REFERENCE_DATE)
             out[case["id"]] = {
                 "verdict_class": result.get("verdict_class"), "status": result.get("status"),
                 "heavy_metal_verdicts": result.get("heavy_metal_verdicts"),
