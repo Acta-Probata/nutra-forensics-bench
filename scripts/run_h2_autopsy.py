@@ -145,6 +145,75 @@ def run_node(cases: list[dict], coa_cases: list[dict]) -> dict:
     return json.loads(proc.stdout)
 
 
+def js_verdict_class(engines: dict) -> str | None:
+    """Map the JS engine statuses onto the Python verdict classes (documented, no guessing)."""
+    if not engines:
+        return None
+    fill = (engines.get("fill") or {}).get("status")
+    stoich = (engines.get("stoichiometry") or {}).get("status")
+    blend = (engines.get("blend") or {}).get("status")
+    syntax = (engines.get("syntax") or {}).get("status")
+    if "syntax" in engines or fill == "MISSING":
+        return "INSUFFICIENT_DATA"
+    if fill == "WARN" or stoich == "WARN":
+        return "PROVEN_ARITHMETIC_ANOMALY"
+    if fill == "INFO" or stoich == "INFO" or blend == "WARN":
+        return "PROBABLE_ANOMALY"
+    return "COMPLIANT_NO_ANOMALY_DETECTED"
+
+
+def abstention_is_justified(case: dict) -> bool:
+    """INSUFFICIENT_DATA only counts as right when the ground truth itself is ambiguous/incomplete."""
+    return (
+        case.get("serving_size_ambiguous") is True
+        or case.get("declared_total_mg_ambiguous") is True
+        or case.get("ground_truth_confidence") == "ambiguous_abstention_expected"
+        or (case.get("expected_counted_mg_per_unit") is None and case.get("declared_total_mg_per_serving") is None)
+    )
+
+
+def stratified_exactitude(cases: list[dict], py: dict, js: dict) -> dict:
+    out = {}
+    for stratum in ("S1", "S2", "S3"):
+        subset = [c for c in cases if c["stratum"].startswith(stratum)]
+        block = {"n": len(subset)}
+        for engine in ("python", "js"):
+            correct = justified = insufficient = 0
+            for case in subset:
+                expected = case.get("expected_verdict_class")
+                if engine == "python":
+                    observed = py.get(case["id"], {}).get("verdict_class")
+                else:
+                    observed = js_verdict_class((js.get(case["id"]) or {}).get("engines") or {})
+                if observed == expected:
+                    correct += 1
+                elif observed == "INSUFFICIENT_DATA" and abstention_is_justified(case):
+                    correct += 1
+                    justified += 1
+                if observed == "INSUFFICIENT_DATA":
+                    insufficient += 1
+            block[engine] = {
+                "accuracy": round(correct / len(subset), 4) if subset else None,
+                "correct": correct,
+                "insufficient_data": insufficient,
+                "insufficient_data_justified": justified,
+            }
+        block["false_ap_m02_non_capsule"] = {
+            "python": sum(
+                1 for c in subset
+                if c.get("dosage_form_canonical") != "hard_capsule"
+                and (py.get(c["id"], {}).get("fill") == "WARN")
+            ),
+            "js": sum(
+                1 for c in subset
+                if c.get("dosage_form_canonical") != "hard_capsule"
+                and ((js.get(c["id"]) or {}).get("engines") or {}).get("fill", {}).get("status") == "WARN"
+            ),
+        }
+        out[stratum] = block
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", default="dev")
@@ -240,6 +309,7 @@ def main() -> int:
             "divergence_ids": divergence[:40],
         },
         "by_stratum": by_stratum,
+        "exactitude": stratified_exactitude(cases, py, js),
         "payload": {"max_chars": max(payloads) if payloads else None, "over_2000": sum(1 for p in payloads if p > 2000),
                     "max_case": max(axes.items(), key=lambda kv: kv[1]["payload_py"] or 0)[0] if payloads else None},
         "latency_ms": {"python_max": max((p.get("ms") or 0) for p in py.values()),
@@ -253,7 +323,8 @@ def main() -> int:
     }
     REPORT.write_text(json.dumps(report, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"n": len(cases), "sealed_intact": start_state["intact"], "divergences": len(divergence),
-                      "max_payload": report["payload"]["max_chars"], "redos_py": redos_py, "redos_js": redos_js}, ensure_ascii=False))
+                      "divergence_ids": divergence, "max_payload": report["payload"]["max_chars"],
+                      "redos_py": redos_py, "redos_js": redos_js, "exactitude": report["exactitude"]}, ensure_ascii=False))
     return 0
 
 
