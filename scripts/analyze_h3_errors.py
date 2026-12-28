@@ -27,6 +27,7 @@ def gate_detail_metrics(records: list[dict], expected: dict) -> dict:
     """Gate_Return_Exact_Rate and Gate_Override_Matrix read from the tool_calls_detail log."""
     calls = 0
     exact = 0
+    raw_used = 0
     missing_args: Counter = Counter()
     override_matrix: dict = defaultdict(Counter)
     override_n: Counter = Counter()
@@ -38,6 +39,8 @@ def gate_detail_metrics(records: list[dict], expected: dict) -> dict:
             if not returned:
                 continue
             calls += 1
+            if (detail.get("arg_presence") or {}).get("raw_submission"):
+                raw_used += 1
             level = expected.get(record["item_id"])
             if returned == level:
                 exact += 1
@@ -47,7 +50,7 @@ def gate_detail_metrics(records: list[dict], expected: dict) -> dict:
             else:
                 presence = detail.get("arg_presence") or {}
                 for key in ("label_text", "coa_text", "opencoa_json"):
-                    if not presence.get(key):
+                    if not presence.get(key) and not presence.get("raw_submission"):
                         missing_args[key + "_omitted"] += 1
                 if presence.get("daily_serving_g") is None:
                     missing_args["daily_serving_g_omitted"] += 1
@@ -56,6 +59,7 @@ def gate_detail_metrics(records: list[dict], expected: dict) -> dict:
     return {
         "gate_return_n": calls,
         "gate_return_exact_rate": round(exact / calls, 4) if calls else None,
+        "raw_submission_usage_rate": round(raw_used / calls, 4) if calls else None,
         "gate_missing_args_on_inexact": dict(missing_args),
         "gate_override_matrix": {level: dict(sorted(counter.items(), key=lambda kv: -kv[1])) for level, counter in sorted(override_matrix.items())},
         "gate_override_rate_by_class": {

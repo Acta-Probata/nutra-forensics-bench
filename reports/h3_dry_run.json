@@ -1,5 +1,5 @@
 {
- "dataset": "datasets/h3_evidence_gate/h3_r2_smoke_8.jsonl",
+ "dataset": "datasets/h3_evidence_gate/h3_r3_smoke_8.jsonl",
  "items": 8,
  "arms": {
   "A": 0,
@@ -18,6 +18,7 @@
   "daily_serving_g",
   "label_text",
   "opencoa_json",
+  "raw_submission",
   "reference_date"
  ],
  "cost_usd": 0.0

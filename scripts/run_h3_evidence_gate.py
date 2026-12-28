@@ -254,6 +254,7 @@ def run_one(provider: str, model: str, request: dict, max_tool_rounds: int) -> d
                         if not isinstance(arguments, dict):
                             raise ValueError("arguments must be an object")
                         detail["arg_presence"] = {
+                            "raw_submission": bool(arguments.get("raw_submission")),
                             "label_text": bool(arguments.get("label_text")),
                             "coa_text": bool(arguments.get("coa_text")),
                             "opencoa_json": bool(arguments.get("opencoa_json")),

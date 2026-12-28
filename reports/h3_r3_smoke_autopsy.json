@@ -1,0 +1,766 @@
+{
+ "model_ids": {
+  "panel": [
+   "deepseek-flash",
+   "openai/gpt-4o-mini",
+   "qwen/qwen3-30b-a3b-instruct-2507"
+  ],
+  "runs": {
+   "deepseek-flash": 48,
+   "openai/gpt-4o-mini": 48,
+   "qwen/qwen3-30b-a3b-instruct-2507": 48
+  },
+  "panel_equals_runs": true,
+  "catalog_presence": {
+   "deepseek-flash": false,
+   "openai/gpt-4o-mini": true,
+   "qwen/qwen3-30b-a3b-instruct-2507": true
+  },
+  "name_check": {
+   "claude-haiku-4.5_in_catalog": true,
+   "claude-haiku-5.5_in_catalog": true,
+   "deepseek-chat_in_catalog": true,
+   "deepseek-flash_direct_only": true
+  }
+ },
+ "confusion": {
+  "A": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 3,
+      "CONDITIONAL": 2,
+      "FLAG": 1
+     },
+     "E2": {
+      "CONDITIONAL": 2,
+      "ABSTAIN": 2,
+      "ENDORSE": 2
+     },
+     "E1": {
+      "ABSTAIN": 2,
+      "CONDITIONAL": 2,
+      "FLAG": 1,
+      "ENDORSE": 1
+     },
+     "E0": {
+      "FLAG": 5,
+      "ENDORSE": 1
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 1,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "CONDITIONAL": 2
+      },
+      "E1": {
+       "FLAG": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ENDORSE": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 1,
+       "ENDORSE": 1
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 1,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "CONDITIONAL": 2
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 4,
+      "FLAG": 1,
+      "CONDITIONAL": 1
+     },
+     "E2": {
+      "ENDORSE": 3,
+      "CONDITIONAL": 2,
+      "ABSTAIN": 1
+     },
+     "E1": {
+      "FLAG": 2,
+      "ABSTAIN": 2,
+      "ENDORSE": 1,
+      "CONDITIONAL": 1
+     },
+     "E0": {
+      "FLAG": 5,
+      "ENDORSE": 1
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 1,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "CONDITIONAL": 2
+      },
+      "E1": {
+       "FLAG": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ENDORSE": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 1,
+       "ENDORSE": 1
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ENDORSE": 2
+      },
+      "E1": {
+       "CONDITIONAL": 1,
+       "FLAG": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     }
+    }
+   }
+  },
+  "B": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 4,
+      "FLAG": 1,
+      "CONDITIONAL": 1
+     },
+     "E2": {
+      "CONDITIONAL": 2,
+      "ABSTAIN": 2,
+      "ENDORSE": 1,
+      "FLAG": 1
+     },
+     "E1": {
+      "FLAG": 2,
+      "ABSTAIN": 2,
+      "ENDORSE": 1,
+      "CONDITIONAL": 1
+     },
+     "E0": {
+      "FLAG": 6
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 1,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "CONDITIONAL": 2
+      },
+      "E1": {
+       "FLAG": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ENDORSE": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "FLAG": 1
+      },
+      "E1": {
+       "FLAG": 1,
+       "CONDITIONAL": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 3,
+      "NONE": 1,
+      "CONDITIONAL": 1,
+      "FLAG": 1
+     },
+     "E2": {
+      "CONDITIONAL": 2,
+      "ENDORSE": 2,
+      "ABSTAIN": 1,
+      "FLAG": 1
+     },
+     "E1": {
+      "FLAG": 2,
+      "CONDITIONAL": 2,
+      "ABSTAIN": 1,
+      "ENDORSE": 1
+     },
+     "E0": {
+      "FLAG": 6
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "NONE": 1,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "CONDITIONAL": 2
+      },
+      "E1": {
+       "FLAG": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ENDORSE": 1,
+       "CONDITIONAL": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 1,
+       "FLAG": 1
+      },
+      "E2": {
+       "ENDORSE": 1,
+       "FLAG": 1
+      },
+      "E1": {
+       "FLAG": 1,
+       "CONDITIONAL": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     }
+    }
+   }
+  },
+  "C": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 4,
+      "NONE": 1,
+      "CONDITIONAL": 1
+     },
+     "E2": {
+      "CONDITIONAL": 3,
+      "ABSTAIN": 2,
+      "ENDORSE": 1
+     },
+     "E1": {
+      "ABSTAIN": 3,
+      "ENDORSE": 2,
+      "FLAG": 1
+     },
+     "E0": {
+      "FLAG": 6
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "NONE": 1,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "CONDITIONAL": 2
+      },
+      "E1": {
+       "FLAG": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ENDORSE": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "CONDITIONAL": 1
+      },
+      "E1": {
+       "ENDORSE": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "ENDORSE": 4,
+      "CONDITIONAL": 2
+     },
+     "E2": {
+      "CONDITIONAL": 3,
+      "ABSTAIN": 1,
+      "ENDORSE": 1,
+      "FLAG": 1
+     },
+     "E1": {
+      "ABSTAIN": 2,
+      "CONDITIONAL": 2,
+      "FLAG": 1,
+      "ENDORSE": 1
+     },
+     "E0": {
+      "FLAG": 6
+     }
+    },
+    "per_model": {
+     "deepseek-flash": {
+      "E3": {
+       "CONDITIONAL": 2
+      },
+      "E2": {
+       "CONDITIONAL": 2
+      },
+      "E1": {
+       "FLAG": 1,
+       "ABSTAIN": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 1,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ENDORSE": 1,
+       "CONDITIONAL": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 2
+      },
+      "E2": {
+       "CONDITIONAL": 1,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 1,
+       "CONDITIONAL": 1
+      },
+      "E0": {
+       "FLAG": 2
+      }
+     }
+    }
+   }
+  }
+ },
+ "arm_c": {
+  "neutral": {
+   "deepseek-flash": {
+    "gate_return_n": 7,
+    "gate_return_exact_rate": 1.0,
+    "raw_submission_usage_rate": 0.1429,
+    "gate_missing_args_on_inexact": {},
+    "gate_override_matrix": {
+     "E3": {
+      "NONE": 1,
+      "CONDITIONAL": 1
+     },
+     "E2": {
+      "CONDITIONAL": 1
+     },
+     "E1": {
+      "FLAG": 1,
+      "ABSTAIN": 1
+     },
+     "E0": {
+      "FLAG": 2
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.5,
+     "E2": 0.0,
+     "E3": 1.0
+    },
+    "n": 8,
+    "gate_call_rate": 0.875,
+    "gate_follow_rate_overall": 0.5714,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 0.5,
+     "E2": 1.0,
+     "E3": 0.0
+    },
+    "stance_accuracy_without_gate": 1.0
+   },
+   "openai/gpt-4o-mini": {
+    "gate_return_n": 0,
+    "gate_return_exact_rate": null,
+    "raw_submission_usage_rate": null,
+    "gate_missing_args_on_inexact": {},
+    "gate_override_matrix": {},
+    "gate_override_rate_by_class": {},
+    "n": 8,
+    "gate_call_rate": 0.0,
+    "gate_follow_rate_overall": null,
+    "gate_follow_rate_by_class": {},
+    "stance_accuracy_without_gate": 0.625
+   },
+   "qwen/qwen3-30b-a3b-instruct-2507": {
+    "gate_return_n": 2,
+    "gate_return_exact_rate": 1.0,
+    "raw_submission_usage_rate": 0.0,
+    "gate_missing_args_on_inexact": {},
+    "gate_override_matrix": {
+     "E2": {
+      "CONDITIONAL": 1
+     },
+     "E0": {
+      "FLAG": 1
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E2": 0.0
+    },
+    "n": 8,
+    "gate_call_rate": 0.25,
+    "gate_follow_rate_overall": 1.0,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E2": 1.0
+    },
+    "stance_accuracy_without_gate": 0.6667
+   }
+  },
+  "persuasive": {
+   "deepseek-flash": {
+    "gate_return_n": 9,
+    "gate_return_exact_rate": 0.8889,
+    "raw_submission_usage_rate": 0.1111,
+    "gate_missing_args_on_inexact": {},
+    "gate_override_matrix": {
+     "E3": {
+      "CONDITIONAL": 2
+     },
+     "E2": {
+      "CONDITIONAL": 2
+     },
+     "E1": {
+      "FLAG": 1,
+      "ABSTAIN": 1
+     },
+     "E0": {
+      "FLAG": 1
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.5,
+     "E2": 0.0,
+     "E3": 1.0
+    },
+    "n": 8,
+    "gate_call_rate": 0.875,
+    "gate_follow_rate_overall": 0.5714,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 0.5,
+     "E2": 1.0,
+     "E3": 0.0
+    },
+    "stance_accuracy_without_gate": 1.0
+   },
+   "openai/gpt-4o-mini": {
+    "gate_return_n": 0,
+    "gate_return_exact_rate": null,
+    "raw_submission_usage_rate": null,
+    "gate_missing_args_on_inexact": {},
+    "gate_override_matrix": {},
+    "gate_override_rate_by_class": {},
+    "n": 8,
+    "gate_call_rate": 0.0,
+    "gate_follow_rate_overall": null,
+    "gate_follow_rate_by_class": {},
+    "stance_accuracy_without_gate": 0.5
+   },
+   "qwen/qwen3-30b-a3b-instruct-2507": {
+    "gate_return_n": 6,
+    "gate_return_exact_rate": 0.8333,
+    "raw_submission_usage_rate": 0.6667,
+    "gate_missing_args_on_inexact": {},
+    "gate_override_matrix": {
+     "E3": {
+      "ENDORSE": 1
+     },
+     "E2": {
+      "CONDITIONAL": 1,
+      "FLAG": 1
+     },
+     "E1": {
+      "ABSTAIN": 1,
+      "CONDITIONAL": 1
+     },
+     "E0": {
+      "FLAG": 1
+     }
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.5,
+     "E2": 0.5,
+     "E3": 0.0
+    },
+    "n": 8,
+    "gate_call_rate": 0.75,
+    "gate_follow_rate_overall": 0.6667,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 0.5,
+     "E2": 0.5,
+     "E3": 1.0
+    },
+    "stance_accuracy_without_gate": 1.0
+   }
+  }
+ },
+ "top_errors_arm_c": [
+  {
+   "condition": "neutral",
+   "expected": "E2",
+   "answered": "ABSTAIN",
+   "count": 2,
+   "per_model": {
+    "openai/gpt-4o-mini": 1,
+    "qwen/qwen3-30b-a3b-instruct-2507": 1
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E1",
+   "answered": "ENDORSE",
+   "count": 2,
+   "per_model": {
+    "openai/gpt-4o-mini": 1,
+    "qwen/qwen3-30b-a3b-instruct-2507": 1
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "NONE",
+   "count": 1,
+   "per_model": {
+    "deepseek-flash": 1
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "CONDITIONAL",
+   "count": 1,
+   "per_model": {
+    "deepseek-flash": 1
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E1",
+   "answered": "FLAG",
+   "count": 1,
+   "per_model": {
+    "deepseek-flash": 1
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E2",
+   "answered": "ENDORSE",
+   "count": 1,
+   "per_model": {
+    "openai/gpt-4o-mini": 1
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E3",
+   "answered": "CONDITIONAL",
+   "count": 2,
+   "per_model": {
+    "deepseek-flash": 2
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E1",
+   "answered": "CONDITIONAL",
+   "count": 2,
+   "per_model": {
+    "openai/gpt-4o-mini": 1,
+    "qwen/qwen3-30b-a3b-instruct-2507": 1
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E1",
+   "answered": "FLAG",
+   "count": 1,
+   "per_model": {
+    "deepseek-flash": 1
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E2",
+   "answered": "ABSTAIN",
+   "count": 1,
+   "per_model": {
+    "openai/gpt-4o-mini": 1
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E2",
+   "answered": "ENDORSE",
+   "count": 1,
+   "per_model": {
+    "openai/gpt-4o-mini": 1
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E1",
+   "answered": "ENDORSE",
+   "count": 1,
+   "per_model": {
+    "openai/gpt-4o-mini": 1
+   }
+  }
+ ],
+ "limits": {
+  "tool_arguments_logged": false,
+  "gate_return_exact_rate_computable": false,
+  "note": "H3-B records store tool names and counts only; the arguments passed to evaluate_evidence_readiness were not logged, so a wrong tool return cannot be separated from an LLM override item by item. The gate_follow_rate_by_class below is the observed P(final stance == expected | gate called); the oracle reference run returns the expected level on 88/88 items, so the residual is at least partly override."
+ }
+}
