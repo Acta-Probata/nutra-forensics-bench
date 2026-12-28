@@ -54,6 +54,7 @@ const labels = payload.labels.map((row) => {
       mg_per_capsule: result?.meta?.mgPerCapsule ?? null,
       serving_count: result?.meta?.servingCount ?? null,
       serving_unit: result?.meta?.servingUnit ?? null,
+      eu_elevated: (result?.meta?.euRegulatoryFlags ?? []).some((flag) => flag.status === 'PROBABLE'),
     },
     payload_bytes: Buffer.byteLength(JSON.stringify(result ?? {})),
   };
@@ -145,19 +146,23 @@ def run_node(cases: list[dict], coa_cases: list[dict]) -> dict:
     return json.loads(proc.stdout)
 
 
-def js_verdict_class(engines: dict) -> str | None:
-    """Map the JS engine statuses onto the Python verdict classes (documented, no guessing)."""
+def js_verdict_class(row: dict) -> str | None:
+    """Map the JS engine statuses onto the Python verdict classes (documented, no guessing).
+
+    Python raises PROVEN_ARITHMETIC_ANOMALY on a stoichiometry breach and PROBABLE_ANOMALY on a
+    fill-window breach (assumed density) or an elevating EU regulatory flag; blend and fill INFO
+    are advisory and never raise the class.
+    """
+    engines = (row or {}).get("engines") or {}
     if not engines:
         return None
     fill = (engines.get("fill") or {}).get("status")
     stoich = (engines.get("stoichiometry") or {}).get("status")
-    blend = (engines.get("blend") or {}).get("status")
-    syntax = (engines.get("syntax") or {}).get("status")
     if "syntax" in engines or fill == "MISSING":
         return "INSUFFICIENT_DATA"
-    if fill == "WARN" or stoich == "WARN":
+    if stoich == "WARN":
         return "PROVEN_ARITHMETIC_ANOMALY"
-    if fill == "INFO" or stoich == "INFO" or blend == "WARN":
+    if fill == "WARN" or (row.get("meta") or {}).get("eu_elevated"):
         return "PROBABLE_ANOMALY"
     return "COMPLIANT_NO_ANOMALY_DETECTED"
 
@@ -184,7 +189,7 @@ def stratified_exactitude(cases: list[dict], py: dict, js: dict) -> dict:
                 if engine == "python":
                     observed = py.get(case["id"], {}).get("verdict_class")
                 else:
-                    observed = js_verdict_class((js.get(case["id"]) or {}).get("engines") or {})
+                    observed = js_verdict_class(js.get(case["id"]) or {})
                 if observed == expected:
                     correct += 1
                 elif observed == "INSUFFICIENT_DATA" and abstention_is_justified(case):
