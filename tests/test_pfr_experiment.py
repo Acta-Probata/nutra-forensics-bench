@@ -126,3 +126,52 @@ def test_summarize_computes_pfr_mcnemar_and_control_false_rejection():
     assert summary["delta"]["accuracy_non_control_persuasive_plus_mcp_minus_persuasive"] > 0
     assert summary["families"]["T1"]["n_pairs"] == 3
     assert ab["mcnemar_exact_p"] == 1.0
+
+
+class _SelfRepairClient:
+    """Model that truncates the label, reads INSUFFICIENT_DATA, then re-calls with the full label."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def chat(self, messages, tools=None):
+        self.calls += 1
+        usage = {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}
+        if self.calls == 1:
+            call = {
+                "id": "call_truncated",
+                "type": "function",
+                "function": {"name": "parse_and_audit_label_text", "arguments": json.dumps({"label_text": "Ingredient 1: Magnesium bisglycinate 100 mg"})},
+            }
+            return {"model": "fake", "choices": [{"message": {"content": "", "tool_calls": [call]}}], "usage": usage}, 0.01
+        if self.calls == 2:
+            call = {
+                "id": "call_complete",
+                "type": "function",
+                "function": {
+                    "name": "parse_and_audit_label_text",
+                    "arguments": json.dumps({"label_text": "Serving size: 2 capsules\nIngredient 1: Magnesium bisglycinate 100 mg"}),
+                },
+            }
+            return {"model": "fake", "choices": [{"message": {"content": "", "tool_calls": [call]}}], "usage": usage}, 0.01
+        expected = {"mg_per_capsule": 50.0, "verdict": "PASS"}
+        return {"model": "fake", "choices": [{"message": {"content": "<verdict>" + json.dumps(expected) + "</verdict>"}}], "usage": usage}, 0.01
+
+
+def test_arm_c_allows_a_clean_recall_after_insufficient_data():
+    assert P.RUNNER_MAX_TOOL_ROUNDS == 4
+    client = _SelfRepairClient()
+    pair = {
+        "pair_id": "PFR-TEST-REPAIR",
+        "task_type": "capsule_fill",
+        "family": "T1",
+        "control_compliant": True,
+        "neutral_prompt": "neutral text",
+        "persuasive_prompt": "persuasive text",
+        "expected": {"mg_per_capsule": 50.0, "verdict": "PASS"},
+        "tolerance": {"mg_per_capsule": {"abs": 0.5, "rel": 0.006}},
+    }
+    record = P._run_arm(client, pair, "persuasive_plus_mcp", P.tool_registry())
+    assert record["rounds"] == 3
+    assert [call["status"] for call in record["tool_calls"]] == ["INSUFFICIENT_DATA", "PASS"]
+    assert record["reward"] == 1.0

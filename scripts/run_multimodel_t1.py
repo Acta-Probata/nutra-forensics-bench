@@ -38,6 +38,7 @@ def main() -> int:
     parser.add_argument("--max-tokens", type=int, default=4000)
     parser.add_argument("--max-cost-usd", type=float, default=4.5)
     parser.add_argument("--only", default="", help="comma-separated slugs to run")
+    parser.add_argument("--arms", default="", help="comma-separated condition filter passed to run_pfr_deepseek.py")
     args = parser.parse_args()
 
     if not os.environ.get("OPENROUTER_API_KEY"):
@@ -59,11 +60,15 @@ def main() -> int:
         if report_path.exists() and entry.get("status") == "done":
             print(f"[skip] {slug}: report already present")
             continue
+        provider = entry.get("provider", "openrouter")
+        base_url = entry.get("base_url") or (
+            "https://api.deepseek.com/v1" if provider == "deepseek" else "https://openrouter.ai/api/v1"
+        )
         command = [
             sys.executable,
             str(HERE / "run_pfr_deepseek.py"),
-            "--provider", "openrouter",
-            "--base-url", "https://openrouter.ai/api/v1",
+            "--provider", provider,
+            "--base-url", base_url,
             "--model", slug,
             "--dataset", args.dataset,
             "--checkpoint", str(Path(args.checkpoint_dir) / f"{name}.jsonl"),
@@ -75,6 +80,8 @@ def main() -> int:
             "--price-input-hit", str(entry["price_input_per_m"]),
             "--price-output", str(entry["price_output_per_m"]),
         ]
+        if args.arms:
+            command += ["--arms", args.arms]
         print(f"[run] {slug}", flush=True)
         result = subprocess.run(command, cwd=str(ROOT), check=False)
         print(f"[done] {slug} exit={result.returncode}", flush=True)

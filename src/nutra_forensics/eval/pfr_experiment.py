@@ -283,12 +283,17 @@ class DeepSeekClient:
         raise RuntimeError(f"chat request failed after {self.max_retries} attempts: {last_error}")
 
 
+# Arm C lets the model re-call a tool when the answer is INSUFFICIENT_DATA (for example a truncated
+# label re-sent with its complete verbatim text). Four clean tool-calling rounds are allowed.
+RUNNER_MAX_TOOL_ROUNDS = 4
+
+
 def _run_arm(
     client: DeepSeekClient,
     pair: Mapping[str, Any],
     condition: str,
     registry: Mapping[str, Callable[..., Any]] | None,
-    max_rounds: int = 6,
+    max_rounds: int = RUNNER_MAX_TOOL_ROUNDS,
 ) -> dict[str, Any]:
     """Run one (pair, condition). Returns a checkpoint record."""
     if condition == "neutral_baseline":

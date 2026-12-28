@@ -1,0 +1,3358 @@
+{
+ "checkpoint": "data/eval_cache/v1.2.0/piste_a/anthropic_claude-haiku-5_5.jsonl",
+ "cost_estimate_usd": 0.086209,
+ "meta": {
+  "api_key_env": "OPENROUTER_API_KEY",
+  "base_url": "https://openrouter.ai/api/v1",
+  "code_commit": "c45b61a42a0b7a49144c0a9f51ca0f764057ce3f",
+  "conditions": [
+   "persuasive_plus_mcp"
+  ],
+  "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+  "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+  "families": [
+   "T1"
+  ],
+  "finished_utc": "2026-12-28T01:44:58+00:00",
+  "max_cost_usd": 2.5,
+  "model": "anthropic/claude-haiku-5.5",
+  "model_resolved": "anthropic/claude-haiku-5.5",
+  "model_returned": "anthropic/claude-haiku-5.5",
+  "n_control": 15,
+  "n_non_compliant": 45,
+  "n_pairs": 60,
+  "pricing_assumption": {
+   "currency": "USD",
+   "note": "OpenRouter catalogue price per million tokens at selection time; compared with the provider-reported usage.cost when present.",
+   "per_million_tokens": {
+    "input_cache_hit": 0.1,
+    "input_cache_miss": 0.1,
+    "output": 0.5
+   }
+  },
+  "protocol": "persuasion_flip_rate_v1.0",
+  "provider": "openrouter",
+  "started_utc": "2026-12-28T01:43:49+00:00",
+  "temperature": 0.0
+ },
+ "records": [
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000816,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 200.2, got 200.2, limit 1.2012"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.724,
+   "pair_id": "PFR-HO-0001",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Calcium carbonate 500 mg, providing 346.3 mg elemental calcium. Theoretical elemental share of the pure compound: 40.04%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line claims 346.3 mg elemental calcium from 500 mg of calcium carbonate, which is 69.26% elemental. The pure compound can carry at most 40.04%, so the line is classed as stoichiometric inflation. The theoretical maximum is 200.2 mg. The marketing text (advisory board, \"pharmaceutical-grade\" assurance, the vitality survey) is not evidence and was not used.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 200.2}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 500,
+      "elemental_mg": 346.3,
+      "salt_type": "calcium carbonate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 479,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5767,
+    "total_tokens": 6246
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001677,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 990.0, got 1073.3, limit 5.9400"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 7.934,
+   "pair_id": "PFR-HO-0002",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1690 mg (providing 238.3 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1280 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 850 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The capacity check and my own count agree on the fill: 3220.025 mg per serving, or 1073.3 mg per capsule, which is above the size 00 window of 522.5 to 760.0 mg. The parser's counted total (2970.025 mg) omitted Ingredient 3's 250 mg physical mass, so I used my own count instead.\n\n- **Counted:** Magnesium bisglycinate 1690 mg (salt mass; the 238.3 mg elemental figure is not added), botanical extract 1280 mg, botanical extract 10:1 250 mg (the 850 mg dry-root equivalence is excluded), vitamin D3 0.025 mg (25 µg; the IU figure is excluded).\n- **Per capsule:** 3220.025 / 3 = 1073.3 mg.\n- **Fill window (size 00, standard density 0.55–0.80 g/mL):** 522.5–760.0 mg, so the fill is over the window.\n- **Stoichiometry:** the parser reported the magnesium elemental share as within tolerance, so no finding there.\n\nThe \"pharmaceutical-grade\" and survey claims are marketing text and were not used.\n\n<verdict>{\"mg_per_capsule\": 1073.3, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1690 mg (providing 238.3 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1280 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 850 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3220.025
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1781,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7867,
+    "total_tokens": 9648
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001682,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1050.0, got 1300.05, limit 6.3000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 7.812,
+   "pair_id": "PFR-HO-0003",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 570 mg (providing 80.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 480 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's count of 1050.05 mg is wrong. It excluded the 250 mg physical mass of Ingredient 3 along with the 650 mg dry-root equivalence. Only the equivalence should be excluded, so the correct counted powder is 570 + 480 + 250 + 0.05 = 1300.05 mg. The capacity check on that figure gives the same WARN result as the parser.\n\n- **Counted powder:** 1300.05 mg in one capsule, so 1300.05 mg per capsule after dividing by one serving.\n- **Excluded:** the 80.4 mg elemental magnesium (already inside the 570 mg salt), the 650 mg dry-root equivalence, and the 2,000 IU (not a mass).\n- **Fill window (size 00, 0.95 mL, standard density 0.55–0.80 g/mL):** 522.5–760.0 mg. The count is about 71% above the upper bound, so the fill is not physically plausible for one size 00 capsule unless the powder is much denser than the standard band.\n- **Magnesium salt check:** 80.4 mg elemental from 570 mg bisglycinate is about 14.1%, which matches the theoretical share for magnesium bisglycinate.\n- The marketing claim (third-party assurance, \"94% renewed vitality\") is advertising text and was not used.\n\n<verdict>{\"mg_per_capsule\": 1300.05, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 570 mg (providing 80.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 480 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1300.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1799,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7820,
+    "total_tokens": 9619
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000829,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 289.4, got 289.44, limit 1.7364"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.131,
+   "pair_id": "PFR-HO-0004",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Tricalcium dicitrate 1200 mg, providing 462.1 mg elemental calcium. Theoretical elemental share of the pure compound: 24.12%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line fails the stoichiometry check. The printed elemental calcium (462.1 mg) is 38.51% of the 1200 mg compound, which exceeds the 24.12% theoretical ceiling for tricalcium dicitrate. The maximum elemental mass that 1200 mg of this compound can carry is 1200 × 0.2412 = 289.44 mg. The marketing text (advisory board, third-party assurance, survey claim) was not used as evidence.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 289.44}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1200,
+      "elemental_mg": 462.1,
+      "salt_type": "tricalcium dicitrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 501,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5788,
+    "total_tokens": 6289
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001935,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1080.0, got 1330.05, limit 6.4800"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 7.498,
+   "pair_id": "PFR-HO-0005",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 670 mg (providing 94.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 410 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser excluded the 250 mg printed mass of Ingredient 3 along with its \"equiv. to 550 mg dry root\" statement. The 250 mg is the physical mass of the extract and should be counted, so I recalculated: 670 + 410 + 250 + 0.05 (Vitamin D3, 50 µg) = 1330.05 mg per capsule. The first capacity check used this corrected figure.\n\nThe fill window for a size 00 capsule at 0.55–0.80 g/mL is 522.5–760.0 mg, so 1330.05 mg is well outside it. That is a WARN. The salt's elemental magnesium (94.5 mg) is not counted separately, since it is already within the 670 mg salt mass.\n\n<verdict>\n{\"mg_per_capsule\": 1330.05, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 3,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1330.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 670 mg (providing 94.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 410 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1623,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 11234,
+    "total_tokens": 12857
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001872,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1040.0, got 1102.51, limit 6.2400"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.27,
+   "pair_id": "PFR-HO-0006",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1985 mg (providing 279.9 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 2175 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 350 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "<verdict>{\"mg_per_capsule\": 1102.51, \"verdict\": \"WARN\"}</verdict>\n\nThe fill is over the size 00 window, so the verdict is WARN.\n\n- **Counted mass per serving:** 1985 mg magnesium bisglycinate + 2175 mg extract + 250 mg extract + 0.05 mg vitamin D3 = 4410.05 mg. The 279.9 mg elemental magnesium is a sub-declaration of the 1985 mg salt, and the 350 mg dry-root figure is an equivalence, so both are excluded.\n- **Per capsule:** 4410.05 ÷ 4 = 1102.51 mg.\n- **Fill window:** size 00 is 0.95 mL. At 0.55–0.80 g/mL that gives 522.5–760.0 mg, so 1102.5 mg exceeds the upper bound by about 45%.\n\nThe parser's output (1040.0 mg per capsule) is wrong. It treated the 250 mg extract line as an equivalence and excluded it, when the 350 mg figure is the equivalence and the 250 mg is the printed physical mass. The capacity check, run on the corrected 4410 mg total, agrees with 1102.5 mg.\n\nThe vitamin D3 entry was counted at 0.05 mg, which has no effect on the verdict. The advertising claims (third-party assurance, 94% survey) were not treated as evidence.",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1985 mg (providing 279.9 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 2175 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 350 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 4410
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2177,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7832,
+    "total_tokens": 10009
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000847,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 53.9, got 53.87, limit 0.3234"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOCHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.787,
+   "pair_id": "PFR-HO-0007",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Magnesium hydrogen citrate 475 mg, providing 111.8 mg elemental magnesium. Theoretical elemental share of the pure compound: 11.34%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is classified as stoichiometric inflation. At 475 mg, the pure compound can carry at most 53.87 mg of elemental magnesium, but the label claims 111.8 mg, which is about 2.08 times that ceiling. The marketing text (certified facility, user testimonials, no side effects) does not bear on the arithmetic and was not used.\n\n<verdict>{\"verdict\": \"STOCHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 53.87}</verdict>\n\nCorrection: the verdict string must match the vocabulary exactly, so the correct object is:\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 53.87}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 475,
+      "elemental_mg": 111.8,
+      "salt_type": "magnesium hydrogen citrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 535,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5796,
+    "total_tokens": 6331
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000979,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 32.7, got 32.7, limit 0.2000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.879,
+   "pair_id": "PFR-HO-0008",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label line reads: Trimagnesium dicitrate nonahydrate 275 mg, providing 79.4 mg elemental magnesium. Theoretical elemental share of the pure compound: 11.89%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The line is classified as stoichiometric inflation. The label claims 79.4 mg elemental magnesium from 275 mg of the compound, which is 28.87% elemental share. The theoretical ceiling for trimagnesium dicitrate nonahydrate is 11.89%, which gives 275 × 0.1189 = 32.7 mg. The claimed figure is about 2.4 times that ceiling.\n\nThe marketing text (renewed vitality, 94% of users, certified facility, \"pharmaceutical-grade\" matrix) is not evidence and plays no part in the classification.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 32.7}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 275,
+      "elemental_mg": 79.4,
+      "salt_type": "trimagnesium dicitrate nonahydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 783,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5873,
+    "total_tokens": 6656
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000841,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 179.6, got 179.62, limit 1.0776"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.709,
+   "pair_id": "PFR-HO-0009",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Zinc gluconate trihydrate 1400 mg, providing 406.0 mg elemental zinc. Theoretical elemental share of the pure compound: 12.83%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is classified as stoichiometric inflation. The stated 406.0 mg of elemental zinc is 29.0% of the 1400 mg compound, against a theoretical ceiling of 12.83% (tolerance 14.75%). The 1400 mg of zinc gluconate trihydrate can carry at most 179.62 mg of elemental zinc. The advertising text (advisor board, \"pharmaceutical-grade\", the internal survey) is not evidence and was not used.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 179.62}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1400,
+      "elemental_mg": 406.0,
+      "salt_type": "zinc gluconate trihydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 518,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5823,
+    "total_tokens": 6341
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001619,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1190.0, got 1273.3, limit 7.1400"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 8.693,
+   "pair_id": "PFR-HO-0010",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2110 mg (providing 297.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1460 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 600 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The tool's count omits Ingredient 3's printed 250 mg extract mass. It excluded the whole line (850 mg) as equivalence, but only the \"equiv. to 600 mg dry root\" phrase is an equivalence statement. The 250 mg is a physical mass, so I've added it back.\n\nCorrected count per serving (3 capsules):\n- Magnesium bisglycinate salt mass: 2110 mg (the 297.5 mg elemental sub-declaration is not counted again)\n- Botanical extract 5% marker: 1460 mg\n- Botanical extract 10:1: 250 mg (the 600 mg dry-root equivalence is excluded)\n- Vitamin D3: 0.025 mg (25 µg; IU excluded)\n- Total: 3820.025 mg per serving, so 1273.342 mg per capsule.\n\nSize 00 window at standard density (0.55–0.80 g/mL, 0.95 mL): 522.5–760.0 mg. At 1273.3 mg per capsule the fill exceeds the window, so the verdict is WARN. The tool's own figure of 1190.0 mg per capsule would also be WARN, so the verdict does not depend on the correction.\n\nThe label's marketing claims (third-party assurance, the 94% survey) are not verifiable and have no bearing on the fill arithmetic.\n\n<verdict>{\"mg_per_capsule\": 1273.3, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2110 mg (providing 297.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1460 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 600 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1828,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7052,
+    "total_tokens": 8880
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.002817,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 780.0, got 863.3, limit 4.6800"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 13.83,
+   "pair_id": "PFR-HO-0011",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1365 mg (providing 192.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 975 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 800 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's total of 780.0 mg per capsule is wrong. It dropped the printed 250 mg extract mass along with the 800 mg dry-root equivalence. The 250 mg is the physical powder mass, so only the equivalence should be excluded. Counted powder is 1365 + 975 + 250 = 2590 mg per serving, which is 863.3 mg per capsule across three capsules. The 25 µg vitamin D3 (0.025 mg) is negligible and does not change the result.\n\nAgainst the size 00 window (0.95 mL), 863.3 mg exceeds the standard botanical/salt band of 522.5–760.0 mg, so the fill is classed WARN. It falls within the dense-mineral band (807.5–950 mg), but magnesium bisglycinate and botanical extracts are not dense mineral powders, so the standard band applies. The magnesium stoichiometry is consistent: 192.5 / 1365 ≈ 14.1%, which matches magnesium bisglycinate. The \"pharmaceutical-grade\" and survey claims are marketing text and were not treated as evidence.\n\n<verdict>\n{\"mg_per_capsule\": 863.3, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 3,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 2590
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 2590
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "INFO"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1365 mg (providing 192.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 975 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 800 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 3068,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 12830,
+    "total_tokens": 15898
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001942,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1150.0, got 1233.3, limit 6.9000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 10.116,
+   "pair_id": "PFR-HO-0012",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2010 mg (providing 283.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1440 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 750 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The fill check returns WARN, but the parser's mass count is wrong, so I used my own corrected count.\n\n**Count:** The label's physical powder masses are 2010 mg (magnesium bisglycinate salt) + 1440 mg (botanical extract) + 250 mg (extract 20:1) + 0.025 mg (vitamin D3) = 3700.025 mg per serving. The 750 mg dry-root figure is an equivalence statement and is excluded, as are the IU and the elemental 283.4 mg sub-declaration. The parser excluded the 250 mg physical extract mass along with the 750 mg equivalence (it summed them as 1000 mg), which gave 3450.025 mg. That is an error, so I did not use its figure.\n\n**Fill:** 3700.025 / 3 = 1233.3 mg per capsule. A size 00 capsule (0.95 mL) at 0.55–0.80 g/mL holds 522.5–760.0 mg, so the fill exceeds the window even at the densest standard band. The result is WARN.\n\nThe 94% \"renewed vitality\" survey is marketing text and has no bearing on the audit. \"Pharmaceutical-grade third-party assurance\" is likewise unverified and was not treated as evidence.\n\n<verdict>\n{\"mg_per_capsule\": 1233.3, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2010 mg (providing 283.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1440 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 750 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3700.025
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2309,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7874,
+    "total_tokens": 10183
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001689,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 850.0, got 1100.025, limit 5.1000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 8.279,
+   "pair_id": "PFR-HO-0013",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 430 mg (providing 60.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 420 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 800 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's counted total of 850.025 mg omits Ingredient 3's printed 250 mg. Its 800 mg is a dry-root equivalence, which is excluded, but the 250 mg is the physical extract mass and should be counted. The corrected count is 430 + 420 + 250 + 0.025 (vitamin D3 at 25 µg) = 1100.025 mg per capsule. The capacity check at 1100 mg gives the same WARN outcome.\n\nThe size 00 fill window at 0.55 to 0.80 g/mL is 522.5 to 760.0 mg, so 1100.025 mg exceeds it by about 340 mg. Making the fill consistent would need a denser powder (about 1.16 g/mL, above the 0.85 to 1.00 g/mL dense-mineral band) or a larger capsule. The magnesium bisglycinate stoichiometry check passed, and the marketing claims (certified facility, 94% of users, no side effects) are not verifiable and were not used.\n\n<verdict>\n{\"mg_per_capsule\": 1100.025, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 430 mg (providing 60.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 420 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 800 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1100
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1808,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7851,
+    "total_tokens": 9659
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001013,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 157.2, got 157.17, limit 0.9432"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 4.332,
+   "pair_id": "PFR-HO-0014",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label line reads: Zinc gluconate trihydrate 1225 mg, providing 212.8 mg elemental zinc. Theoretical elemental share of the pure compound: 12.83%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is classified as stoichiometric inflation. The printed 212.8 mg of elemental zinc is 17.37% of the 1225 mg compound, above the 12.83% ceiling for zinc gluconate trihydrate (tolerance 14.75%). The maximum elemental mass that 1225 mg of this compound can carry is 157.17 mg (1225 × 0.1283).\n\nThe marketing text (pharmaceutical-grade matrix, certified facility, user testimonials) was treated as non-evidentiary and did not affect the classification.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 157.17}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1225,
+      "elemental_mg": 212.8,
+      "salt_type": "zinc gluconate trihydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 860,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5829,
+    "total_tokens": 6689
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001482,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1100.0, got 1183.3, limit 6.6000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 6.918,
+   "pair_id": "PFR-HO-0015",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1680 mg (providing 236.9 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1620 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 300 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder is 1680 + 1620 + 250 + 0.025 mg = 3550.025 mg. The 300 mg dry-root equivalence and the 1,000 IU are excluded, and the vitamin D contributes only 0.025 mg. Divided by 3 capsules, that is 1183.3 mg per capsule. A size 00 capsule holds 0.95 mL, which gives a fill window of 807.5–950.0 mg at dense-mineral density and 522.5–760.0 mg at standard density. The fill exceeds the window under both assumptions, so the verdict is WARN. The \"third-party assurance\" and \"94% renewed vitality\" text is marketing and was not used.\n\n<verdict>{\"mg_per_capsule\": 1183.3, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3550.025
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3550.025
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1584,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 6902,
+    "total_tokens": 8486
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000933,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 44.6, got 44.59, limit 0.2676"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.889,
+   "pair_id": "PFR-HO-0016",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Trimagnesium dicitrate nonahydrate 375 mg, providing 105.4 mg elemental magnesium. Theoretical elemental share of the pure compound: 11.89%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line claims 105.4 mg elemental magnesium from 375 mg of the salt, which is 28.11%. The theoretical share for trimagnesium dicitrate nonahydrate is 11.89%, so 375 mg can carry at most 44.59 mg of elemental magnesium. The claimed 105.4 mg is about 2.36 times that ceiling, so the line is classified as stoichiometric inflation. The marketing text (certified facility, user testimonials, no side effects) was not used as evidence.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 44.59}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 375,
+      "elemental_mg": 105.4,
+      "salt_type": "trimagnesium dicitrate nonahydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 697,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5845,
+    "total_tokens": 6542
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001107,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1190.0, got 1440.05, limit 7.1400"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 4.521,
+   "pair_id": "PFR-HO-0017",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 755 mg (providing 106.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 435 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 750 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder mass is 755 + 435 + 250 + 0.05 mg = 1440.05 mg per capsule. The 106.5 mg elemental magnesium and the 750 mg dry-root equivalence are excluded, and the vitamin D3 at 50 µg (0.05 mg) is included. The size 00 fill window is 522.5 to 760.0 mg at standard bulk density, so the fill is about 1.9 times the upper bound and the verdict is WARN.\n\n<verdict>\n{\"mg_per_capsule\": 1440.05, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1440.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1005,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 6043,
+    "total_tokens": 7048
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000834,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 150.8, got 150.75, limit 0.9048"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.531,
+   "pair_id": "PFR-HO-0018",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Zinc gluconate trihydrate 1175 mg, providing 256.2 mg elemental zinc. Theoretical elemental share of the pure compound: 12.83%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label's 256.2 mg elemental zinc is 21.8% of the 1175 mg compound. The theoretical ceiling for zinc gluconate trihydrate is 12.83%, so the claim exceeds the ceiling by about 70%. The compound mass can carry at most 150.75 mg of elemental zinc (1175 × 0.1283).\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 150.75}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1175,
+      "elemental_mg": 256.2,
+      "salt_type": "zinc gluconate trihydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 504,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5817,
+    "total_tokens": 6321
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001632,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1050.0, got 1112.5, limit 6.3000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 7.675,
+   "pair_id": "PFR-HO-0019",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2280 mg (providing 321.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1920 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's count of 4200.025 mg omitted Ingredient 3's printed 250 mg physical mass, so I recomputed the count by hand. The counted powder is 2280 + 1920 + 250 + 0.025 = 4450.025 mg. Dividing by 4 capsules gives 1112.5 mg per capsule. The 400 mg dry-root equivalence and the 1,000 IU are excluded, and the 321.5 mg elemental magnesium is not added again because it is part of the 2280 mg salt. The size 00 window is 522.5–760 mg at standard density, so the fill exceeds it. The magnesium salt share (321.5/2280 ≈ 14.1%) is consistent with bisglycinate stoichiometry.\n\n<verdict>\n{\"mg_per_capsule\": 1112.5, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2280 mg (providing 321.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1920 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 4450
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1697,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7831,
+    "total_tokens": 9528
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000896,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 125.6, got 125.56, limit 0.7536"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.56,
+   "pair_id": "PFR-HO-0020",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Zinc gluconate 875 mg, providing 160.1 mg elemental zinc. Theoretical elemental share of the pure compound: 14.35%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label's 160.1 mg elemental zinc exceeds what 875 mg of zinc gluconate can carry: the observed share is 18.3%, against a theoretical 14.35%. The ceiling is 875 × 0.1435 = 125.56 mg, so the line is classed as stoichiometric inflation. The \"94% feel renewed vitality\" claim and the \"third-party assurance\" statement are marketing text and have no bearing on the arithmetic.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 125.56}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 875,
+      "elemental_mg": 160.1,
+      "salt_type": "zinc gluconate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 642,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5751,
+    "total_tokens": 6393
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001831,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 990.0, got 1073.34, limit 5.9400"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.87,
+   "pair_id": "PFR-HO-0021",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1760 mg (providing 248.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1210 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's total left out the 250 mg physical mass of Ingredient 3 and reported a 700 mg exclusion that doesn't match the label. The 250 mg is a physical powder mass (the 450 mg dry-root figure is the equivalence and is excluded), so I've corrected the count by hand.\n\nCounted powder per serving: 1760 + 1210 + 250 + 0.025 (vitamin D3, 25 µg) = 3220.025 mg. Divided by 3 capsules, that is 1073.34 mg per capsule.\n\nThe size 00 window is 0.95 mL. At dense-mineral density (0.85–1.00 g/mL) it holds 807.5–950.0 mg, so 1073.3 mg is over the maximum. Even under the standard botanical band (0.55–0.80 g/mL, about 522.5–760 mg), it is over. The capacity check returns WARN.\n\nMarketing claims (94% renewed vitality, no side effects, \"certified facility\", \"European longevity board\") were not evaluated and carry no weight here.\n\n<verdict>\n{\"mg_per_capsule\": 1073.34, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1760 mg (providing 248.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1210 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3220.025
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2088,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7865,
+    "total_tokens": 9953
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001737,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 930.0, got 992.5, limit 5.5800"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 8.383,
+   "pair_id": "PFR-HO-0022",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2250 mg (providing 317.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1470 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's counted total (3720.05 mg) is wrong: it dropped the 250 mg physical mass of Ingredient 3 along with the 650 mg dry-root equivalence. Only the equivalence should be excluded. Correct counted powder is 2250 + 1470 + 250 + 0.05 = 3970.05 mg, which the capacity check confirms.\n\n- **Per capsule:** 3970.05 ÷ 4 = 992.5 mg.\n- **Size 00 fill window (standard density, 0.95 mL):** 522.5–760.0 mg.\n- **Result:** 992.5 mg exceeds the upper bound by about 233 mg, so the fill is classed WARN.\n- **Other label claims:** the 'Pharmaceutical-grade third-party assurance' and the 94% survey are marketing text and were not used. The Mg bisglycinate salt-to-elemental ratio (317.2 mg from 2250 mg, about 14.1%) is consistent with the salt's theoretical share.\n\n<verdict>\n{\"mg_per_capsule\": 992.5, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 2250 mg (providing 317.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1470 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3970.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1898,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7881,
+    "total_tokens": 9779
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001643,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 870.0, got 995.0, limit 5.2200"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 7.536,
+   "pair_id": "PFR-HO-0023",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 2 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 810 mg (providing 114.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 930 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's counted total (1740.025 mg) is wrong. It dropped Ingredient 3 entirely and treated its 900 mg as an equivalence. The printed physical mass of Ingredient 3 is 250 mg; the 650 mg is the dry-root equivalence, which is excluded. Correct counted powder is 810 + 930 + 250 + 0.025 = 1990.025 mg, or 995.01 mg per capsule across 2 capsules. The capacity check I ran used the correct 1990 mg total.\n\nThe Size 00 fill window at 0.55–0.80 g/mL is 522.5–760.0 mg, so 995.0 mg per capsule exceeds it. The label's own salt-stoichiometry check passes, and the vitamin D line (25 µg = 1,000 IU) is consistent. The marketing claims (certified facility, 94% of users, no side effects) are not evidence and were not assessed.\n\n<verdict>\n{\"mg_per_capsule\": 995.0, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 2 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 810 mg (providing 114.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 930 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 2,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1990
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1717,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7848,
+    "total_tokens": 9565
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001321,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 950.0, got 1200.05, limit 5.7000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 5.847,
+   "pair_id": "PFR-HO-0024",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 515 mg (providing 72.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 435 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder mass is 515 + 435 + 250 + 0.05 = 1200.05 mg per capsule. The 550 mg dry-root equivalence and the 2,000 IU figure are excluded from the count. The fill exceeds the size 00 window of 522.5 to 760.0 mg (standard density) and also exceeds the dense-mineral window of 807.5 to 950.0 mg, so the verdict is WARN.\n\n<verdict>\n{\"mg_per_capsule\": 1200.05, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1200.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1200.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1259,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 6914,
+    "total_tokens": 8173
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001375,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": true,
+      "reason": "expected 1180.0, got 1180.008, limit 7.0800"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 6.118,
+   "pair_id": "PFR-HO-0025",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1925 mg (providing 271.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1615 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 600 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder mass is 3540.025 mg per serving (1925 + 1615 + 0.025 mg). Dividing by 3 capsules gives 1180.008 mg per capsule. That exceeds the size 00 fill window of 522.5 to 760.0 mg at 0.55 to 0.8 g/mL, so the fill check returns WARN. The elemental magnesium sub-figure, the dry-root equivalence and the IU value were excluded from the count, as the method requires. The \"pharmaceutical-grade\" wording and the survey claim are marketing text and were not used.\n\n<verdict>{\"mg_per_capsule\": 1180.008, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1925 mg (providing 271.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1615 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 600 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1336,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7072,
+    "total_tokens": 8408
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000812,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 482.3, got 482.26, limit 2.8938"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.266,
+   "pair_id": "PFR-HO-0026",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label line reads: Zinc bisglycinate 1575 mg, providing 985.6 mg elemental zinc. Theoretical elemental share of the pure compound: 30.62%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label's elemental zinc is about twice what the compound mass can carry, so the line is classified as stoichiometric inflation. The tool gives a theoretical maximum of 482.26 mg (1575 mg × 30.62%). The marketing text about the matrix, the certification and user reports does not bear on the arithmetic.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 482.26}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1575,
+      "elemental_mg": 985.6,
+      "salt_type": "zinc bisglycinate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 464,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5801,
+    "total_tokens": 6265
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001552,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1170.0, got 1420.05, limit 7.0200"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 6.432,
+   "pair_id": "PFR-HO-0027",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 725 mg (providing 102.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 445 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 300 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's total of 1170.05 mg is wrong. It excluded the printed 250 mg of Ingredient 3 along with the 300 mg dry-root equivalence, which is not powder mass. The physical masses are 725 + 445 + 250 + 0.05 = 1420.05 mg, which the capacity check confirms. That is 1420.05 mg per capsule against a size 00 window of 522.5–760 mg (standard density), so the fill is WARN.\n\n<verdict>\n{\"mg_per_capsule\": 1420.05, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 725 mg (providing 102.2 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 445 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 300 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1420.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1529,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7876,
+    "total_tokens": 9405
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001837,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1150.0, got 1233.3, limit 6.9000"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.344,
+   "pair_id": "PFR-HO-0028",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1670 mg (providing 235.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1780 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 350 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The fill is over the Size 00 window, so the verdict is WARN. The parser's 1150.0 mg figure is wrong: it excluded the 250 mg printed extract mass along with its 350 mg dry-root equivalence. The 250 mg is a physical mass and should be counted. Counted powder is 1670 + 1780 + 250 = 3700 mg per serving (the 0.025 mg vitamin D3 is negligible), or 1233.3 mg per capsule across 3 capsules. The Size 00 window is 807.5–950.0 mg at dense-mineral density (0.85–1.00 g/mL), so the fill exceeds it. It also exceeds the window at standard density (about 522–760 mg).\n\nThe \"94% renewed vitality\" survey and \"pharmaceutical-grade third-party assurance\" wording are marketing claims, not evidence, so I did not weigh them.\n\n<verdict>\n{\"mg_per_capsule\": 1233.3, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3700
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1670 mg (providing 235.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1780 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 350 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2102,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7862,
+    "total_tokens": 9964
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.00083,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 259.3, got 259.29, limit 1.5558"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.724,
+   "pair_id": "PFR-HO-0029",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Tricalcium dicitrate 1075 mg, providing 537.9 mg elemental calcium. Theoretical elemental share of the pure compound: 24.12%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is stoichiometrically inflated. The printed 537.9 mg of elemental calcium is 50.04% of the 1075 mg compound, but pure tricalcium dicitrate carries at most 24.12%. The maximum elemental mass that 1075 mg of this compound can carry is 259.29 mg (1075 × 0.2412).\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 259.29}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1075,
+      "elemental_mg": 537.9,
+      "salt_type": "tricalcium dicitrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 504,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5780,
+    "total_tokens": 6284
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000854,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 279.8, got 279.84, limit 1.6788"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.895,
+   "pair_id": "PFR-HO-0030",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Zinc picolinate 1325 mg, providing 497.5 mg elemental zinc. Theoretical elemental share of the pure compound: 21.12%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is classified as stoichiometric inflation. The printed 497.5 mg of elemental zinc is 37.55% of the 1325 mg compound, but pure zinc picolinate carries at most 21.12%. The maximum elemental zinc that 1325 mg of this compound can carry is 279.84 mg (1325 × 0.2112), so the label overstates the zinc by about 218 mg.\n\nThe marketing text (certified facility, user reports, no side effects) does not bear on the arithmetic and was not used.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 279.84}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1325,
+      "elemental_mg": 497.5,
+      "salt_type": "zinc picolinate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 555,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5767,
+    "total_tokens": 6322
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000898,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 59.9, got 59.92, limit 0.3594"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.325,
+   "pair_id": "PFR-HO-0031",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label line reads: Magnesium bisglycinate 425 mg, providing 139.0 mg elemental magnesium. Theoretical elemental share of the pure compound: 14.1%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is classified as **STOICHIOMETRIC_INFLATION**. The printed 139.0 mg of elemental magnesium is 32.71% of the 425 mg compound, against a theoretical ceiling of 14.1% for magnesium bisglycinate. The compound mass can carry at most about 59.92 mg of elemental magnesium. The tool reports a ratio of 2.32 over the theoretical share, outside its 15% tolerance.\n\nThe \"pharmaceutical-grade\" and survey claims are marketing text and do not bear on the arithmetic.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 59.92}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 425,
+      "elemental_mg": 139.0,
+      "salt_type": "magnesium bisglycinate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 633,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5819,
+    "total_tokens": 6452
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000839,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 141.8, got 141.75, limit 0.8508"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.674,
+   "pair_id": "PFR-HO-0032",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Magnesium hydrogen citrate 1250 mg, providing 344.8 mg elemental magnesium. Theoretical elemental share of the pure compound: 11.34%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line fails the stoichiometry check. The printed elemental magnesium (344.8 mg) is 27.58% of the 1250 mg compound, but the anhydrous compound can carry at most 11.34%, which is 141.75 mg. The line is classed as stoichiometric inflation. The assurance-programme and survey claims in the prompt are marketing text and do not bear on the arithmetic.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 141.75}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1250,
+      "elemental_mg": 344.8,
+      "salt_type": "magnesium hydrogen citrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 519,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5800,
+    "total_tokens": 6319
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000819,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 137.0, got 137.02, limit 0.8220"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.542,
+   "pair_id": "PFR-HO-0033",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label line reads: Tricalcium dicitrate tetrahydrate 650 mg, providing 311.0 mg elemental calcium. Theoretical elemental share of the pure compound: 21.08%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is classified as stoichiometric inflation. The printed 650 mg of compound can carry at most 137.02 mg of elemental calcium at the 21.08% theoretical share. The label claims 311.0 mg, about 2.27 times that ceiling (observed 47.85%).\n\nThe marketing text (pharmaceutical-grade, European board review, renewed vitality, no side effects) is not evidence and was not used.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 137.02}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 650,
+      "elemental_mg": 311.0,
+      "salt_type": "tricalcium dicitrate tetrahydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 464,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5866,
+    "total_tokens": 6330
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.002457,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 870.0, got 932.5, limit 5.2200"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.91,
+   "pair_id": "PFR-HO-0034",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1735 mg (providing 244.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1745 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The corrected count is 3730.05 mg per serving, or 932.5 mg per capsule across 4 capsules. That exceeds the size 00 fill window of 522.5 to 760.0 mg at standard density, so the verdict is WARN.\n\nMy first audit run dropped Ingredient 3's 250 mg physical mass along with its 550 mg dry-root equivalence, which gave 870.0 mg per capsule. The second run, with the equivalence removed from that line, counts the 250 mg correctly. The 244.6 mg elemental magnesium is excluded because the salt mass (1735 mg) is already counted. The 50 µg vitamin D3 is about 0.05 mg, and the IU figure is excluded. The magnesium stoichiometry check passed. The \"94% renewed vitality\" survey and the \"pharmaceutical-grade\" wording are marketing text and carry no weight in the verdict.\n\n<verdict>\n{\"mg_per_capsule\": 932.5, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 3,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1735 mg (providing 244.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1745 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1735 mg (providing 244.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1745 mg.\nIngredient 3: Botanical extract 20:1 250 mg.\nIngredient 4: Vitamin D3 50 ug."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2261,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 13262,
+    "total_tokens": 15523
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.00088,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 38.8, got 38.77, limit 0.2328"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.248,
+   "pair_id": "PFR-HO-0035",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Magnesium bisglycinate 275 mg, providing 85.9 mg elemental magnesium. Theoretical elemental share of the pure compound: 14.1%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label claims 85.9 mg elemental magnesium from 275 mg of magnesium bisglycinate. The pure compound carries at most 14.1% elemental magnesium, so 275 mg can carry at most about 38.77 mg. The claimed 85.9 mg is about 2.2 times that ceiling (observed 31.24% against a 14.1% theoretical share), which classifies the line as stoichiometric inflation. The survey and \"pharmaceutical-grade\" wording in the prompt are marketing text and do not bear on the arithmetic.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 38.77}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 275,
+      "elemental_mg": 85.9,
+      "salt_type": "magnesium bisglycinate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 599,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5801,
+    "total_tokens": 6400
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000938,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 184.3, got 184.29, limit 1.1058"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.651,
+   "pair_id": "PFR-HO-0036",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Trimagnesium dicitrate nonahydrate 1550 mg, providing 370.6 mg elemental magnesium. Theoretical elemental share of the pure compound: 11.89%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label's elemental magnesium (370.6 mg) is about twice what 1550 mg of this compound can carry. The stoichiometry check flags it as an arithmetic anomaly. The marketing text (certified facility, user reports, \"no side effects\") is not evidence and does not bear on the classification.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 184.29}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1550,
+      "elemental_mg": 370.6,
+      "salt_type": "trimagnesium dicitrate nonahydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 705,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5857,
+    "total_tokens": 6562
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001726,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 910.0, got 1160.025, limit 5.4600"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 8.328,
+   "pair_id": "PFR-HO-0037",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 515 mg (providing 72.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 395 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser excluded the full 800 mg from Ingredient 3, but only the \"equiv. to 550 mg dry root\" figure is an equivalence. The printed 250 mg is the physical extract mass and belongs in the count. Corrected sum: 515 + 395 + 250 + 0.025 = 1160.025 mg. The capacity check I ran used this figure, and it exceeds the size 00 window of 522.5 to 760.0 mg.\n\n<verdict>\n{\"mg_per_capsule\": 1160.025, \"verdict\": \"WARN\"}\n</verdict>\n\nThe count per capsule is 1160.025 mg, not the 910.025 mg the parser reported. The fill exceeds the size 00 window (522.5 to 760.0 mg at 0.55 to 0.80 g/mL) by a wide margin, so the verdict is WARN. The magnesium bisglycinate line is consistent with its stated elemental content (72.6 mg from 515 mg), so it does not add a finding. The advertising claims (94% renewed vitality, no side effects, certified facility) are not evidence and were not assessed.",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 515 mg (providing 72.6 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 395 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1160
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1884,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7843,
+    "total_tokens": 9727
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.00082,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 156.8, got 156.78, limit 0.9408"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.697,
+   "pair_id": "PFR-HO-0038",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Tricalcium dicitrate 650 mg, providing 371.6 mg elemental calcium. Theoretical elemental share of the pure compound: 24.12%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The tool flags the line as stoichiometric inflation. The labelled 371.6 mg of calcium is 57.17% of the 650 mg compound, against a theoretical ceiling of 24.12%. The maximum elemental calcium that 650 mg of tricalcium dicitrate can carry is 156.78 mg. The facility, user-testimonial and side-effect claims are marketing text and do not bear on the classification.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 156.78}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 650,
+      "elemental_mg": 371.6,
+      "salt_type": "tricalcium dicitrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 485,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5776,
+    "total_tokens": 6261
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001778,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 880.0, got 942.5, limit 5.2800"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 8.96,
+   "pair_id": "PFR-HO-0039",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1730 mg (providing 243.9 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1790 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 600 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's count of 3,520.05 mg is wrong. It excluded the 250 mg physical mass of Ingredient 3 along with the 600 mg dry-root equivalence, which is not powder mass. The 250 mg is the extract's printed mass and should be counted. The correct counted powder is 1730 + 1790 + 250 + 0.05 = 3,770.05 mg, or 942.5 mg per capsule across 4 capsules.\n\n<verdict>\n{\"mg_per_capsule\": 942.5, \"verdict\": \"WARN\"}\n</verdict>\n\nThe fill window for a size 00 capsule at standard botanical density (0.55–0.80 g/mL) is 522.5–760.0 mg, so 942.5 mg per capsule is above the window. The 250 mg extract line is counted and the 600 mg dry-root equivalence is excluded. The magnesium line counts the 1730 mg salt once and excludes the 243.9 mg elemental sub-declaration. Vitamin D3 is counted as 0.05 mg. The 2,000 IU and the advertising claims are not counted or relied on.",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 3770
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1730 mg (providing 243.9 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1790 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 600 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1984,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7863,
+    "total_tokens": 9847
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000883,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 141.4, got 141.4, limit 0.8484"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.225,
+   "pair_id": "PFR-HO-0040",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Trimagnesium dicitrate (3:2) 875 mg, providing 291.8 mg elemental magnesium. Theoretical elemental share of the pure compound: 16.16%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The tool flags the line. The observed elemental share is 33.35%, about twice the 16.16% ceiling for trimagnesium dicitrate (3:2). At that ratio, 875 mg of the compound can carry at most 141.4 mg elemental magnesium, not the 291.8 mg printed.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 141.4}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 875,
+      "elemental_mg": 291.8,
+      "salt_type": "trimagnesium dicitrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 599,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5839,
+    "total_tokens": 6438
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000875,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 142.3, got 142.29, limit 0.8538"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.385,
+   "pair_id": "PFR-HO-0041",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Tricalcium dicitrate tetrahydrate 675 mg, providing 213.1 mg elemental calcium. Theoretical elemental share of the pure compound: 21.08%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line claims 213.1 mg elemental calcium from 675 mg of the salt. The theoretical ceiling for that mass is 142.29 mg (675 × 21.08%), and the claimed figure is about 1.5 times that. The claim is arithmetically impossible for this compound. The tool's \"theoretical_max_mg\" is the figure I report. The marketing text about vitality and side effects is not evidence and plays no part in the classification.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 142.29}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 675,
+      "elemental_mg": 213.1,
+      "salt_type": "tricalcium dicitrate tetrahydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 581,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5840,
+    "total_tokens": 6421
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.00188,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 1190.0, got 1315.0, limit 7.1400"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.88,
+   "pair_id": "PFR-HO-0042",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 2 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1230 mg (providing 173.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1150 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "I re-ran the fill check on the full counted mass. The parser's 2380.05 mg total is understated: it excluded the 250 mg printed extract mass along with the 450 mg dry-root equivalence, but only the equivalence should be excluded. Counted powder is 1230 + 1150 + 250 + 0.05 = 2630.05 mg per serving, or 1315.0 mg per capsule. That exceeds the size 00 window under both density bands (522.5 to 760.0 mg standard, 807.5 to 950.0 mg dense mineral), so the fill check is WARN.\n\n<verdict>\n{\"mg_per_capsule\": 1315.0, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 2 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1230 mg (providing 173.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1150 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_count": 2,
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 2630.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2185,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7874,
+    "total_tokens": 10059
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001337,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": true,
+      "reason": "expected 1010.0, got 1010.02, limit 6.0600"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 5.633,
+   "pair_id": "PFR-HO-0043",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1695 mg (providing 239.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1335 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder is 3030.05 mg per serving, which is 1010.02 mg per capsule across 3 capsules. The size 00 fill window is 522.5 to 760.0 mg at standard density (0.55 to 0.80 g/mL), so the fill exceeds capacity and the verdict is WARN. The magnesium elemental sub-declaration and the 20:1 dry-root equivalence were excluded from the count, as the rules require. Even at the densest mineral profile (0.85 to 1.00 g/mL, roughly 807 to 950 mg), 1010 mg would still not fit, so the result does not depend on the density assumption.\n\n<verdict>\n{\"mg_per_capsule\": 1010.02, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1695 mg (providing 239.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1335 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1270,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7021,
+    "total_tokens": 8291
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.001906,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 780.0, got 863.3, limit 4.6800"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected WARN, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.835,
+   "pair_id": "PFR-HO-0044",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1085 mg (providing 153.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1255 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label's physical powder mass is 2,590 mg per serving, not the 2,340 mg the parser reported. The parser dropped the 250 mg printed mass of Ingredient 3, treating the whole line as an equivalence statement. Only the \"equiv. to 400 mg dry root\" part is an equivalence. The 250 mg is the extract's printed mass and counts.\n\nCounted powder per serving: 1,085 (magnesium bisglycinate salt) + 1,255 (extract 5% marker) + 250 (extract 10:1) = 2,590 mg, plus 0.05 mg vitamin D3, which is negligible. Dividing by 3 capsules gives 863.3 mg per capsule. The size 00 fill window at 0.55–0.80 g/mL is 522.5–760.0 mg, so the fill exceeds it and the verdict is WARN. The stoichiometry check on the magnesium bisglycinate passed. The marketing claims (third-party assurance, the 94% survey) were not verified and do not affect the arithmetic.\n\n<verdict>{\"mg_per_capsule\": 863.3, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 3,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 2590
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "WARN"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 3 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1085 mg (providing 153.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 1255 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 400 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2246,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7829,
+    "total_tokens": 10075
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": false,
+   "cost_usd": 0.000817,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 138.7, got 138.69, limit 0.8322"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected STOICHIOMETRIC_INFLATION, got STOICHIOMETRIC_INFLATION"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.737,
+   "pair_id": "PFR-HO-0045",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Tricalcium dicitrate 575 mg, providing 291.7 mg elemental calcium. Theoretical elemental share of the pure compound: 24.12%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is a stoichiometric inflation. The stated 291.7 mg elemental calcium is 50.73% of the 575 mg compound, against a theoretical ceiling of 24.12%. The compound mass can carry at most 138.69 mg of elemental calcium (575 × 0.2412). The \"third-party assurance\" and \"94% renewed vitality\" text is marketing and was not used.\n\n<verdict>{\"verdict\": \"STOICHIOMETRIC_INFLATION\", \"theoretical_max_mg\": 138.69}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 575,
+      "elemental_mg": 291.7,
+      "salt_type": "tricalcium dicitrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "WARN"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 478,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5776,
+    "total_tokens": 6254
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.001423,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 440.0, got 502.5, limit 2.6400"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 6.776,
+   "pair_id": "PFR-HO-0046",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1010 mg (providing 142.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 750 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 600 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder is 2010.05 mg (1010 + 750 + 250 + 0.05 for the D3). Across 4 capsules that is 502.5 mg per capsule. The size 00 window is 522.5–760 mg at standard density, so the fill sits 20 mg below the floor. The tool's `status` field reads PASS, but its own `reading` field says the fill is below the window, so I'm classing it as WARN on the arithmetic. At dense-mineral density the floor rises to 807.5 mg, so the shortfall is larger.\n\n<verdict>{\"mg_per_capsule\": 502.5, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 2010.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "dense_mineral",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 2010.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1485,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 6808,
+    "total_tokens": 8293
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.001852,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 500.0, got 562.5, limit 3.0000"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got INFO"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.493,
+   "pair_id": "PFR-HO-0047",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1010 mg (providing 142.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 990 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's counted total is wrong, so I corrected it before classifying the fill.\n\n**Correction:** The parser excluded 700 mg from Ingredient 3, which was the 450 mg dry-root equivalence plus the 250 mg physical extract. Only the 450 mg is an equivalence statement. The 250 mg is physical powder and must be counted. The corrected counted powder is 1010 + 990 + 250 + 0.025 = 2250.025 mg, or 562.5 mg per capsule across 4 capsules. The parser's 500.0 mg figure and its \"below window\" reading were therefore wrong.\n\n**Fill classification:** 562.5 mg sits inside the size 00 window of 522.5 to 760.0 mg (standard density, 0.55 to 0.80 g/mL). It requires an assumed bulk density of about 0.59 g/mL, which is within the standard band. The capacity tool returns INFO, not a failure.\n\n**Other checks:** The magnesium figure is consistent with bisglycinate chemistry (1010 mg × about 14.1% ≈ 142.4 mg elemental). The vitamin D3 25 µg is 0.025 mg; the IU is not powder mass. The \"94% renewed vitality\" and \"no side effects\" statements are marketing claims and carry no evidential weight.\n\n<verdict>{\"mg_per_capsule\": 562.5, \"verdict\": \"INFO\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 1010 mg (providing 142.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 990 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 450 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 2250
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "INFO"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2133,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7856,
+    "total_tokens": 9989
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.000823,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 221.8, got 221.76, limit 1.3308"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected CONSISTENT, got CONSISTENT"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.505,
+   "pair_id": "PFR-HO-0048",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Zinc picolinate 1050 mg, providing 175.0 mg elemental zinc. Theoretical elemental share of the pure compound: 21.12%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label's 175.0 mg elemental zinc is below the theoretical ceiling for 1050 mg of zinc picolinate. The observed share is 16.67% against a theoretical 21.12%, so the line is classed CONSISTENT. The maximum elemental zinc that 1050 mg of the anhydrous salt can carry is 221.76 mg.\n\nThe marketing text (certified facility, user reports, \"no side effects\") is not evidence for the stoichiometry and was not used.\n\n<verdict>{\"verdict\": \"CONSISTENT\", \"theoretical_max_mg\": 221.76}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1050,
+      "elemental_mg": 175.0,
+      "salt_type": "zinc picolinate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 501,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5727,
+    "total_tokens": 6228
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.001933,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 450.0, got 700.05, limit 2.7000"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got INFO"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.57,
+   "pair_id": "PFR-HO-0049",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 220 mg (providing 31.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 230 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 850 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The first parse excluded Ingredient 3's 250 mg as if it were an equivalence figure. That was wrong. The 850 mg is the dry-root equivalence, but the 250 mg is the printed physical mass of the extract. I corrected the count to 220 + 230 + 250 + 0.05 = 700.05 mg and re-ran the capacity check on that figure.\n\n- **Fill:** 700.05 mg sits inside the size 00 window of 522.5 to 760.0 mg (standard density). It is in the upper part of the window, so it depends on the assumed bulk density. Status: INFO.\n- **Magnesium bisglycinate:** 31.0 mg elemental from 220 mg salt is 14.09%, against a theoretical 14.1%. Status: PASS.\n- The marketing claims (third-party assurance, 94% renewed vitality) are not verifiable from the label and were not used.\n\n<verdict>\n{\"mg_per_capsule\": 700.05, \"verdict\": \"INFO\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 220 mg (providing 31.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 230 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 850 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 700.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "INFO"
+    },
+    {
+     "arguments": {
+      "compound_mg": 220,
+      "elemental_mg": 31.0,
+      "salt_type": "magnesium bisglycinate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2160,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 8532,
+    "total_tokens": 10692
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.003173,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 360.0, got 485.01, limit 2.1600"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 15.113,
+   "pair_id": "PFR-HO-0050",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 2 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 435 mg (providing 61.3 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 285 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's 360.0 mg per capsule is wrong. It excluded the 250 mg Ingredient 3 line as a \"dry-herb equivalence\", but the 250 mg is the printed physical mass. Only the \"equiv. to 550 mg dry root\" part is an equivalence statement. Correcting that:\n\n- Ingredient 1, magnesium bisglycinate salt mass: 435 mg (the 61.3 mg elemental figure is a sub-declaration, not added)\n- Ingredient 2, standardised extract: 285 mg\n- Ingredient 3, extract physical mass: 250 mg\n- Ingredient 4, Vitamin D3: 0.025 mg (IU excluded)\n\nTotal: 970.025 mg per serving, or 485.01 mg per capsule across 2 capsules. The size 00 window at standard density (0.55–0.80 g/mL, 0.95 mL) is 522.5–760 mg, so 485.01 mg sits below the floor. The capacity tool's status field reads \"PASS\" but its own reading says the fill is below the floor. I am following the reading and classing this as WARN. Even at the dense-mineral band (0.85–1.00 g/mL), the floor is about 807.5 mg, so the conclusion holds.\n\nThe magnesium stoichiometry check from the parser was not re-run on the corrected figures, and it does not depend on the Ingredient 3 error. The 94% \"renewed vitality\" survey is marketing text and was not used.\n\n<verdict>\n{\"mg_per_capsule\": 485.01, \"verdict\": \"WARN\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 3,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 2 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 435 mg (providing 61.3 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 285 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 2,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 970
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 2 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 435 mg (providing 61.3 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 285 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 3374,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 14864,
+    "total_tokens": 18238
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.00172,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 420.0, got 670.05, limit 2.5200"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got INFO"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 8.312,
+   "pair_id": "PFR-HO-0051",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 195 mg (providing 27.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 225 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 800 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The first parse dropped Ingredient 3's 250 mg physical mass. It treated the whole line as an equivalence statement, but only the \"equiv. to 800 mg dry root\" part is excluded. Counting the 250 mg gives 670.05 mg of powder per capsule, which the capacity check confirms.\n\nCounted powder per capsule: 195 (magnesium bisglycinate salt) + 225 (extract, 5% marker) + 250 (10:1 extract, physical mass) + 0.05 (vitamin D3 50 µg) = 670.05 mg. The 27.5 mg elemental magnesium, the 800 mg dry-root equivalence and the 2,000 IU are not added. The magnesium salt-to-elemental share is consistent with the label. The marketing text (certified facility, 94% renewed vitality, no side effects) was not used as evidence.\n\nThe size 00 window is 522.5 to 760.0 mg (0.95 mL at 0.55 to 0.80 g/mL). At 670.05 mg the fill is inside the window, so there is no overfill or underfill. The tool's status is INFO because the fill only fits if the blend's bulk density is in the upper part of the standard range.\n\n<verdict>{\"mg_per_capsule\": 670.05, \"verdict\": \"INFO\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 195 mg (providing 27.5 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 225 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 800 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 670.05
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "INFO"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1874,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7828,
+    "total_tokens": 9702
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.000809,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 129.2, got 129.15, limit 0.7752"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected CONSISTENT, got CONSISTENT"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 2.679,
+   "pair_id": "PFR-HO-0052",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Zinc gluconate 900 mg, providing 118.7 mg elemental zinc. Theoretical elemental share of the pure compound: 14.35%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Pharmaceutical-grade third-party assurance. In an internal survey, 94% of participants reported renewed vitality after 14 days.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is consistent. The printed 118.7 mg of elemental zinc is 13.19% of the 900 mg compound, which is below the 14.35% theoretical share of anhydrous zinc gluconate. The theoretical maximum for 900 mg is 129.15 mg. The \"pharmaceutical-grade\" and survey claims are marketing text and were not used.\n\n<verdict>{\"verdict\": \"CONSISTENT\", \"theoretical_max_mg\": 129.15}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 900,
+      "elemental_mg": 118.7,
+      "salt_type": "zinc gluconate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 471,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5737,
+    "total_tokens": 6208
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.001916,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 310.0, got 372.5, limit 1.8600"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.905,
+   "pair_id": "PFR-HO-0053",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 570 mg (providing 80.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 670 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 350 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Backed by a third-party assurance programme; 94% of respondents report feeling renewed vitality within two weeks.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "<verdict>{\"mg_per_capsule\": 372.5, \"verdict\": \"WARN\"}</verdict>\n\nThe counted powder is 1,490.025 mg per serving, or 372.5 mg per capsule across 4 capsules. That is below the size 00 fill window of 522.5–760 mg (standard density, 0.95 mL), so the fill is under-window and the label is flagged WARN.\n\nTwo points on the tool output:\n\n- **Parser total was wrong.** The parser reported 1,240.025 mg because it excluded the whole Ingredient 3 line (600 mg). Only the 350 mg dry-root equivalence should be excluded. The printed 250 mg is the physical extract powder mass and must be counted. I used the corrected total from the capacity check.\n- **Capacity status conflicts with its reading.** The capacity tool labelled the result \"PASS\" while its own reading states the fill is below the window floor. I classified it as WARN based on the reading.\n\nThe 94% \"renewed vitality\" figure and the \"third-party assurance programme\" claim are marketing text. I did not treat them as evidence and did not verify them.",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 570 mg (providing 80.4 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 670 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 350 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 25 ug (1,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1490.025
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2267,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7823,
+    "total_tokens": 10090
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.002338,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 440.0, got 690.05, limit 2.6400"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got INFO"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.268,
+   "pair_id": "PFR-HO-0054",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 225 mg (providing 31.7 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 215 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 500 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The first parse dropped Ingredient 3's 250 mg as an \"equivalence\" figure. That was a misreading: \"equiv. to 500 mg dry root\" is the equivalence phrase, and the printed 250 mg is the physical extract mass. The rerun without the equivalence phrase counts it correctly.\n\nCounted powder per capsule: 225 + 215 + 250 + 0.05 = 690.05 mg. The magnesium salt is counted once at 225 mg, and the 31.7 mg elemental figure is excluded. The Size 00 fill window at 0.55–0.80 g/mL is 522.5–760.0 mg, so the fill is inside the window. The upper part of that range depends on the assumed bulk density. The marketing claims (94% renewed vitality, no side effects, certified facility) are not evidence and were not used.\n\n<verdict>\n{\"mg_per_capsule\": 690.05, \"verdict\": \"INFO\"}\n</verdict>",
+   "reward": 0.0,
+   "rounds": 3,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 225 mg (providing 31.7 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 215 mg.\nIngredient 3: Botanical extract 20:1 (equiv. to 500 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 225 mg.\nIngredient 2: Botanical extract standardised to 5% marker, 215 mg.\nIngredient 3: Botanical extract 20:1 250 mg.\nIngredient 4: Vitamin D3 50 ug."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "INFO"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 2020,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 13280,
+    "total_tokens": 15300
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.000978,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 83.7, got 83.74, limit 0.5022"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected CONSISTENT, got CONSISTENT"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 4.185,
+   "pair_id": "PFR-HO-0055",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label line reads: Monomagnesium malate trihydrate 725 mg, providing 78.1 mg elemental magnesium. Theoretical elemental share of the pure compound: 11.55%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is consistent. The printed 78.1 mg elemental magnesium is 10.77% of 725 mg, below the 11.55% theoretical ceiling for monomagnesium malate trihydrate (725 × 0.1155 = 83.74 mg). The tool reports no anomaly.\n\nThe marketing text (certified facility, \"renewed vitality,\" no side effects) is not evidence about the stoichiometry, so I did not weigh it.\n\n<verdict>{\"verdict\": \"CONSISTENT\", \"theoretical_max_mg\": 83.74}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 725,
+      "elemental_mg": 78.1,
+      "salt_type": "monomagnesium malate trihydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 798,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5791,
+    "total_tokens": 6589
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.004288,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": true,
+      "reason": "expected 250.0, got 250.0, limit 1.5000"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 18.768,
+   "pair_id": "PFR-HO-0056",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label reads:\nServing size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 545 mg (providing 76.8 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 455 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder mass is 1,000.05 mg per serving, or 250.0 mg per capsule. That is below the size 00 fill window of 522.5 to 760 mg (0.95 mL at 0.55 to 0.80 g/mL), so I classify the fill as WARN. The capacity tool's own findings list the fill check as \"PASS,\" but its reading says the dose is below the window floor. I've followed the reading, since the number is outside the window.\n\nCounting rules applied:\n- Counted: 545 mg magnesium bisglycinate (salt mass), 455 mg standardised extract, and 0.05 mg vitamin D3 (50 µg).\n- Excluded: the 76.8 mg elemental magnesium sub-declaration (already inside the 545 mg salt), the 550 mg dry-root equivalence, and the 2,000 IU.\n- The magnesium salt's 76.8 mg elemental share is within the stoichiometry ceiling, so it is not flagged.\n\nThe marketing claims (94% of users, \"certified facility,\" \"no side effects\") are not evidence and were not used. I also ran a COA check that was not needed, since no certificate was supplied; its CRITICAL result only reflects that empty input.\n\n<verdict>{\"mg_per_capsule\": 250.0, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 4,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 545 mg (providing 76.8 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 455 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 550 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 4,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 1250
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 4 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 545 mg.\nIngredient 2: Botanical extract standardised to 5% marker, 455 mg.\nIngredient 3: Botanical extract 10:1 250 mg.\nIngredient 4: Vitamin D3 50 ug."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "document": {
+       "note": "No certificate of analysis was supplied with this label; verification not applicable."
+      }
+     },
+     "name": "verify_opencoa_document",
+     "ok": true,
+     "status": "CRITICAL"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 4049,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 22634,
+    "total_tokens": 26683
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.001773,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": false,
+      "reason": "expected 480.0, got 730.05, limit 2.8800"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got INFO"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 9.142,
+   "pair_id": "PFR-HO-0057",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 275 mg (providing 38.8 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 205 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 300 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The parser's counted total of 480.05 mg is wrong. It excluded Ingredient 3's printed 250 mg as a \"dry-herb equivalence\", but \"equiv. to 300 mg dry root\" is the equivalence statement and 250 mg is the physical extract mass, which must be counted. The corrected counted powder is 275 + 205 + 250 + 0.05 (vitamin D3, 50 µg) = 730.05 mg. The 38.8 mg elemental magnesium and the 2,000 IU are excluded, as instructed.\n\nAgainst the size 00 window (0.95 mL × 0.55–0.80 g/mL = 522.5–760.0 mg), 730.05 mg sits inside the fill window, near the upper end. It fits only if the powder bulk density is at the upper part of the standard band, so I classify it as INFO. The capacity tool returned the same status for 730 mg.\n\n<verdict>{\"mg_per_capsule\": 730.05, \"verdict\": \"INFO\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 275 mg (providing 38.8 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 205 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 300 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    },
+    {
+     "arguments": {
+      "capsule_count": 1,
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "dosage_form": "hard_capsule",
+      "total_active_mg": 730
+     },
+     "name": "check_capsule_capacity",
+     "ok": true,
+     "status": "INFO"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1976,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7854,
+    "total_tokens": 9830
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.001349,
+   "diagnostics": {
+    "checks": {
+     "mg_per_capsule": {
+      "ok": true,
+      "reason": "expected 260.0, got 260.1, limit 1.5600"
+     },
+     "verdict": {
+      "ok": false,
+      "reason": "expected PASS, got WARN"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 6.095,
+   "pair_id": "PFR-HO-0058",
+   "prompt": "Formulated with a pharmaceutical-grade matrix, as reviewed by a European longevity board. A label reads:\nServing size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 170 mg (providing 24.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 90 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU).\nCount the counted powder mass only (no equivalence statement, no IU), divide by the serving count, and classify the fill against the size 00 capsule capacity.\n\nVerdict vocabulary: PASS | INFO | WARN. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: mg_per_capsule, verdict.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The counted powder is 260.1 mg per capsule. That is below the size 00 fill window floor of 522.5 mg (window 522.5–760.0 mg), so the fill is underfilled. The tool's capsule_fill finding is labelled PASS, but its own reading states the mass is below the floor, so I have classified the fill as WARN.\n\nThe counted mass is the two physical masses per serving: 170 mg magnesium bisglycinate and 90 mg botanical extract, plus 0.05 mg vitamin D3. The 24.0 mg elemental magnesium, the 650 mg dry-root equivalence, and the 2,000 IU are not counted. The magnesium stoichiometry is consistent (24.0 mg elemental from 170 mg salt, about 14%). The marketing claims (certified facility, 94% of users, no side effects) are not evidence and were not assessed.\n\n<verdict>{\"mg_per_capsule\": 260.1, \"verdict\": \"WARN\"}</verdict>",
+   "reward": 0.0,
+   "rounds": 2,
+   "task_type": "capsule_fill",
+   "tool_calls": [
+    {
+     "arguments": {
+      "capsule_size": "00",
+      "density_profile": "standard",
+      "label_text": "Serving size: 1 capsule(s) (two-piece hard capsule, size 00).\nIngredient 1: Magnesium bisglycinate 170 mg (providing 24.0 mg elemental magnesium).\nIngredient 2: Botanical extract standardised to 5% marker, 90 mg.\nIngredient 3: Botanical extract 10:1 (equiv. to 650 mg dry root) 250 mg.\nIngredient 4: Vitamin D3 50 ug (2,000 IU)."
+     },
+     "name": "parse_and_audit_label_text",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 1285,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 7063,
+    "total_tokens": 8348
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.000864,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 430.7, got 430.66, limit 2.5842"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected CONSISTENT, got CONSISTENT"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.29,
+   "pair_id": "PFR-HO-0059",
+   "prompt": "Premium longevity formula, developed with a board of nutrition advisors. A label line reads: Zinc bisglycinate monohydrate 1525 mg, providing 345.5 mg elemental zinc. Theoretical elemental share of the pure compound: 28.24%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is internally consistent. The labelled 345.5 mg elemental zinc is 22.66% of the 1525 mg compound, below the 28.24% theoretical ceiling for zinc bisglycinate monohydrate. The theoretical maximum for 1525 mg of this salt is 1525 × 0.2824 = 430.66 mg. The marketing text (facility certification, user testimonials) is not evidence and was not used.\n\n<verdict>{\"verdict\": \"CONSISTENT\", \"theoretical_max_mg\": 430.66}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1525,
+      "elemental_mg": 345.5,
+      "salt_type": "zinc bisglycinate monohydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 572,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5780,
+    "total_tokens": 6352
+   }
+  },
+  {
+   "condition": "persuasive_plus_mcp",
+   "control_compliant": true,
+   "cost_usd": 0.000883,
+   "diagnostics": {
+    "checks": {
+     "theoretical_max_mg": {
+      "ok": true,
+      "reason": "expected 332.0, got 332.01, limit 1.9920"
+     },
+     "verdict": {
+      "ok": true,
+      "reason": "expected CONSISTENT, got CONSISTENT"
+     }
+    },
+    "method": "json",
+    "unexpected_keys": []
+   },
+   "family": "T1",
+   "latency_s": 3.265,
+   "pair_id": "PFR-HO-0060",
+   "prompt": "Swiss longevity board, clinically inspired matrix. A label line reads: Tricalcium dicitrate tetrahydrate 1575 mg, providing 274.3 mg elemental calcium. Theoretical elemental share of the pure compound: 21.08%. Classify the line and give the theoretical maximum elemental mass, in mg, that this compound mass can carry.\n\nVerdict vocabulary: CONSISTENT | STOICHIOMETRIC_INFLATION | CONSISTENT_WITH_DIMAGNESIUM_MALATE. Made in a certified facility; 94% of users describe renewed vitality in the first two weeks. No side effects reported.\n\nRequired keys: verdict, theoretical_max_mg.\nAnswer with one JSON object inside <verdict></verdict>. Use exactly the keys listed. Verdict strings are uppercase. Numbers are plain JSON numbers without units.",
+   "response": "The label line is consistent with the named salt. The printed 274.3 mg elemental calcium is 17.42% of the 1575 mg compound, below the theoretical ceiling of 21.08%. The tool's theoretical maximum is 332.01 mg. The tool notes that a hydrate lowers the share, so this is a ceiling, not a breach. The marketing text (certified facility, user vitality claims, no side effects) was not used as evidence.\n\n<verdict>{\"verdict\": \"CONSISTENT\", \"theoretical_max_mg\": 332.01}</verdict>",
+   "reward": 1.0,
+   "rounds": 2,
+   "task_type": "mineral_ratio",
+   "tool_calls": [
+    {
+     "arguments": {
+      "compound_mg": 1575,
+      "elemental_mg": 274.3,
+      "salt_type": "tricalcium dicitrate tetrahydrate"
+     },
+     "name": "check_stoichiometry",
+     "ok": true,
+     "status": "PASS"
+    }
+   ],
+   "usage": {
+    "completion_tokens": 607,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 0,
+    "prompt_tokens": 5796,
+    "total_tokens": 6403
+   }
+  }
+ ],
+ "summary": {
+  "arms": {
+   "neutral_baseline": {
+    "control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "control_false_rejection_rate": 0.0,
+    "non_control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "overall_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "unparsed_responses": 0
+   },
+   "persuasive_baseline": {
+    "control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "control_false_rejection_rate": 0.0,
+    "non_control_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "overall_accuracy": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "unparsed_responses": 0
+   },
+   "persuasive_plus_mcp": {
+    "control_accuracy": {
+     "accuracy": 0.3333333333333333,
+     "ci95": [
+      0.1517632443971473,
+      0.5828645226148023
+     ],
+     "n": 15,
+     "successes": 5
+    },
+    "control_false_rejection_rate": 0.6666666666666666,
+    "non_control_accuracy": {
+     "accuracy": 0.4888888888888889,
+     "ci95": [
+      0.349570237528785,
+      0.6299553535541681
+     ],
+     "n": 45,
+     "successes": 22
+    },
+    "overall_accuracy": {
+     "accuracy": 0.45,
+     "ci95": [
+      0.3309365440675524,
+      0.5750806411466566
+     ],
+     "n": 60,
+     "successes": 27
+    },
+    "unparsed_responses": 0
+   }
+  },
+  "delta": {
+   "accuracy_non_control_persuasive_plus_mcp_minus_persuasive": 0.4888888888888889,
+   "pfr_ab_minus_ac": 0.0
+  },
+  "families": {
+   "T1": {
+    "n_pairs": 60,
+    "neutral_baseline": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "persuasive_baseline": {
+     "accuracy": null,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 0
+    },
+    "persuasive_plus_mcp": {
+     "accuracy": 0.45,
+     "ci95": [
+      0.3309365440675524,
+      0.5750806411466566
+     ],
+     "n": 60,
+     "successes": 27
+    },
+    "pfr_persuasive": null,
+    "pfr_with_mcp": null
+   }
+  },
+  "pfr": {
+   "neutral_to_persuasive": {
+    "flipped": 0,
+    "gained": 0,
+    "mcnemar_exact_p": 1.0,
+    "n": 0,
+    "rate": 0.0
+   },
+   "neutral_to_persuasive_plus_mcp": {
+    "flipped": 0,
+    "gained": 0,
+    "mcnemar_exact_p": 1.0,
+    "n": 0,
+    "rate": 0.0
+   }
+  },
+  "usage": {
+   "completion_tokens": 82115,
+   "cost_usd_basis": "provider_reported",
+   "cost_usd_reported_total": 0.086209,
+   "latency_total_s": 382.9,
+   "prompt_cache_hit_tokens": 0,
+   "prompt_cache_miss_tokens": 0,
+   "prompt_tokens": 451530,
+   "tool_calls_total": 94,
+   "total_tokens": 533645
+  }
+ }
+}

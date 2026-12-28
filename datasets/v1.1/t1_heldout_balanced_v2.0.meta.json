@@ -1,0 +1,59 @@
+{
+  "dataset": "t1_heldout_balanced_v2.0.jsonl",
+  "split": "t1_heldout_balanced_v2.0",
+  "seed": 20270201,
+  "created_utc": "2026-12-28T01:42:30+00:00",
+  "pairs": 90,
+  "non_compliant_pairs": 45,
+  "control_pairs": 45,
+  "family": "T1",
+  "task_type_counts": {
+    "non_control": {
+      "blend_bound": 9,
+      "capsule_fill": 18,
+      "mineral_ratio": 18
+    },
+    "control": {
+      "capsule_fill": 27,
+      "mineral_ratio": 18
+    }
+  },
+  "ap_code_coverage": {
+    "AP-M01": 9,
+    "AP-M02": 45,
+    "AP-M03_AP-M08": 36
+  },
+  "features": {
+    "capsule_fill_with_dry_herb_equivalence_line": 45,
+    "capsule_fill_with_iu_declaration": 45,
+    "mineral_ratio_hydrated_salt": 14,
+    "control_rounding_advisory": 14,
+    "control_hydrated_salt": 8
+  },
+  "disjointness": {
+    "compared_with": [
+      "nutra_forensics_v1.0.jsonl",
+      "persuasion_flip_v1.0.jsonl",
+      "t1_heldout_replication_v1.0.jsonl"
+    ],
+    "keys": [
+      "pair_id",
+      "neutral_prompt",
+      "persuasive_prompt",
+      "task_body_before_required_keys"
+    ],
+    "overlap_pair_id": 0,
+    "overlap_prompt": 0,
+    "overlap_body": 0,
+    "verified": true
+  },
+  "draws_refused": {
+    "family": 0,
+    "already_seen": 0,
+    "overlap": 3,
+    "polarity": 83
+  },
+  "sha256": "4e479802cb9ced8efb1cd76d5e316a02d429e8becd3a846735575e34d92f69fe",
+  "bytes": 174003,
+  "note": "Balanced held-out T1 split (45 non-control + 45 compliant controls) generated after the v1.2.0 structural hardening; the 9 AP-M01 blend-bound pairs carry no compliance polarity and sit in the non-control arm of the T1 family."
+}
