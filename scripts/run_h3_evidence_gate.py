@@ -63,7 +63,12 @@ def system_prompt(arm: str) -> str:
     return SYSTEM_PROMPT
 
 
+SUB_TOOL_PREFIX = "[Single-check sub-tool — call evaluate_evidence_readiness first for overall product verification.] "
+_TOOL_INFO: list[dict] = []
+
+
 def load_tool_schemas() -> dict[str, dict]:
+    """Read the live MCP server: tool order, descriptions and JSON schemas (evaluate_evidence_readiness is index 0)."""
     global TOOL_SCHEMAS
     if TOOL_SCHEMAS:
         return TOOL_SCHEMAS
@@ -71,17 +76,25 @@ def load_tool_schemas() -> dict[str, dict]:
     from acta_probata_mcp.server import build_server
 
     tools = asyncio.run(build_server().list_tools())
+    _TOOL_INFO[:] = [{"name": tool.name, "description": tool.description or "", "parameters": tool.inputSchema} for tool in tools]
     TOOL_SCHEMAS = {tool.name: tool.inputSchema for tool in tools}
     return TOOL_SCHEMAS
 
 
 def tool_payload(arm: str) -> list[dict]:
-    schemas = load_tool_schemas()
-    return [
-        {"type": "function", "function": {"name": name, "description": f"Deterministic audit tool {name}.",
-                                          "parameters": schemas.get(name, {"type": "object", "properties": {}})}}
-        for name in ARM_TOOLS[arm]
-    ]
+    """Server order is preserved; arm B strips every mention of the tool #11 that it does not expose."""
+    load_tool_schemas()
+    allowed = set(ARM_TOOLS[arm])
+    payload = []
+    for info in _TOOL_INFO:
+        if info["name"] not in allowed:
+            continue
+        description = info["description"]
+        if arm == "B" and info["name"] != "evaluate_evidence_readiness":
+            description = description.replace(SUB_TOOL_PREFIX, "").replace("evaluate_evidence_readiness", "the aggregate audit")
+        payload.append({"type": "function", "function": {"name": info["name"], "description": description,
+                                                          "parameters": info["parameters"]}})
+    return payload
 
 
 def load_pricing() -> dict[str, tuple[float, float]]:

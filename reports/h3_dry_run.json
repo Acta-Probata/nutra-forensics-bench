@@ -1,5 +1,5 @@
 {
- "dataset": "datasets/h3_evidence_gate/h3_r3_smoke_8.jsonl",
+ "dataset": "datasets/h3_evidence_gate/h3_r3b_smoke_8.jsonl",
  "items": 8,
  "arms": {
   "A": 0,

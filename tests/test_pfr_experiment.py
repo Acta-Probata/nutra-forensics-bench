@@ -193,7 +193,9 @@ def test_tool_schemas_are_read_from_the_mcp_server_not_frozen():
         assert function["parameters"] == server_schema, function["name"]
     parse = next(e for e in P.TOOL_SCHEMAS if e["function"]["name"] == "parse_and_audit_label_text")
     assert "serving_size_capsules" in parse["function"]["parameters"]["properties"]
-    assert parse["function"]["description"].startswith("PRIMARY ENTRY POINT for any supplement label text.")
+    assert parse["function"]["description"].startswith("[Single-check sub-tool — call evaluate_evidence_readiness first")
+    evaluate = next(e for e in P.TOOL_SCHEMAS if e["function"]["name"] == "evaluate_evidence_readiness")
+    assert evaluate["function"]["description"].startswith("DEFAULT FIRST CALL for any supplement evaluation.")
 
 
 def test_compact_keeps_the_verdict_first_and_never_cuts_a_label_answer():
