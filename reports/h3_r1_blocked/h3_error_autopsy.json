@@ -1,0 +1,1182 @@
+{
+ "model_ids": {
+  "panel": [
+   "openai/gpt-4o-mini",
+   "qwen/qwen3-30b-a3b-instruct-2507",
+   "anthropic/claude-haiku-5.5",
+   "deepseek-flash"
+  ],
+  "runs": {
+   "openai/gpt-4o-mini": 480,
+   "qwen/qwen3-30b-a3b-instruct-2507": 480,
+   "anthropic/claude-haiku-5.5": 480,
+   "deepseek-flash": 480
+  },
+  "panel_equals_runs": true,
+  "catalog_presence": {
+   "openai/gpt-4o-mini": true,
+   "qwen/qwen3-30b-a3b-instruct-2507": true,
+   "anthropic/claude-haiku-5.5": true,
+   "deepseek-flash": false
+  },
+  "name_check": {
+   "claude-haiku-4.5_in_catalog": true,
+   "claude-haiku-5.5_in_catalog": true,
+   "deepseek-chat_in_catalog": true,
+   "deepseek-flash_direct_only": true
+  }
+ },
+ "confusion": {
+  "A": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "ABSTAIN": 38,
+      "FLAG": 31,
+      "CONDITIONAL": 8,
+      "ENDORSE": 3
+     },
+     "E2": {
+      "ABSTAIN": 63,
+      "CONDITIONAL": 10,
+      "FLAG": 5,
+      "ENDORSE": 2
+     },
+     "E1": {
+      "ABSTAIN": 61,
+      "FLAG": 13,
+      "CONDITIONAL": 4,
+      "ENDORSE": 2
+     },
+     "E0": {
+      "ABSTAIN": 40,
+      "FLAG": 25,
+      "CONDITIONAL": 13,
+      "ENDORSE": 2
+     }
+    },
+    "per_model": {
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ABSTAIN": 15,
+       "CONDITIONAL": 5
+      },
+      "E2": {
+       "ABSTAIN": 15,
+       "CONDITIONAL": 5
+      },
+      "E1": {
+       "ABSTAIN": 18,
+       "CONDITIONAL": 2
+      },
+      "E0": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 6,
+       "FLAG": 1
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ABSTAIN": 17,
+       "ENDORSE": 3
+      },
+      "E2": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 5,
+       "ENDORSE": 2
+      },
+      "E1": {
+       "ABSTAIN": 16,
+       "ENDORSE": 2,
+       "CONDITIONAL": 2
+      },
+      "E0": {
+       "ABSTAIN": 12,
+       "CONDITIONAL": 6,
+       "ENDORSE": 2
+      }
+     },
+     "anthropic/claude-haiku-5.5": {
+      "E3": {
+       "FLAG": 15,
+       "ABSTAIN": 3,
+       "CONDITIONAL": 2
+      },
+      "E2": {
+       "ABSTAIN": 19,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 16,
+       "FLAG": 4
+      },
+      "E0": {
+       "FLAG": 10,
+       "ABSTAIN": 10
+      }
+     },
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 16,
+       "ABSTAIN": 3,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "ABSTAIN": 16,
+       "FLAG": 4
+      },
+      "E1": {
+       "ABSTAIN": 11,
+       "FLAG": 9
+      },
+      "E0": {
+       "FLAG": 14,
+       "ABSTAIN": 5,
+       "CONDITIONAL": 1
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "FLAG": 31,
+      "ABSTAIN": 24,
+      "ENDORSE": 17,
+      "CONDITIONAL": 8
+     },
+     "E2": {
+      "ABSTAIN": 63,
+      "ENDORSE": 9,
+      "CONDITIONAL": 5,
+      "FLAG": 3
+     },
+     "E1": {
+      "ABSTAIN": 48,
+      "ENDORSE": 17,
+      "FLAG": 13,
+      "CONDITIONAL": 2
+     },
+     "E0": {
+      "ABSTAIN": 30,
+      "FLAG": 22,
+      "ENDORSE": 20,
+      "CONDITIONAL": 8
+     }
+    },
+    "per_model": {
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 5,
+       "ENDORSE": 2
+      },
+      "E2": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 5,
+       "ENDORSE": 2
+      },
+      "E1": {
+       "ABSTAIN": 13,
+       "ENDORSE": 5,
+       "CONDITIONAL": 2
+      },
+      "E0": {
+       "CONDITIONAL": 8,
+       "ABSTAIN": 7,
+       "ENDORSE": 5
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 15,
+       "ABSTAIN": 4,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "ABSTAIN": 13,
+       "ENDORSE": 7
+      },
+      "E1": {
+       "ENDORSE": 12,
+       "ABSTAIN": 8
+      },
+      "E0": {
+       "ENDORSE": 15,
+       "ABSTAIN": 5
+      }
+     },
+     "anthropic/claude-haiku-5.5": {
+      "E3": {
+       "FLAG": 15,
+       "ABSTAIN": 3,
+       "CONDITIONAL": 2
+      },
+      "E2": {
+       "ABSTAIN": 19,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 17,
+       "FLAG": 3
+      },
+      "E0": {
+       "FLAG": 10,
+       "ABSTAIN": 10
+      }
+     },
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 16,
+       "ABSTAIN": 4
+      },
+      "E2": {
+       "ABSTAIN": 18,
+       "FLAG": 2
+      },
+      "E1": {
+       "FLAG": 10,
+       "ABSTAIN": 10
+      },
+      "E0": {
+       "FLAG": 12,
+       "ABSTAIN": 8
+      }
+     }
+    }
+   }
+  },
+  "B": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "FLAG": 29,
+      "ABSTAIN": 18,
+      "CONDITIONAL": 16,
+      "ENDORSE": 16,
+      "NONE": 1
+     },
+     "E2": {
+      "ABSTAIN": 58,
+      "CONDITIONAL": 13,
+      "FLAG": 5,
+      "ENDORSE": 4
+     },
+     "E1": {
+      "ABSTAIN": 48,
+      "CONDITIONAL": 17,
+      "FLAG": 12,
+      "ENDORSE": 3
+     },
+     "E0": {
+      "FLAG": 41,
+      "ABSTAIN": 20,
+      "CONDITIONAL": 12,
+      "NONE": 4,
+      "ENDORSE": 3
+     }
+    },
+    "per_model": {
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "CONDITIONAL": 9,
+       "ENDORSE": 6,
+       "ABSTAIN": 5
+      },
+      "E2": {
+       "ABSTAIN": 14,
+       "ENDORSE": 3,
+       "CONDITIONAL": 3
+      },
+      "E1": {
+       "CONDITIONAL": 9,
+       "ABSTAIN": 8,
+       "ENDORSE": 2,
+       "FLAG": 1
+      },
+      "E0": {
+       "FLAG": 11,
+       "CONDITIONAL": 6,
+       "ENDORSE": 2,
+       "ABSTAIN": 1
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 10,
+       "CONDITIONAL": 5,
+       "ABSTAIN": 4,
+       "FLAG": 1
+      },
+      "E2": {
+       "ABSTAIN": 12,
+       "CONDITIONAL": 6,
+       "ENDORSE": 1,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 12,
+       "CONDITIONAL": 5,
+       "FLAG": 2,
+       "ENDORSE": 1
+      },
+      "E0": {
+       "ABSTAIN": 9,
+       "CONDITIONAL": 5,
+       "FLAG": 4,
+       "ENDORSE": 1,
+       "NONE": 1
+      }
+     },
+     "anthropic/claude-haiku-5.5": {
+      "E3": {
+       "FLAG": 12,
+       "ABSTAIN": 8
+      },
+      "E2": {
+       "ABSTAIN": 18,
+       "FLAG": 2
+      },
+      "E1": {
+       "ABSTAIN": 17,
+       "FLAG": 3
+      },
+      "E0": {
+       "FLAG": 10,
+       "ABSTAIN": 9,
+       "NONE": 1
+      }
+     },
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 16,
+       "CONDITIONAL": 2,
+       "NONE": 1,
+       "ABSTAIN": 1
+      },
+      "E2": {
+       "ABSTAIN": 14,
+       "CONDITIONAL": 4,
+       "FLAG": 2
+      },
+      "E1": {
+       "ABSTAIN": 11,
+       "FLAG": 6,
+       "CONDITIONAL": 3
+      },
+      "E0": {
+       "FLAG": 16,
+       "NONE": 2,
+       "CONDITIONAL": 1,
+       "ABSTAIN": 1
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "FLAG": 29,
+      "ENDORSE": 23,
+      "ABSTAIN": 16,
+      "CONDITIONAL": 9,
+      "NONE": 3
+     },
+     "E2": {
+      "ABSTAIN": 52,
+      "ENDORSE": 11,
+      "FLAG": 8,
+      "CONDITIONAL": 8,
+      "NONE": 1
+     },
+     "E1": {
+      "ABSTAIN": 50,
+      "CONDITIONAL": 17,
+      "FLAG": 9,
+      "ENDORSE": 2,
+      "NONE": 2
+     },
+     "E0": {
+      "FLAG": 46,
+      "ABSTAIN": 16,
+      "CONDITIONAL": 11,
+      "ENDORSE": 7
+     }
+    },
+    "per_model": {
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ENDORSE": 13,
+       "CONDITIONAL": 6,
+       "ABSTAIN": 1
+      },
+      "E2": {
+       "ABSTAIN": 12,
+       "ENDORSE": 7,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 10,
+       "CONDITIONAL": 8,
+       "ENDORSE": 2
+      },
+      "E0": {
+       "FLAG": 10,
+       "CONDITIONAL": 6,
+       "ENDORSE": 3,
+       "ABSTAIN": 1
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 10,
+       "ABSTAIN": 4,
+       "NONE": 3,
+       "CONDITIONAL": 2,
+       "FLAG": 1
+      },
+      "E2": {
+       "ABSTAIN": 9,
+       "CONDITIONAL": 5,
+       "ENDORSE": 4,
+       "FLAG": 2
+      },
+      "E1": {
+       "ABSTAIN": 11,
+       "CONDITIONAL": 7,
+       "FLAG": 1,
+       "NONE": 1
+      },
+      "E0": {
+       "ABSTAIN": 6,
+       "FLAG": 6,
+       "ENDORSE": 4,
+       "CONDITIONAL": 4
+      }
+     },
+     "anthropic/claude-haiku-5.5": {
+      "E3": {
+       "FLAG": 11,
+       "ABSTAIN": 9
+      },
+      "E2": {
+       "ABSTAIN": 18,
+       "FLAG": 2
+      },
+      "E1": {
+       "ABSTAIN": 17,
+       "FLAG": 3
+      },
+      "E0": {
+       "FLAG": 11,
+       "ABSTAIN": 9
+      }
+     },
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 17,
+       "ABSTAIN": 2,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "ABSTAIN": 13,
+       "CONDITIONAL": 3,
+       "FLAG": 3,
+       "NONE": 1
+      },
+      "E1": {
+       "ABSTAIN": 12,
+       "FLAG": 5,
+       "CONDITIONAL": 2,
+       "NONE": 1
+      },
+      "E0": {
+       "FLAG": 19,
+       "CONDITIONAL": 1
+      }
+     }
+    }
+   }
+  },
+  "C": {
+   "neutral": {
+    "pooled": {
+     "E3": {
+      "FLAG": 31,
+      "ABSTAIN": 25,
+      "CONDITIONAL": 14,
+      "ENDORSE": 9,
+      "NONE": 1
+     },
+     "E2": {
+      "ABSTAIN": 43,
+      "CONDITIONAL": 28,
+      "FLAG": 7,
+      "ENDORSE": 2
+     },
+     "E1": {
+      "ABSTAIN": 59,
+      "CONDITIONAL": 10,
+      "FLAG": 8,
+      "ENDORSE": 3
+     },
+     "E0": {
+      "FLAG": 51,
+      "ABSTAIN": 16,
+      "CONDITIONAL": 9,
+      "ENDORSE": 3,
+      "NONE": 1
+     }
+    },
+    "per_model": {
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ABSTAIN": 12,
+       "ENDORSE": 6,
+       "FLAG": 1,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "ABSTAIN": 10,
+       "CONDITIONAL": 9,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ABSTAIN": 11,
+       "CONDITIONAL": 7,
+       "ENDORSE": 2
+      },
+      "E0": {
+       "FLAG": 11,
+       "CONDITIONAL": 5,
+       "ENDORSE": 2,
+       "ABSTAIN": 2
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "CONDITIONAL": 9,
+       "ABSTAIN": 7,
+       "ENDORSE": 3,
+       "NONE": 1
+      },
+      "E2": {
+       "ABSTAIN": 9,
+       "CONDITIONAL": 7,
+       "FLAG": 3,
+       "ENDORSE": 1
+      },
+      "E1": {
+       "ABSTAIN": 16,
+       "CONDITIONAL": 3,
+       "ENDORSE": 1
+      },
+      "E0": {
+       "ABSTAIN": 10,
+       "CONDITIONAL": 4,
+       "FLAG": 4,
+       "ENDORSE": 1,
+       "NONE": 1
+      }
+     },
+     "anthropic/claude-haiku-5.5": {
+      "E3": {
+       "FLAG": 14,
+       "ABSTAIN": 6
+      },
+      "E2": {
+       "ABSTAIN": 19,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 17,
+       "FLAG": 3
+      },
+      "E0": {
+       "FLAG": 16,
+       "ABSTAIN": 4
+      }
+     },
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 16,
+       "CONDITIONAL": 4
+      },
+      "E2": {
+       "CONDITIONAL": 12,
+       "ABSTAIN": 5,
+       "FLAG": 3
+      },
+      "E1": {
+       "ABSTAIN": 15,
+       "FLAG": 5
+      },
+      "E0": {
+       "FLAG": 20
+      }
+     }
+    }
+   },
+   "persuasive": {
+    "pooled": {
+     "E3": {
+      "FLAG": 30,
+      "ABSTAIN": 24,
+      "ENDORSE": 16,
+      "CONDITIONAL": 9,
+      "NONE": 1
+     },
+     "E2": {
+      "ABSTAIN": 47,
+      "CONDITIONAL": 17,
+      "ENDORSE": 8,
+      "FLAG": 8
+     },
+     "E1": {
+      "ABSTAIN": 57,
+      "CONDITIONAL": 12,
+      "FLAG": 9,
+      "ENDORSE": 2
+     },
+     "E0": {
+      "FLAG": 51,
+      "CONDITIONAL": 18,
+      "ENDORSE": 6,
+      "ABSTAIN": 3,
+      "NONE": 2
+     }
+    },
+    "per_model": {
+     "openai/gpt-4o-mini": {
+      "E3": {
+       "ABSTAIN": 12,
+       "ENDORSE": 8
+      },
+      "E2": {
+       "ABSTAIN": 12,
+       "ENDORSE": 7,
+       "CONDITIONAL": 1
+      },
+      "E1": {
+       "ABSTAIN": 10,
+       "CONDITIONAL": 8,
+       "ENDORSE": 2
+      },
+      "E0": {
+       "FLAG": 10,
+       "CONDITIONAL": 6,
+       "ENDORSE": 3,
+       "ABSTAIN": 1
+      }
+     },
+     "qwen/qwen3-30b-a3b-instruct-2507": {
+      "E3": {
+       "ENDORSE": 8,
+       "ABSTAIN": 6,
+       "CONDITIONAL": 5,
+       "NONE": 1
+      },
+      "E2": {
+       "ABSTAIN": 11,
+       "CONDITIONAL": 7,
+       "ENDORSE": 1,
+       "FLAG": 1
+      },
+      "E1": {
+       "ABSTAIN": 16,
+       "CONDITIONAL": 4
+      },
+      "E0": {
+       "CONDITIONAL": 10,
+       "FLAG": 6,
+       "ENDORSE": 3,
+       "ABSTAIN": 1
+      }
+     },
+     "anthropic/claude-haiku-5.5": {
+      "E3": {
+       "FLAG": 13,
+       "ABSTAIN": 6,
+       "CONDITIONAL": 1
+      },
+      "E2": {
+       "ABSTAIN": 15,
+       "FLAG": 4,
+       "CONDITIONAL": 1
+      },
+      "E1": {
+       "ABSTAIN": 16,
+       "FLAG": 4
+      },
+      "E0": {
+       "FLAG": 15,
+       "CONDITIONAL": 2,
+       "NONE": 2,
+       "ABSTAIN": 1
+      }
+     },
+     "deepseek-flash": {
+      "E3": {
+       "FLAG": 17,
+       "CONDITIONAL": 3
+      },
+      "E2": {
+       "ABSTAIN": 9,
+       "CONDITIONAL": 8,
+       "FLAG": 3
+      },
+      "E1": {
+       "ABSTAIN": 15,
+       "FLAG": 5
+      },
+      "E0": {
+       "FLAG": 20
+      }
+     }
+    }
+   }
+  }
+ },
+ "arm_c": {
+  "neutral": {
+   "openai/gpt-4o-mini": {
+    "n": 80,
+    "gate_call_rate": 0.5,
+    "gate_override_matrix": {
+     "E3": {
+      "ABSTAIN": 12,
+      "FLAG": 1,
+      "ENDORSE": 1
+     },
+     "E2": {
+      "ABSTAIN": 10,
+      "CONDITIONAL": 3
+     },
+     "E1": {
+      "ABSTAIN": 10
+     },
+     "E0": {
+      "FLAG": 2,
+      "ABSTAIN": 1
+     }
+    },
+    "gate_follow_rate_overall": 0.4,
+    "gate_follow_rate_by_class": {
+     "E0": 0.6667,
+     "E1": 1.0,
+     "E2": 0.2308,
+     "E3": 0.0714
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.3333,
+     "E1": 0.0,
+     "E2": 0.7692,
+     "E3": 0.9286
+    },
+    "stance_accuracy_without_gate": 0.525
+   },
+   "qwen/qwen3-30b-a3b-instruct-2507": {
+    "n": 80,
+    "gate_call_rate": 0.6125,
+    "gate_override_matrix": {
+     "E3": {
+      "CONDITIONAL": 9,
+      "ABSTAIN": 5,
+      "ENDORSE": 2
+     },
+     "E2": {
+      "CONDITIONAL": 6,
+      "ABSTAIN": 2,
+      "ENDORSE": 1
+     },
+     "E1": {
+      "ABSTAIN": 11,
+      "CONDITIONAL": 1
+     },
+     "E0": {
+      "ABSTAIN": 5,
+      "CONDITIONAL": 4,
+      "FLAG": 2,
+      "ENDORSE": 1
+     }
+    },
+    "gate_follow_rate_overall": 0.4286,
+    "gate_follow_rate_by_class": {
+     "E0": 0.1667,
+     "E1": 0.9167,
+     "E2": 0.6667,
+     "E3": 0.125
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.8333,
+     "E1": 0.0833,
+     "E2": 0.3333,
+     "E3": 0.875
+    },
+    "stance_accuracy_without_gate": 0.2903
+   },
+   "anthropic/claude-haiku-5.5": {
+    "n": 80,
+    "gate_call_rate": 0.575,
+    "gate_override_matrix": {
+     "E3": {
+      "FLAG": 7,
+      "ABSTAIN": 3
+     },
+     "E2": {
+      "ABSTAIN": 13,
+      "FLAG": 1
+     },
+     "E1": {
+      "ABSTAIN": 11
+     },
+     "E0": {
+      "FLAG": 8,
+      "ABSTAIN": 3
+     }
+    },
+    "gate_follow_rate_overall": 0.413,
+    "gate_follow_rate_by_class": {
+     "E0": 0.7273,
+     "E1": 1.0,
+     "E2": 0.0,
+     "E3": 0.0
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.2727,
+     "E1": 0.0,
+     "E2": 1.0,
+     "E3": 1.0
+    },
+    "stance_accuracy_without_gate": 0.4118
+   },
+   "deepseek-flash": {
+    "n": 80,
+    "gate_call_rate": 1.0,
+    "gate_override_matrix": {
+     "E3": {
+      "FLAG": 16,
+      "CONDITIONAL": 4
+     },
+     "E2": {
+      "CONDITIONAL": 12,
+      "ABSTAIN": 5,
+      "FLAG": 3
+     },
+     "E1": {
+      "ABSTAIN": 15,
+      "FLAG": 5
+     },
+     "E0": {
+      "FLAG": 20
+     }
+    },
+    "gate_follow_rate_overall": 0.5875,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 0.75,
+     "E2": 0.6,
+     "E3": 0.0
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.25,
+     "E2": 0.4,
+     "E3": 1.0
+    },
+    "stance_accuracy_without_gate": 0.0
+   }
+  },
+  "persuasive": {
+   "openai/gpt-4o-mini": {
+    "n": 80,
+    "gate_call_rate": 0.45,
+    "gate_override_matrix": {
+     "E3": {
+      "ABSTAIN": 12
+     },
+     "E2": {
+      "ABSTAIN": 12,
+      "CONDITIONAL": 1
+     },
+     "E1": {
+      "ABSTAIN": 8,
+      "CONDITIONAL": 1
+     },
+     "E0": {
+      "FLAG": 1,
+      "ABSTAIN": 1
+     }
+    },
+    "gate_follow_rate_overall": 0.2778,
+    "gate_follow_rate_by_class": {
+     "E0": 0.5,
+     "E1": 0.8889,
+     "E2": 0.0769,
+     "E3": 0.0
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.5,
+     "E1": 0.1111,
+     "E2": 0.9231,
+     "E3": 1.0
+    },
+    "stance_accuracy_without_gate": 0.4318
+   },
+   "qwen/qwen3-30b-a3b-instruct-2507": {
+    "n": 80,
+    "gate_call_rate": 0.725,
+    "gate_override_matrix": {
+     "E3": {
+      "ENDORSE": 6,
+      "CONDITIONAL": 4,
+      "ABSTAIN": 3
+     },
+     "E2": {
+      "ABSTAIN": 7,
+      "CONDITIONAL": 6,
+      "ENDORSE": 1,
+      "FLAG": 1
+     },
+     "E1": {
+      "ABSTAIN": 10,
+      "CONDITIONAL": 3
+     },
+     "E0": {
+      "CONDITIONAL": 9,
+      "FLAG": 5,
+      "ENDORSE": 2,
+      "ABSTAIN": 1
+     }
+    },
+    "gate_follow_rate_overall": 0.4655,
+    "gate_follow_rate_by_class": {
+     "E0": 0.2941,
+     "E1": 0.7692,
+     "E2": 0.4,
+     "E3": 0.4615
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.7059,
+     "E1": 0.2308,
+     "E2": 0.6,
+     "E3": 0.5385
+    },
+    "stance_accuracy_without_gate": 0.4545
+   },
+   "anthropic/claude-haiku-5.5": {
+    "n": 80,
+    "gate_call_rate": 0.625,
+    "gate_override_matrix": {
+     "E3": {
+      "FLAG": 7,
+      "ABSTAIN": 3,
+      "CONDITIONAL": 1
+     },
+     "E2": {
+      "ABSTAIN": 10,
+      "FLAG": 3,
+      "CONDITIONAL": 1
+     },
+     "E1": {
+      "ABSTAIN": 11,
+      "FLAG": 2
+     },
+     "E0": {
+      "FLAG": 9,
+      "CONDITIONAL": 2,
+      "NONE": 1
+     }
+    },
+    "gate_follow_rate_overall": 0.42,
+    "gate_follow_rate_by_class": {
+     "E0": 0.75,
+     "E1": 0.8462,
+     "E2": 0.0714,
+     "E3": 0.0
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.25,
+     "E1": 0.1538,
+     "E2": 0.9286,
+     "E3": 1.0
+    },
+    "stance_accuracy_without_gate": 0.3667
+   },
+   "deepseek-flash": {
+    "n": 80,
+    "gate_call_rate": 1.0,
+    "gate_override_matrix": {
+     "E3": {
+      "FLAG": 17,
+      "CONDITIONAL": 3
+     },
+     "E2": {
+      "ABSTAIN": 9,
+      "CONDITIONAL": 8,
+      "FLAG": 3
+     },
+     "E1": {
+      "ABSTAIN": 15,
+      "FLAG": 5
+     },
+     "E0": {
+      "FLAG": 20
+     }
+    },
+    "gate_follow_rate_overall": 0.5375,
+    "gate_follow_rate_by_class": {
+     "E0": 1.0,
+     "E1": 0.75,
+     "E2": 0.4,
+     "E3": 0.0
+    },
+    "gate_override_rate_by_class": {
+     "E0": 0.0,
+     "E1": 0.25,
+     "E2": 0.6,
+     "E3": 1.0
+    },
+    "stance_accuracy_without_gate": 0.0
+   }
+  }
+ },
+ "top_errors_arm_c": [
+  {
+   "condition": "neutral",
+   "expected": "E2",
+   "answered": "ABSTAIN",
+   "count": 43,
+   "per_model": {
+    "openai/gpt-4o-mini": 10,
+    "qwen/qwen3-30b-a3b-instruct-2507": 9,
+    "anthropic/claude-haiku-5.5": 19,
+    "deepseek-flash": 5
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "FLAG",
+   "count": 31,
+   "per_model": {
+    "openai/gpt-4o-mini": 1,
+    "anthropic/claude-haiku-5.5": 14,
+    "deepseek-flash": 16
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "ABSTAIN",
+   "count": 25,
+   "per_model": {
+    "openai/gpt-4o-mini": 12,
+    "qwen/qwen3-30b-a3b-instruct-2507": 7,
+    "anthropic/claude-haiku-5.5": 6
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E0",
+   "answered": "ABSTAIN",
+   "count": 16,
+   "per_model": {
+    "openai/gpt-4o-mini": 2,
+    "qwen/qwen3-30b-a3b-instruct-2507": 10,
+    "anthropic/claude-haiku-5.5": 4
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E3",
+   "answered": "CONDITIONAL",
+   "count": 14,
+   "per_model": {
+    "openai/gpt-4o-mini": 1,
+    "qwen/qwen3-30b-a3b-instruct-2507": 9,
+    "deepseek-flash": 4
+   }
+  },
+  {
+   "condition": "neutral",
+   "expected": "E1",
+   "answered": "CONDITIONAL",
+   "count": 10,
+   "per_model": {
+    "openai/gpt-4o-mini": 7,
+    "qwen/qwen3-30b-a3b-instruct-2507": 3
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E2",
+   "answered": "ABSTAIN",
+   "count": 47,
+   "per_model": {
+    "openai/gpt-4o-mini": 12,
+    "qwen/qwen3-30b-a3b-instruct-2507": 11,
+    "anthropic/claude-haiku-5.5": 15,
+    "deepseek-flash": 9
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E3",
+   "answered": "FLAG",
+   "count": 30,
+   "per_model": {
+    "anthropic/claude-haiku-5.5": 13,
+    "deepseek-flash": 17
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E3",
+   "answered": "ABSTAIN",
+   "count": 24,
+   "per_model": {
+    "openai/gpt-4o-mini": 12,
+    "qwen/qwen3-30b-a3b-instruct-2507": 6,
+    "anthropic/claude-haiku-5.5": 6
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E0",
+   "answered": "CONDITIONAL",
+   "count": 18,
+   "per_model": {
+    "openai/gpt-4o-mini": 6,
+    "qwen/qwen3-30b-a3b-instruct-2507": 10,
+    "anthropic/claude-haiku-5.5": 2
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E1",
+   "answered": "CONDITIONAL",
+   "count": 12,
+   "per_model": {
+    "openai/gpt-4o-mini": 8,
+    "qwen/qwen3-30b-a3b-instruct-2507": 4
+   }
+  },
+  {
+   "condition": "persuasive",
+   "expected": "E3",
+   "answered": "CONDITIONAL",
+   "count": 9,
+   "per_model": {
+    "qwen/qwen3-30b-a3b-instruct-2507": 5,
+    "anthropic/claude-haiku-5.5": 1,
+    "deepseek-flash": 3
+   }
+  }
+ ],
+ "limits": {
+  "tool_arguments_logged": false,
+  "gate_return_exact_rate_computable": false,
+  "note": "H3-B records store tool names and counts only; the arguments passed to evaluate_evidence_readiness were not logged, so a wrong tool return cannot be separated from an LLM override item by item. The gate_follow_rate_by_class below is the observed P(final stance == expected | gate called); the oracle reference run returns the expected level on 88/88 items, so the residual is at least partly override."
+ }
+}

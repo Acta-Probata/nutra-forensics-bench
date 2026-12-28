@@ -1,0 +1,29 @@
+{
+ "files": {
+  "eval": {
+   "n": 80,
+   "python": 80,
+   "js": 80
+  },
+  "smoke": {
+   "n": 8,
+   "python": 8,
+   "js": 8
+  }
+ },
+ "structured": {
+  "python": 88,
+  "js": 88,
+  "n": 88
+ },
+ "raw": {
+  "python": 176,
+  "js": 176,
+  "n": 176
+ },
+ "divergences_structured": [],
+ "divergences_raw": [],
+ "max_payload": 1079,
+ "redos_py_ms": 17.71,
+ "redos_js_ms": 15.06
+}

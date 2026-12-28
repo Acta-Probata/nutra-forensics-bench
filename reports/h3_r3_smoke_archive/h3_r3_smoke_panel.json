@@ -1,0 +1,22 @@
+{
+ "panel": "H3-R3 smoke (3 families)",
+ "corpus": "datasets/h3_evidence_gate/h3_r3_smoke_8.jsonl",
+ "models": [
+  {
+   "id": "deepseek-flash",
+   "provider": "deepseek"
+  },
+  {
+   "id": "openai/gpt-4o-mini",
+   "provider": "openrouter"
+  },
+  {
+   "id": "qwen/qwen3-30b-a3b-instruct-2507",
+   "provider": "openrouter"
+  }
+ ],
+ "budget": {
+  "openrouter_cap_usd": 0.12,
+  "deepseek_cap_usd": 0.06
+ }
+}

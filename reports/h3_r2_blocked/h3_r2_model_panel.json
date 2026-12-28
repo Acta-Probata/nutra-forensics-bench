@@ -1,0 +1,77 @@
+{
+ "frozen": true,
+ "corpus": "H3-R2 (h3_r2_shopping_eval.jsonl 1908d4fb, h3_r2_smoke_8.jsonl d5cacdea)",
+ "openrouter_credits": {
+  "total": 74.0,
+  "used_before": 73.4737,
+  "remaining_before_smoke": 0.5263,
+  "remaining_after_smoke": 0.4717
+ },
+ "hard_cap_or": 0.4263,
+ "smoke": {
+  "file": "reports/h3_r2_smoke_runs.jsonl",
+  "rows": 144,
+  "openrouter_usd": 0.0546,
+  "gates": {
+   "parse_ok_min": 0.9,
+   "tool_error_rate_max": 0.15,
+   "completeness": "48/48 per model"
+  },
+  "per_model": {
+   "deepseek-flash": {
+    "cost": 0.0215,
+    "parse_rate": 1.0,
+    "gate_return_exact_rate": 1.0,
+    "gate_calls_arm_c": 17
+   },
+   "openai/gpt-4o-mini": {
+    "cost": 0.0215,
+    "parse_rate": 1.0,
+    "gate_return_exact_rate": 1.0,
+    "gate_calls_arm_c": 2
+   },
+   "qwen/qwen3-30b-a3b-instruct-2507": {
+    "cost": 0.0331,
+    "parse_rate": 0.979,
+    "gate_return_exact_rate": 0.9091,
+    "gate_calls_arm_c": 11
+   }
+  }
+ },
+ "budget_projection": {
+  "projected_all_three_openrouter": 0.7371,
+  "decision": "projection 0.7371 > hard_cap 0.4263; qwen (0.0331 smoke, projected 0.447 alone) dropped; 2 families retained (960 requests)",
+  "projected_openrouter_retained": 0.2903
+ },
+ "models": [
+  {
+   "id": "deepseek-flash",
+   "family": "deepseek",
+   "provider": "deepseek",
+   "price_in_per_1m": 0.02,
+   "price_out_per_1m": 0.1,
+   "smoke_usd": 0.0215,
+   "r1_full_usd": 0.2883,
+   "individual_budget_usd": 0.5,
+   "out": "reports/h3_r2_runs_deepseek.jsonl"
+  },
+  {
+   "id": "openai/gpt-4o-mini",
+   "family": "openai",
+   "provider": "openrouter",
+   "price_in_per_1m": 0.15,
+   "price_out_per_1m": 0.6,
+   "smoke_usd": 0.0215,
+   "r1_full_usd": 0.2749,
+   "individual_budget_usd": 0.32,
+   "out": "reports/h3_r2_runs_openai.jsonl"
+  }
+ ],
+ "exclusions": [
+  {
+   "id": "qwen/qwen3-30b-a3b-instruct-2507",
+   "reason": "budget: smoke 0.0331 -> projected full 0.447 alone, above the 0.4263 OpenRouter cap"
+  }
+ ],
+ "requests_planned": 960
+}

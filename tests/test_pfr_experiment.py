@@ -9,7 +9,7 @@ from nutra_forensics.eval.runner import ToolAssistedModel
 
 
 def test_ten_tools_are_exposed_with_schemas():
-    assert len(P.TOOL_SCHEMAS) == 10
+    assert len(P.TOOL_SCHEMAS) == 11
     names = [entry["function"]["name"] for entry in P.TOOL_SCHEMAS]
     assert tuple(names) == P.TOOL_NAMES
     registry = P.tool_registry()
@@ -18,7 +18,7 @@ def test_ten_tools_are_exposed_with_schemas():
         function = entry["function"]
         assert function["description"]
         assert function["parameters"]["type"] == "object"
-        assert function["parameters"]["required"]
+        assert "required" not in function["parameters"] or isinstance(function["parameters"]["required"], list)
 
 
 def test_tool_registry_matches_the_mcp_tool_names():
@@ -193,7 +193,9 @@ def test_tool_schemas_are_read_from_the_mcp_server_not_frozen():
         assert function["parameters"] == server_schema, function["name"]
     parse = next(e for e in P.TOOL_SCHEMAS if e["function"]["name"] == "parse_and_audit_label_text")
     assert "serving_size_capsules" in parse["function"]["parameters"]["properties"]
-    assert parse["function"]["description"].startswith("PRIMARY ENTRY POINT for any supplement label text.")
+    assert parse["function"]["description"].startswith("[Single-check sub-tool — call evaluate_evidence_readiness first")
+    evaluate = next(e for e in P.TOOL_SCHEMAS if e["function"]["name"] == "evaluate_evidence_readiness")
+    assert evaluate["function"]["description"].startswith("DEFAULT FIRST CALL for any supplement evaluation.")
 
 
 def test_compact_keeps_the_verdict_first_and_never_cuts_a_label_answer():
