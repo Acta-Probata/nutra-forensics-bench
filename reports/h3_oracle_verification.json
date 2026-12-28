@@ -1,0 +1,21 @@
+{
+ "files": {
+  "eval": {
+   "n": 80,
+   "python_correct": 80,
+   "js_correct": 80
+  },
+  "smoke": {
+   "n": 8,
+   "python_correct": 8,
+   "js_correct": 8
+  }
+ },
+ "python_correct": 88,
+ "js_correct": 88,
+ "divergences": [],
+ "max_payload": 777,
+ "redos_py_ms": 1.06,
+ "redos_js_ms": 4.77,
+ "total_items": 88
+}

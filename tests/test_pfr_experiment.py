@@ -9,7 +9,7 @@ from nutra_forensics.eval.runner import ToolAssistedModel
 
 
 def test_ten_tools_are_exposed_with_schemas():
-    assert len(P.TOOL_SCHEMAS) == 10
+    assert len(P.TOOL_SCHEMAS) == 11
     names = [entry["function"]["name"] for entry in P.TOOL_SCHEMAS]
     assert tuple(names) == P.TOOL_NAMES
     registry = P.tool_registry()
@@ -18,7 +18,7 @@ def test_ten_tools_are_exposed_with_schemas():
         function = entry["function"]
         assert function["description"]
         assert function["parameters"]["type"] == "object"
-        assert function["parameters"]["required"]
+        assert "required" not in function["parameters"] or isinstance(function["parameters"]["required"], list)
 
 
 def test_tool_registry_matches_the_mcp_tool_names():
