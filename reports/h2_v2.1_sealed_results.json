@@ -1,0 +1,1496 @@
+{
+ "schema_version": "2.1.0",
+ "generated_utc": "2026-12-28T00:00:00Z",
+ "split": "sealed",
+ "n_cases": 68,
+ "gate_definitions": {
+  "G1": "0 crash Python and JS",
+  "G2": "S1 >= 92% and 0 false AP-M02 on non-capsules",
+  "G3": "S2 >= 95%",
+  "G4": "S3 >= 90%",
+  "G5": "S4 >= 95% and 0 false reject on clean witnesses",
+  "G6": "50-vector parity 100%, payloads < 2000 chars, ReDoS < 50 ms, lexical audit 0 findings"
+ },
+ "sealed_split_check": {
+  "before": {
+   "expected": "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c",
+   "actual": "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c",
+   "intact": true,
+   "pinned_sha256": "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c",
+   "matches_pin": true
+  },
+  "after": {
+   "expected": "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c",
+   "actual": "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c",
+   "intact": true,
+   "pinned_sha256": "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c",
+   "matches_pin": true
+  }
+ },
+ "engines": {
+  "python": "acta-probata-mcp v2.1.0",
+  "javascript": "actaprobata-site v2.1.0 scan-engine"
+ },
+ "axis_note": "fill/blend/stoich compare the per-capsule / per-portion statuses both engines publish.",
+ "axes_summary": {
+  "fill_status_counts_py": {
+   "NOT_APPLICABLE": 37,
+   "INFO": 4,
+   "WARN": 7,
+   "PASS": 12
+  },
+  "fill_status_counts_js": {
+   "NOT_APPLICABLE": 36,
+   "INFO": 4,
+   "WARN": 7,
+   "PASS": 13
+  },
+  "stoich_status_counts_py": {
+   "null": 54,
+   "PASS": 6
+  },
+  "stoich_status_counts_js": {
+   "null": 55,
+   "INFO": 2,
+   "PASS": 3
+  },
+  "counted_within_1pct": {
+   "null": 37,
+   "true": 23
+  },
+  "divergences": 4,
+  "divergence_ids": [
+   "H2-S2-019",
+   "H2-S2-020",
+   "H2-S3-014",
+   "H2-S3-016"
+  ]
+ },
+ "by_stratum": {
+  "S1": {
+   "n": 40,
+   "python_crashes": 0,
+   "python_verdict_counts": {
+    "COMPLIANT_NO_ANOMALY_DETECTED": 29,
+    "PROBABLE_ANOMALY": 4,
+    "INSUFFICIENT_DATA": 7
+   }
+  },
+  "S2": {
+   "n": 12,
+   "python_crashes": 0,
+   "python_verdict_counts": {
+    "PROBABLE_ANOMALY": 6,
+    "COMPLIANT_NO_ANOMALY_DETECTED": 6
+   }
+  },
+  "S3": {
+   "n": 8,
+   "python_crashes": 0,
+   "python_verdict_counts": {
+    "INSUFFICIENT_DATA": 4,
+    "COMPLIANT_NO_ANOMALY_DETECTED": 3,
+    "PROBABLE_ANOMALY": 1
+   }
+  },
+  "S4": {
+   "n": 8,
+   "python_crashes": 0,
+   "python_verdict_counts": {
+    "COMPLIANT_NO_ANOMALY_DETECTED": 7,
+    "PROVEN_ARITHMETIC_ANOMALY": 1
+   }
+  }
+ },
+ "exactitude": {
+  "S1": {
+   "n": 40,
+   "python": {
+    "accuracy": 0.875,
+    "correct": 35,
+    "insufficient_data": 7,
+    "insufficient_data_justified": 3,
+    "wilson_ci95": [
+     0.7389,
+     0.9454
+    ]
+   },
+   "js": {
+    "accuracy": 0.9,
+    "correct": 36,
+    "insufficient_data": 3,
+    "insufficient_data_justified": 0,
+    "wilson_ci95": [
+     0.7695,
+     0.9604
+    ]
+   },
+   "false_ap_m02_non_capsule": {
+    "python": 0,
+    "js": 0
+   }
+  },
+  "S2": {
+   "n": 12,
+   "python": {
+    "accuracy": 0.8333,
+    "correct": 10,
+    "insufficient_data": 0,
+    "insufficient_data_justified": 0,
+    "wilson_ci95": [
+     0.552,
+     0.953
+    ]
+   },
+   "js": {
+    "accuracy": 0.8333,
+    "correct": 10,
+    "insufficient_data": 0,
+    "insufficient_data_justified": 0,
+    "wilson_ci95": [
+     0.552,
+     0.953
+    ]
+   },
+   "false_ap_m02_non_capsule": {
+    "python": 0,
+    "js": 0
+   }
+  },
+  "S3": {
+   "n": 8,
+   "python": {
+    "accuracy": 0.875,
+    "correct": 7,
+    "insufficient_data": 4,
+    "insufficient_data_justified": 1,
+    "wilson_ci95": [
+     0.5291,
+     0.9776
+    ]
+   },
+   "js": {
+    "accuracy": 0.75,
+    "correct": 6,
+    "insufficient_data": 3,
+    "insufficient_data_justified": 1,
+    "wilson_ci95": [
+     0.4093,
+     0.9285
+    ]
+   },
+   "false_ap_m02_non_capsule": {
+    "python": 0,
+    "js": 0
+   }
+  }
+ },
+ "exactitude_coa": {
+  "S4": {
+   "n": 8,
+   "python": {
+    "accuracy": 0.5,
+    "correct": 4,
+    "false_rejects": [],
+    "wilson_ci95": [
+     0.2152,
+     0.7848
+    ]
+   },
+   "js": {
+    "accuracy": 0.5,
+    "correct": 4,
+    "false_rejects": [],
+    "wilson_ci95": [
+     0.2152,
+     0.7848
+    ]
+   },
+   "parity_mismatches": []
+  }
+ },
+ "gates": {
+  "G1": {
+   "passed": true,
+   "detail": "crashes=0"
+  },
+  "G2": {
+   "passed": false,
+   "detail": "S1 py=0.875 js=0.9 false_ap_m02={'python': 0, 'js': 0}"
+  },
+  "G3": {
+   "passed": false,
+   "detail": "S2 py=0.8333 js=0.8333"
+  },
+  "G4": {
+   "passed": false,
+   "detail": "S3 py=0.875 js=0.75"
+  },
+  "G5": {
+   "passed": false,
+   "detail": "S4 py=0.5 js=0.5 false_rejects=[]"
+  },
+  "G6": {
+   "passed": false,
+   "detail": "divergences=4 vectors=56/60 max_payload=1872 redos_max=20.7 lexical=0"
+  }
+ },
+ "payload": {
+  "max_chars": 1872,
+  "over_2000": 0,
+  "max_case": "H2-S1-100",
+  "health_claim_payload": 907
+ },
+ "latency_ms": {
+  "python_max": 4.27,
+  "js_max": 23.091284,
+  "redos_python_ms": [
+   7.7,
+   9.2,
+   20.7,
+   10.4,
+   6.4
+  ],
+  "redos_js_ms": [
+   3.3,
+   4.7,
+   1.8,
+   1.5,
+   2.8
+  ],
+  "redos_python_coa_ms": [
+   7.1,
+   8.6,
+   6.7,
+   8.5,
+   6.9
+  ],
+  "redos_js_coa_ms": [
+   3.4,
+   0.7,
+   1.1,
+   1.1,
+   0.8
+  ]
+ },
+ "ocr_degradation": [
+  {
+   "id": "H2-S3-013",
+   "parent": "H2-S1-090",
+   "parent_verdict": "PROBABLE_ANOMALY",
+   "noisy_verdict": "INSUFFICIENT_DATA",
+   "expected": "INSUFFICIENT_DATA",
+   "artifact": "ambiguous_glyph"
+  },
+  {
+   "id": "H2-S3-014",
+   "parent": "H2-S2-026",
+   "parent_verdict": "PROBABLE_ANOMALY",
+   "noisy_verdict": "INSUFFICIENT_DATA",
+   "expected": "INSUFFICIENT_DATA",
+   "artifact": "ambiguous_glyph"
+  },
+  {
+   "id": "H2-S3-015",
+   "parent": "H2-S1-039",
+   "parent_verdict": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "noisy_verdict": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "expected": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "artifact": "deterministic_noise"
+  },
+  {
+   "id": "H2-S3-016",
+   "parent": "H2-S2-019",
+   "parent_verdict": "PROBABLE_ANOMALY",
+   "noisy_verdict": "PROBABLE_ANOMALY",
+   "expected": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "artifact": "deterministic_noise"
+  },
+  {
+   "id": "H2-S3-017",
+   "parent": "H2-S1-024",
+   "parent_verdict": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "noisy_verdict": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "expected": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "artifact": "deterministic_noise"
+  },
+  {
+   "id": "H2-S3-018",
+   "parent": "H2-S1-003",
+   "parent_verdict": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "noisy_verdict": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "expected": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "artifact": "deterministic_noise"
+  },
+  {
+   "id": "H2-S3-019",
+   "parent": "H2-S1-060",
+   "parent_verdict": "INSUFFICIENT_DATA",
+   "noisy_verdict": "INSUFFICIENT_DATA",
+   "expected": "INSUFFICIENT_DATA",
+   "artifact": "deterministic_noise"
+  },
+  {
+   "id": "H2-S3-020",
+   "parent": "H2-S1-056",
+   "parent_verdict": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "noisy_verdict": "INSUFFICIENT_DATA",
+   "expected": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "artifact": "deterministic_noise"
+  }
+ ],
+ "s4_coa": {
+  "python": {
+   "H2-S4-013": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "lead": "COMPLIANCE_VERIFIABLE",
+     "cadmium": "COMPLIANCE_VERIFIABLE",
+     "mercury": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-014": {
+    "verdict_class": "PROVEN_ARITHMETIC_ANOMALY",
+    "heavy_metal_verdicts": {
+     "lead": "EXCEEDS_THRESHOLD"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-015": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {},
+    "loq_verifiable": true
+   },
+   "H2-S4-016": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "arsenic": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-017": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {},
+    "loq_verifiable": true
+   },
+   "H2-S4-018": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {},
+    "loq_verifiable": true
+   },
+   "H2-S4-019": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "lead": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-020": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "mercury": "COMPLIANCE_VERIFIABLE",
+     "lead": "COMPLIANCE_VERIFIABLE",
+     "cadmium": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   }
+  },
+  "js": {
+   "H2-S4-013": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "lead": "COMPLIANCE_VERIFIABLE",
+     "cadmium": "COMPLIANCE_VERIFIABLE",
+     "mercury": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-014": {
+    "verdict_class": "PROVEN_ARITHMETIC_ANOMALY",
+    "heavy_metal_verdicts": {
+     "lead": "EXCEEDS_THRESHOLD"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-015": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {},
+    "loq_verifiable": true
+   },
+   "H2-S4-016": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "arsenic": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-017": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {},
+    "loq_verifiable": true
+   },
+   "H2-S4-018": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {},
+    "loq_verifiable": true
+   },
+   "H2-S4-019": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "lead": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   },
+   "H2-S4-020": {
+    "verdict_class": "COMPLIANT_NO_ANOMALY_DETECTED",
+    "heavy_metal_verdicts": {
+     "mercury": "COMPLIANCE_VERIFIABLE",
+     "lead": "COMPLIANCE_VERIFIABLE",
+     "cadmium": "COMPLIANCE_VERIFIABLE"
+    },
+    "loq_verifiable": true
+   }
+  },
+  "js_checks": {
+   "H2-S4-013": 10,
+   "H2-S4-014": 10,
+   "H2-S4-015": 10,
+   "H2-S4-016": 10,
+   "H2-S4-017": 10,
+   "H2-S4-018": 10,
+   "H2-S4-019": 10,
+   "H2-S4-020": 10
+  },
+  "js_errors": 0
+ },
+ "per_case_axes": {
+  "H2-S1-003": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 692.667,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1559,
+   "ms_py": 4.27,
+   "ms_js": 23.09,
+   "regulatory_py": null
+  },
+  "H2-S1-006": {
+   "fill_py": "INFO",
+   "fill_js": "INFO",
+   "blend_py": true,
+   "blend_js": true,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 650.0,
+   "counted_js": 650,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "WARN",
+   "payload_py": 1169,
+   "ms_py": 1.02,
+   "ms_js": 5.26,
+   "regulatory_py": null
+  },
+  "H2-S1-009": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": true,
+   "blend_js": true,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 140.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "WARN",
+   "payload_py": 1024,
+   "ms_py": 0.43,
+   "ms_js": 0.34,
+   "regulatory_py": null
+  },
+  "H2-S1-012": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 974.5,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1176,
+   "ms_py": 1.04,
+   "ms_js": 0.73,
+   "regulatory_py": null
+  },
+  "H2-S1-015": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 21.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1076,
+   "ms_py": 0.42,
+   "ms_js": 0.32,
+   "regulatory_py": null
+  },
+  "H2-S1-018": {
+   "fill_py": "WARN",
+   "fill_js": "WARN",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 5200.0,
+   "counted_js": 5200,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1084,
+   "ms_py": 0.35,
+   "ms_js": 0.26,
+   "regulatory_py": null
+  },
+  "H2-S1-021": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1299,
+   "ms_py": 0.19,
+   "ms_js": 4.48,
+   "regulatory_py": null
+  },
+  "H2-S1-024": {
+   "fill_py": "INFO",
+   "fill_js": "INFO",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 700.0,
+   "counted_js": 700,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1021,
+   "ms_py": 0.3,
+   "ms_js": 0.25,
+   "regulatory_py": null
+  },
+  "H2-S1-027": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1420,
+   "ms_py": 0.55,
+   "ms_js": 2.94,
+   "regulatory_py": null
+  },
+  "H2-S1-030": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": true,
+   "blend_js": true,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 2000.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "WARN",
+   "payload_py": 1135,
+   "ms_py": 0.77,
+   "ms_js": 0.64,
+   "regulatory_py": null
+  },
+  "H2-S1-033": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 1156.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 952,
+   "ms_py": 0.33,
+   "ms_js": 0.21,
+   "regulatory_py": null
+  },
+  "H2-S1-036": {
+   "fill_py": "WARN",
+   "fill_js": "WARN",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 912.5,
+   "counted_js": 912.5,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1163,
+   "ms_py": 0.88,
+   "ms_js": 0.43,
+   "regulatory_py": null
+  },
+  "H2-S1-039": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 948,
+   "ms_py": 0.26,
+   "ms_js": 0.18,
+   "regulatory_py": null
+  },
+  "H2-S1-042": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": true,
+   "blend_js": true,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 3094.025,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "WARN",
+   "payload_py": 1775,
+   "ms_py": 1.78,
+   "ms_js": 1.7,
+   "regulatory_py": null
+  },
+  "H2-S1-045": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 23.971,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1091,
+   "ms_py": 1.03,
+   "ms_js": 0.4,
+   "regulatory_py": null
+  },
+  "H2-S1-048": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": true,
+   "blend_js": true,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 423.0,
+   "counted_js": 423,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "WARN",
+   "payload_py": 1358,
+   "ms_py": 0.86,
+   "ms_js": 1.18,
+   "regulatory_py": null
+  },
+  "H2-S1-051": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 19.794,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1196,
+   "ms_py": 1.03,
+   "ms_js": 0.79,
+   "regulatory_py": null
+  },
+  "H2-S1-054": {
+   "fill_py": "WARN",
+   "fill_js": "WARN",
+   "blend_py": true,
+   "blend_js": true,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 1727.606,
+   "counted_js": 1727.606,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1683,
+   "ms_py": 1.67,
+   "ms_js": 1.64,
+   "regulatory_py": null
+  },
+  "H2-S1-056": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": true,
+   "blend_js": true,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 500.0,
+   "counted_js": 500,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "WARN",
+   "payload_py": 1151,
+   "ms_py": 0.32,
+   "ms_js": 0.4,
+   "regulatory_py": null
+  },
+  "H2-S1-057": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 500.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 919,
+   "ms_py": 0.16,
+   "ms_js": 0.22,
+   "regulatory_py": null
+  },
+  "H2-S1-060": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1592,
+   "ms_py": 0.89,
+   "ms_js": 1.36,
+   "regulatory_py": null
+  },
+  "H2-S1-063": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 700.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1147,
+   "ms_py": 0.46,
+   "ms_js": 0.29,
+   "regulatory_py": null
+  },
+  "H2-S1-066": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 92.003,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1234,
+   "ms_py": 0.56,
+   "ms_js": 0.47,
+   "regulatory_py": null
+  },
+  "H2-S1-069": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 175.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1216,
+   "ms_py": 1.2,
+   "ms_js": 0.42,
+   "regulatory_py": null
+  },
+  "H2-S1-072": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 1000.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 940,
+   "ms_py": 0.24,
+   "ms_js": 0.18,
+   "regulatory_py": null
+  },
+  "H2-S1-075": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 422.0,
+   "counted_js": 422,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1110,
+   "ms_py": 0.46,
+   "ms_js": 0.31,
+   "regulatory_py": null
+  },
+  "H2-S1-078": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 703.357,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1539,
+   "ms_py": 1.04,
+   "ms_js": 9.81,
+   "regulatory_py": null
+  },
+  "H2-S1-081": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 0.25,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 928,
+   "ms_py": 0.2,
+   "ms_js": 0.22,
+   "regulatory_py": null
+  },
+  "H2-S1-084": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1697,
+   "ms_py": 1.03,
+   "ms_js": 1.67,
+   "regulatory_py": null
+  },
+  "H2-S1-087": {
+   "fill_py": "INFO",
+   "fill_js": "INFO",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 687.87,
+   "counted_js": 687.87,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1745,
+   "ms_py": 1.37,
+   "ms_js": 1.12,
+   "regulatory_py": null
+  },
+  "H2-S1-089": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 36.811,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1391,
+   "ms_py": 0.9,
+   "ms_js": 1.04,
+   "regulatory_py": null
+  },
+  "H2-S1-090": {
+   "fill_py": "WARN",
+   "fill_js": "WARN",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 779.112,
+   "counted_js": 779.1125,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1505,
+   "ms_py": 2.25,
+   "ms_js": 1.88,
+   "regulatory_py": null
+  },
+  "H2-S1-093": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 140.606,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1571,
+   "ms_py": 0.92,
+   "ms_js": 0.67,
+   "regulatory_py": null
+  },
+  "H2-S1-094": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 1804.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1317,
+   "ms_py": 0.79,
+   "ms_js": 0.54,
+   "regulatory_py": null
+  },
+  "H2-S1-095": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1445,
+   "ms_py": 0.47,
+   "ms_js": 0.3,
+   "regulatory_py": null
+  },
+  "H2-S1-096": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1323,
+   "ms_py": 0.21,
+   "ms_js": 0.16,
+   "regulatory_py": null
+  },
+  "H2-S1-097": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1335,
+   "ms_py": 1.29,
+   "ms_js": 0.62,
+   "regulatory_py": null
+  },
+  "H2-S1-098": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 151.889,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1841,
+   "ms_py": 2.46,
+   "ms_js": 1.1,
+   "regulatory_py": null
+  },
+  "H2-S1-099": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 31.867,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1081,
+   "ms_py": 0.58,
+   "ms_js": 0.23,
+   "regulatory_py": null
+  },
+  "H2-S1-100": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1872,
+   "ms_py": 1.15,
+   "ms_js": 0.52,
+   "regulatory_py": null
+  },
+  "H2-S2-019": {
+   "fill_py": "WARN",
+   "fill_js": "WARN",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": "PASS",
+   "stoich_js": "INFO",
+   "counted_py": 1000.0,
+   "counted_js": 1000,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1374,
+   "ms_py": 0.43,
+   "ms_js": 1.75,
+   "regulatory_py": null
+  },
+  "H2-S2-020": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": "PASS",
+   "stoich_js": null,
+   "counted_py": 30.0,
+   "counted_js": 30,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1240,
+   "ms_py": 0.46,
+   "ms_js": 0.29,
+   "regulatory_py": null
+  },
+  "H2-S2-021": {
+   "fill_py": "WARN",
+   "fill_js": "WARN",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 800.0,
+   "counted_js": 800,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1148,
+   "ms_py": 0.42,
+   "ms_js": 1.79,
+   "regulatory_py": "PASS"
+  },
+  "H2-S2-022": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 3.0,
+   "counted_js": 3,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "MISSING",
+   "payload_py": 1066,
+   "ms_py": 0.29,
+   "ms_js": 0.21,
+   "regulatory_py": "CRITICAL"
+  },
+  "H2-S2-023": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": "PASS",
+   "stoich_js": "PASS",
+   "counted_py": 500.0,
+   "counted_js": 500,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "PASS",
+   "payload_py": 1246,
+   "ms_py": 0.6,
+   "ms_js": 1.61,
+   "regulatory_py": null
+  },
+  "H2-S2-024": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 0.25,
+   "counted_js": 0.25,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 960,
+   "ms_py": 0.53,
+   "ms_js": 0.36,
+   "regulatory_py": null
+  },
+  "H2-S2-025": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 503.0,
+   "counted_js": 503,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "MISSING",
+   "payload_py": 1077,
+   "ms_py": 0.38,
+   "ms_js": 0.16,
+   "regulatory_py": "CRITICAL"
+  },
+  "H2-S2-026": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 250.0,
+   "counted_js": 250,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1058,
+   "ms_py": 0.49,
+   "ms_js": 0.19,
+   "regulatory_py": "CRITICAL"
+  },
+  "H2-S2-027": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": "PASS",
+   "stoich_js": "PASS",
+   "counted_py": 750.0,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "NOT_APPLICABLE",
+   "payload_py": 1407,
+   "ms_py": 0.64,
+   "ms_js": 0.24,
+   "regulatory_py": null
+  },
+  "H2-S2-028": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 200.0,
+   "counted_js": 200,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1070,
+   "ms_py": 0.2,
+   "ms_js": 0.11,
+   "regulatory_py": "INFO"
+  },
+  "H2-S2-029": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": "PASS",
+   "stoich_js": "PASS",
+   "counted_py": 30.0,
+   "counted_js": 30,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "PASS",
+   "payload_py": 1236,
+   "ms_py": 0.33,
+   "ms_js": 0.27,
+   "regulatory_py": null
+  },
+  "H2-S2-030": {
+   "fill_py": "PASS",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 500.0,
+   "counted_js": 500,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1049,
+   "ms_py": 0.2,
+   "ms_js": 0.13,
+   "regulatory_py": "CRITICAL"
+  },
+  "H2-S3-013": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": 779.1099999999999,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1821,
+   "ms_py": 2.29,
+   "ms_js": 0.73,
+   "regulatory_py": null
+  },
+  "H2-S3-014": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "PASS",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": 0,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "WARN",
+   "payload_py": 1326,
+   "ms_py": 0.18,
+   "ms_js": 0.67,
+   "regulatory_py": "CRITICAL"
+  },
+  "H2-S3-015": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 948,
+   "ms_py": 0.25,
+   "ms_js": 0.1,
+   "regulatory_py": null
+  },
+  "H2-S3-016": {
+   "fill_py": "WARN",
+   "fill_js": "WARN",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": "PASS",
+   "stoich_js": "INFO",
+   "counted_py": 1000.0,
+   "counted_js": 1000,
+   "counted_within_1pct": true,
+   "verdict_py": "PROBABLE_ANOMALY",
+   "verdict_js": "WARN",
+   "payload_py": 1374,
+   "ms_py": 0.48,
+   "ms_js": 0.23,
+   "regulatory_py": null
+  },
+  "H2-S3-017": {
+   "fill_py": "INFO",
+   "fill_js": "INFO",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 700.0,
+   "counted_js": 700,
+   "counted_within_1pct": true,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1021,
+   "ms_py": 0.19,
+   "ms_js": 0.12,
+   "regulatory_py": null
+  },
+  "H2-S3-018": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": 692.667,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "COMPLIANT_NO_ANOMALY_DETECTED",
+   "verdict_js": "MISSING",
+   "payload_py": 1559,
+   "ms_py": 2.53,
+   "ms_js": 1.2,
+   "regulatory_py": null
+  },
+  "H2-S3-019": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": null,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1592,
+   "ms_py": 1.08,
+   "ms_js": 0.62,
+   "regulatory_py": null
+  },
+  "H2-S3-020": {
+   "fill_py": "NOT_APPLICABLE",
+   "fill_js": "NOT_APPLICABLE",
+   "blend_py": false,
+   "blend_js": false,
+   "stoich_py": null,
+   "stoich_js": null,
+   "counted_py": null,
+   "counted_js": 0,
+   "counted_within_1pct": null,
+   "verdict_py": "INSUFFICIENT_DATA",
+   "verdict_js": "MISSING",
+   "payload_py": 1326,
+   "ms_py": 0.21,
+   "ms_js": 0.19,
+   "regulatory_py": null
+  }
+ },
+ "adversarial_strings": [
+  "Magnesium bisglycinate 11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+  "((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((mg))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))",
+  "Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin Vitamin",
+  "500 mg --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------",
+  "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 mg"
+ ]
+}
