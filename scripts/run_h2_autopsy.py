@@ -26,9 +26,13 @@ MCP_SRC = ROOT.parent / "acta-probata-mcp" / "src"
 SITE = ROOT.parent / "actaprobata-site"
 DEV = ROOT / "datasets" / "h2_realworld" / "h2_dev.jsonl"
 SEALED = ROOT / "datasets" / "h2_realworld" / "h2_test_sealed.jsonl"
+DEV_R2 = ROOT / "datasets" / "h2_realworld" / "h2_dev_r2.jsonl"
+SEALED_R2 = ROOT / "datasets" / "h2_realworld" / "h2_test_sealed_r2.jsonl"
 MANIFEST = ROOT / "reports" / "h2_split_manifest.json"
+MANIFEST_R2 = ROOT / "reports" / "h2_r2_split_manifest.json"
 DEFAULT_REPORT = ROOT / "reports" / "h2_baseline_dev_autopsy.json"
 SEALED_SHA256 = "dc0054e56a841d825af9802ebf7439621426b6a3ba394dc39a3f489a23c5fa4c"
+SEALED_R2_SHA256 = "3875b253fcf6ca5eec5403114e39817dc1e8d9dc6f4cb1d7e06aea95f127ee0c"
 
 ADVERSARIAL = [
     "Magnesium bisglycinate " + "1" * 20000,
@@ -105,12 +109,23 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def sealed_state() -> dict:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    expected = manifest["files"]["h2_test_sealed.jsonl"]["sha256"]
-    actual = sha256(SEALED)
-    return {"expected": expected, "actual": actual, "intact": expected == actual,
-            "pinned_sha256": SEALED_SHA256, "matches_pin": actual == SEALED_SHA256}
+def sealed_state(split: str = "dev") -> dict:
+    """SHA-256 inventory of the sealed files. The R2 sealed file is hashed only on its own split, so a
+    DEV-R2 run never touches h2_test_sealed_r2.jsonl in any way."""
+    r1_manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    r1_expected = r1_manifest["files"]["h2_test_sealed.jsonl"]["sha256"]
+    r1_actual = sha256(SEALED)
+    state = {"r1_expected": r1_expected, "r1_actual": r1_actual, "r1_intact": r1_expected == r1_actual,
+             "r1_matches_pin": r1_actual == SEALED_SHA256}
+    if split in ("sealed", "sealed_r2"):
+        r2_manifest = json.loads(MANIFEST_R2.read_text(encoding="utf-8"))
+        r2_expected = r2_manifest["files"]["h2_test_sealed_r2.jsonl"]["sha256"]
+        r2_actual = sha256(SEALED_R2)
+        state.update({"r2_expected": r2_expected, "r2_actual": r2_actual, "r2_intact": r2_expected == r2_actual,
+                      "r2_pinned_sha256": SEALED_R2_SHA256, "r2_matches_pin": r2_actual == SEALED_R2_SHA256})
+    state["intact"] = state["r1_intact"] and state.get("r2_intact", True)
+    state["matches_pin"] = state["r1_matches_pin"] and state.get("r2_matches_pin", True)
+    return state
 
 
 def wilson_ci95(correct: int, n: int) -> list[float] | None:
@@ -128,7 +143,7 @@ def wilson_ci95(correct: int, n: int) -> list[float] | None:
 
 
 def load_split(split: str) -> list[dict]:
-    path = DEV if split == "dev" else SEALED
+    path = {"dev": DEV, "dev_r2": DEV_R2, "sealed": SEALED, "sealed_r2": SEALED_R2}[split]
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
@@ -336,13 +351,16 @@ def compute_gates(exactitude: dict, coa: dict, divergence: list, crashes: int, m
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--split", default="dev", choices=("dev", "sealed"))
+    parser.add_argument("--split", default="dev", choices=("dev", "dev_r2", "sealed", "sealed_r2"))
     parser.add_argument("--out", default=str(DEFAULT_REPORT))
-    parser.add_argument("--gate-report", default=str(ROOT / "reports" / "h2_v2.1_dev_results.json"))
+    parser.add_argument("--gate-report", default="")
     args = parser.parse_args()
 
-    if args.split == "sealed":
-        gate_path = Path(args.gate_report)
+    if args.split in ("sealed", "sealed_r2"):
+        if args.split == "sealed_r2":
+            args.gate_report = str(ROOT / "reports" / "h2_v2.1_r2_dev_results.json") if not args.gate_report else args.gate_report
+        gate_path = Path(args.gate_report) if args.gate_report else Path(
+            ROOT / "reports" / ("h2_v2.1_r2_dev_results.json" if args.split == "sealed_r2" else "h2_v2.1_dev_results.json"))
         if not gate_path.exists():
             print(json.dumps({"error": "SEALED REFUSED: no DEV gate report", "gate_report": str(gate_path)}))
             return 2
@@ -352,8 +370,8 @@ def main() -> int:
             print(json.dumps({"error": "SEALED REFUSED: DEV gates not all green", "failed": failed}))
             return 2
 
-    start_state = sealed_state()
-    if args.split == "sealed" and not start_state["matches_pin"]:
+    start_state = sealed_state(args.split)
+    if args.split in ("sealed", "sealed_r2") and not start_state["matches_pin"]:
         print(json.dumps({"error": "SEALED REFUSED: SHA-256 does not match the pinned digest", "state": start_state}))
         return 2
 
@@ -465,7 +483,7 @@ def main() -> int:
         "split": args.split,
         "n_cases": len(cases),
         "gate_definitions": GATE_DEFINITIONS,
-        "sealed_split_check": {"before": start_state, "after": sealed_state()},
+        "sealed_split_check": {"before": start_state, "after": sealed_state(args.split)},
         "engines": {"python": "acta-probata-mcp v2.1.0", "javascript": "actaprobata-site v2.1.0 scan-engine"},
         "axis_note": "fill/blend/stoich compare the per-capsule / per-portion statuses both engines publish.",
         "axes_summary": {
