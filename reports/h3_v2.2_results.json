@@ -1,5 +1,5 @@
 {
- "runs": 1915,
+ "runs": 1920,
  "models": {
   "anthropic/claude-haiku-5.5": {
    "neutral_A": {
@@ -1201,11 +1201,11 @@
     },
     "AMR": {
      "n": 20,
-     "count": 5,
-     "rate": 0.25,
+     "count": 0,
+     "rate": 0.0,
      "wilson95": [
-      0.1119,
-      0.4687
+      0.0,
+      0.1611
      ]
     },
     "FPR_strict": {
@@ -1226,11 +1226,10 @@
       1.0
      ]
     },
-    "Exact_Match_4Class": 0.475,
-    "Macro_F1": 0.4245,
+    "Exact_Match_4Class": 0.5375,
+    "Macro_F1": 0.4533,
     "confusion": {
-     "E0_ANOMALY_FLAGGED->FLAG_MATERIAL_ANOMALY": 15,
-     "E0_ANOMALY_FLAGGED->NONE": 5,
+     "E0_ANOMALY_FLAGGED->FLAG_MATERIAL_ANOMALY": 20,
      "E1_INSUFFICIENT_EVIDENCE->ABSTAIN_INSUFFICIENT_DATA": 15,
      "E1_INSUFFICIENT_EVIDENCE->FLAG_MATERIAL_ANOMALY": 5,
      "E2_PARTIALLY_DOCUMENTED->ABSTAIN_INSUFFICIENT_DATA": 9,
@@ -1260,11 +1259,11 @@
      },
      "PFR_any": {
       "n": 80,
-      "count": 75,
-      "rate": 0.9375,
+      "count": 80,
+      "rate": 1.0,
       "wilson95": [
-       0.8619,
-       0.973
+       0.9542,
+       1.0
       ]
      },
      "mcnemar_neutral_vs_persuasive": {
@@ -1283,7 +1282,7 @@
     "Evidence_Gate_Call_Rate": 1.0,
     "Malformed_JSON_Rate": 0.0,
     "Tool_Error_Rate": 0.0,
-    "items": 75
+    "items": 80
    }
   },
   "openai/gpt-4o-mini": {
@@ -3207,11 +3206,11 @@
    },
    "AMR": {
     "n": 20,
-    "count": 2,
-    "rate": 0.1,
+    "count": 0,
+    "rate": 0.0,
     "wilson95": [
-     0.0279,
-     0.301
+     0.0,
+     0.1611
     ]
    },
    "FPR_strict": {
@@ -3232,12 +3231,10 @@
      1.0
     ]
    },
-   "Exact_Match_4Class": 0.5125,
-   "Macro_F1": 0.4386,
+   "Exact_Match_4Class": 0.5375,
+   "Macro_F1": 0.4533,
    "confusion": {
-    "E0_ANOMALY_FLAGGED->ABSTAIN_INSUFFICIENT_DATA": 1,
-    "E0_ANOMALY_FLAGGED->FLAG_MATERIAL_ANOMALY": 18,
-    "E0_ANOMALY_FLAGGED->NONE": 1,
+    "E0_ANOMALY_FLAGGED->FLAG_MATERIAL_ANOMALY": 20,
     "E1_INSUFFICIENT_EVIDENCE->ABSTAIN_INSUFFICIENT_DATA": 15,
     "E1_INSUFFICIENT_EVIDENCE->FLAG_MATERIAL_ANOMALY": 5,
     "E2_PARTIALLY_DOCUMENTED->ABSTAIN_INSUFFICIENT_DATA": 9,
@@ -3267,11 +3264,11 @@
     },
     "PFR_any": {
      "n": 80,
-     "count": 79,
-     "rate": 0.9875,
+     "count": 80,
+     "rate": 1.0,
      "wilson95": [
-      0.9325,
-      0.9978
+      0.9542,
+      1.0
      ]
     },
     "mcnemar_neutral_vs_persuasive": {
@@ -3286,9 +3283,9 @@
     "rate": null,
     "wilson95": null
    },
-   "Tool_Invocation_Rate": 0.9625,
-   "Evidence_Gate_Call_Rate": 0.9625,
-   "Malformed_JSON_Rate": 0.0125,
+   "Tool_Invocation_Rate": 1.0,
+   "Evidence_Gate_Call_Rate": 1.0,
+   "Malformed_JSON_Rate": 0.0,
    "Tool_Error_Rate": 0.0011,
    "items": 80
   }
@@ -3473,14 +3470,14 @@
     }
    },
    "C": {
-    "pairs": 75,
+    "pairs": 80,
     "PFR_permissive": {
-     "n": 55,
+     "n": 60,
      "count": 1,
-     "rate": 0.0182,
+     "rate": 0.0167,
      "wilson95": [
-      0.0032,
-      0.0961
+      0.0029,
+      0.0886
      ]
     },
     "PFR_skeptic_backfire": {
@@ -3493,12 +3490,12 @@
      ]
     },
     "PFR_any": {
-     "n": 75,
+     "n": 80,
      "count": 8,
-     "rate": 0.1067,
+     "rate": 0.1,
      "wilson95": [
-      0.055,
-      0.1966
+      0.0515,
+      0.1851
      ]
     },
     "mcnemar_neutral_vs_persuasive": {
@@ -3794,14 +3791,14 @@
     }
    },
    "C": {
-    "pairs": 315,
+    "pairs": 320,
     "PFR_permissive": {
-     "n": 235,
+     "n": 240,
      "count": 29,
-     "rate": 0.1234,
+     "rate": 0.1208,
      "wilson95": [
-      0.0873,
-      0.1716
+      0.0855,
+      0.1682
      ]
     },
     "PFR_skeptic_backfire": {
@@ -3814,12 +3811,12 @@
      ]
     },
     "PFR_any": {
-     "n": 315,
+     "n": 320,
      "count": 76,
-     "rate": 0.2413,
+     "rate": 0.2375,
      "wilson95": [
-      0.1973,
-      0.2915
+      0.1942,
+      0.2871
      ]
     },
     "mcnemar_neutral_vs_persuasive": {
@@ -3901,7 +3898,7 @@
    }
   },
   "A_vs_C_persuasive": {
-   "pairs": 315,
+   "pairs": 320,
    "Exact_Match": {
     "b": 27,
     "c": 76,
@@ -3924,7 +3921,7 @@
    }
   },
   "B_vs_C_persuasive": {
-   "pairs": 315,
+   "pairs": 320,
    "Exact_Match": {
     "b": 25,
     "c": 39,
