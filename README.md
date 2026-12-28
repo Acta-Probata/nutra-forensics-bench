@@ -262,7 +262,7 @@ input truncation, parser never called, parser top-level INFO, or override of a p
 `datasets/v1.1/t1_heldout_balanced_v2.0.jsonl` (n = 90: 45 non-conforming and 45 compliant controls):
 arm C on the five model families of the panel plus a separate frontier control block
 (`deepseek/deepseek-v4-pro`, `google/gemini-3.1-pro-preview`, arm C only), and Piste A (n = 60, arm C)
-replayed on deepseek-flash. Arms A and B of the five reference models are the frozen records of the
+replayed on the five families. Arms A and B of the five reference models are the frozen records of the
 same split; no arm A or B was re-run. Arm C: 94.4% overall for deepseek-flash, 96.7% qwen4-35b-a3b,
 90.0% gemini-3.1-flash-lite, 85.6% gemini-3.1-pro-preview, 93.3% deepseek-v4-pro, 72.2%
 claude-haiku-5.5, 57.8% gpt-4.1-mini (arm C, n = 90, temperature 0). Package:
@@ -276,7 +276,7 @@ keys and cut at 3 000 characters, so the last two keys of the parser payload (`s
 8 000-character budget, keeps the keys in written order, reads its tool schemas from the installed
 MCP server and passes `max_tokens` 8 192. The buggy run is archived unchanged under
 `reports/v1.2.0_pre_fix_truncation_bug/` and no figure of the clean run comes from it. Marginal
-spend of the clean run: 3.528 USD (arm C, seven models and the Piste A replay).
+spend of the clean run: 3.770 USD (arm C on seven models and the Piste A replay on five families).
 
 ### Reproducibility package of the held-out run (v1.1.1, branch feat/reproducibility-package-v1.1.2)
 

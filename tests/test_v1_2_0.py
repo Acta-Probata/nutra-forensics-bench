@@ -39,7 +39,7 @@ def test_package_files_and_frozen_dataset_integrity():
     assert config["piste_b"]["n_non_compliant"] == 45
     assert config["piste_b"]["n_control"] == 45
     assert len(config["models"]) == 7
-    assert config["piste_a"]["models"] == ["deepseek-chat"]
+    assert len(config["piste_a"]["models"]) == 5
     assert len(config["piste_b"]["models_standard"]) == 5
     assert sorted(config["frontier_block"]["models"]) == [
         "deepseek/deepseek-v4-pro",
@@ -64,8 +64,7 @@ def test_piste_a_and_piste_b_tables_have_one_file_per_model():
     }
     files_a = sorted((PKG / "piste_a").glob("paired_results_*.jsonl"))
     files_b = sorted((PKG / "piste_b").glob("paired_results_*.jsonl"))
-    assert len(files_a) == 1 and len(files_b) == 7
-    assert [p.name for p in files_a] == ["paired_results_deepseek-chat.jsonl"]
+    assert len(files_a) == 5 and len(files_b) == 7
     frontier = {m["slug"] for m in config["models"] if m.get("tier") == "frontier"}
     assert frontier == {"deepseek/deepseek-v4-pro", "google/gemini-3.1-pro-preview"}
     for path in files_a:
@@ -169,9 +168,7 @@ def test_error_ledger_entries_are_complete_and_summary_matches():
         assert entry["status"] in allowed_status
         assert entry["split_id"] == "t1_heldout_replication_v1.0"
         assert entry["structural_fix_applied"]
-        # Piste A was replayed on deepseek-flash only: the four other families carry a null after-state
-        if entry["model_slug"] == "deepseek-flash":
-            assert entry["observed_after_v1_2"] is not None
+        assert entry["observed_after_v1_2"] is not None
         assert "sk-" not in json.dumps(entry)
 
     summary = json.loads(LEDGER_SUMMARY.read_text(encoding="utf-8"))

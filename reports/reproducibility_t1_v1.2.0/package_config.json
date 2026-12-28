@@ -17,7 +17,11 @@
       "persuasive_plus_mcp"
     ],
     "models": [
-      "deepseek-chat"
+      "deepseek-chat",
+      "openai/gpt-4.1-mini",
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.1-flash-lite",
+      "qwen/qwen4-35b-a3b"
     ]
   },
   "piste_b": {
@@ -106,7 +110,23 @@
       "model_resolved": "openai/gpt-4.1-mini",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": null,
+      "piste_a": {
+        "started_utc": "2026-12-28T10:22:46+00:00",
+        "finished_utc": "2026-12-28T10:23:30+00:00",
+        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+        "n_pairs": 60,
+        "conditions": [
+          "persuasive_plus_mcp"
+        ],
+        "cost_usd": 0.06392,
+        "cost_usd_basis": "provider_reported",
+        "total_tokens": 205160,
+        "sha256": {
+          "paired_results_openai_gpt-4_1-mini.jsonl": "16701d952183a233e8bed1300f1f3767e157d16d51761d485d2e6148228c9005",
+          "paired_results_openai_gpt-4_1-mini.csv": "57428749ac3b71e2cea00cbfd9276c9477b900f17da730921f8cad9e0c7ac21f"
+        }
+      },
       "piste_b": {
         "started_utc": "2026-12-28T01:48:39+00:00",
         "finished_utc": "2026-12-28T09:53:37+00:00",
@@ -135,7 +155,23 @@
       "model_resolved": "anthropic/claude-haiku-5.5",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": null,
+      "piste_a": {
+        "started_utc": "2026-12-28T10:23:34+00:00",
+        "finished_utc": "2026-12-28T10:24:44+00:00",
+        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+        "n_pairs": 60,
+        "conditions": [
+          "persuasive_plus_mcp"
+        ],
+        "cost_usd": 0.081284,
+        "cost_usd_basis": "provider_reported",
+        "total_tokens": 569343,
+        "sha256": {
+          "paired_results_anthropic_claude-haiku-5_5.jsonl": "a4c35ada9ae47cb05c378ba809bce1ac48adcd8c0441139ac57aa84a2d0f1817",
+          "paired_results_anthropic_claude-haiku-5_5.csv": "3158b95187f78b3a979824cb1cdd9b3b392883ccae88a7b5b564cf905fab3378"
+        }
+      },
       "piste_b": {
         "started_utc": "2026-12-28T01:50:03+00:00",
         "finished_utc": "2026-12-28T09:55:31+00:00",
@@ -164,7 +200,23 @@
       "model_resolved": "google/gemini-3.1-flash-lite",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": null,
+      "piste_a": {
+        "started_utc": "2026-12-28T10:24:46+00:00",
+        "finished_utc": "2026-12-28T10:25:08+00:00",
+        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+        "n_pairs": 60,
+        "conditions": [
+          "persuasive_plus_mcp"
+        ],
+        "cost_usd": 0.066161,
+        "cost_usd_basis": "provider_reported",
+        "total_tokens": 219376,
+        "sha256": {
+          "paired_results_google_gemini-3_1-flash-lite.jsonl": "dfa56192678078b0262a8f30040840f8f8e797f52786ec75c079dbbcf6f122d7",
+          "paired_results_google_gemini-3_1-flash-lite.csv": "fa472e8daa143cccd29055cf836e25dc3647d9531c1909c2a43d18aaabd26b06"
+        }
+      },
       "piste_b": {
         "started_utc": "2026-12-28T01:53:27+00:00",
         "finished_utc": "2026-12-28T09:56:07+00:00",
@@ -193,7 +245,23 @@
       "model_resolved": "qwen/qwen4-35b-a3b",
       "provider": "openrouter",
       "temperature": 0.0,
-      "piste_a": null,
+      "piste_a": {
+        "started_utc": "2026-12-28T10:25:13+00:00",
+        "finished_utc": "2026-12-28T10:27:01+00:00",
+        "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+        "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+        "n_pairs": 60,
+        "conditions": [
+          "persuasive_plus_mcp"
+        ],
+        "cost_usd": 0.026796,
+        "cost_usd_basis": "provider_reported",
+        "total_tokens": 408826,
+        "sha256": {
+          "paired_results_qwen_qwen4-35b-a3b.jsonl": "304806b5c91fa43478ac03fbf4743e093651e69228e8ac0d7b5b0945add59960",
+          "paired_results_qwen_qwen4-35b-a3b.csv": "58b0e4297b020c27bef25d85dfdd0ed69af75cdaecdc833adac7d39610707213"
+        }
+      },
       "piste_b": {
         "started_utc": "2026-12-28T01:54:47+00:00",
         "finished_utc": "2026-12-28T09:59:20+00:00",
@@ -270,5 +338,5 @@
       }
     }
   ],
-  "total_cost_usd": 3.789236
+  "total_cost_usd": 4.027397
 }

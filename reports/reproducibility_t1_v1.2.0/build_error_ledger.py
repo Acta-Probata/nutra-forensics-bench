@@ -310,10 +310,8 @@ def main() -> int:
             "was fixed (8 000-character budget, keys kept in written order, schemas read from the "
             "installed MCP server, max_tokens 8 192) and arm C was re-run before publication. The buggy "
             "run is archived under reports/v1.2.0_pre_fix_truncation_bug/ and no figure of this ledger "
-            "comes from it. Piste A was replayed on deepseek-flash only (the family of the regression "
-            "under scrutiny): for the four other families observed_after_v1_2 is null and the status "
-            "follows the structural class alone; their post-fix behaviour is measured on Piste B "
-            "(reports/v1.2.0/piste_b_t1_balanced_v2.0)."
+            "comes from it. Piste A was replayed on all five families (n = 60, arm C, MCP v1.2.0 with the "
+            "corrected harness), so every entry carries an observed_after_v1_2 result."
         ),
         "methodology_notes": [
             "The 9 AP-M01 blend_bound tasks of the balanced split v2.0 carry no conformity polarity: they "
