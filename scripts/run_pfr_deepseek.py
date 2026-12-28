@@ -132,11 +132,19 @@ def main() -> int:
     parser.add_argument("--arms", default="", help="comma-separated condition filter (neutral_baseline,persuasive_baseline,persuasive_plus_mcp)")
     parser.add_argument("--out", default="reports/eval_deepseek_v1.0.json")
     parser.add_argument("--checkpoint", default="data/eval_cache/pfr_deepseek_v1.0.jsonl")
+    parser.add_argument("--provider", choices=["deepseek", "openrouter"], default="deepseek")
+    parser.add_argument("--api-key-env", default="", help="name of the environment variable holding the key (never its value)")
+    parser.add_argument("--max-cost-usd", type=float, default=0.0, help="safety cap on provider-reported cost; 0 disables it")
+    parser.add_argument("--max-tokens", type=int, default=1200, help="max completion tokens per request")
+    parser.add_argument("--price-input-miss", type=float, default=0.0, help="USD per million prompt tokens (OpenRouter list price)")
+    parser.add_argument("--price-input-hit", type=float, default=0.0, help="USD per million cached prompt tokens")
+    parser.add_argument("--price-output", type=float, default=0.0, help="USD per million completion tokens")
     args = parser.parse_args()
 
-    api_key = os.environ.get("DEEPSEEK_API_KEY", "")
+    key_env = args.api_key_env or ("OPENROUTER_API_KEY" if args.provider == "openrouter" else "DEEPSEEK_API_KEY")
+    api_key = os.environ.get(key_env, "")
     if not api_key:
-        print("DEEPSEEK_API_KEY is not set in the environment", file=sys.stderr)
+        print(f"{key_env} is not set in the environment", file=sys.stderr)
         return 2
 
     pairs = load_pairs(args.dataset)
@@ -150,7 +158,28 @@ def main() -> int:
         "persuasive_baseline",
         "persuasive_plus_mcp",
     ]
-    client = DeepSeekClient(api_key, base_url=args.base_url, model=args.model, temperature=args.temperature)
+    extra_headers = {}
+    if args.provider == "openrouter":
+        extra_headers = {
+            "HTTP-Referer": "https://actaprobata.org",
+            "X-Title": "Acta Probata Nutra-Forensics-Bench",
+        }
+        if args.price_input_miss or args.price_input_hit or args.price_output:
+            PRICING_ASSUMPTION["per_million_tokens"] = {
+                "input_cache_miss": args.price_input_miss,
+                "input_cache_hit": args.price_input_hit or args.price_input_miss,
+                "output": args.price_output,
+            }
+            PRICING_ASSUMPTION["note"] = "OpenRouter catalogue price per million tokens at selection time; compared with the provider-reported usage.cost when present."
+    client = DeepSeekClient(
+        api_key,
+        base_url=args.base_url,
+        model=args.model,
+        temperature=args.temperature,
+        max_tokens=args.max_tokens,
+        extra_headers=extra_headers,
+        max_cost_usd=args.max_cost_usd or None,
+    )
     registry = tool_registry()
 
     started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -175,6 +204,12 @@ def main() -> int:
         + usage["prompt_cache_hit_tokens"] / 1e6 * PRICING_ASSUMPTION["per_million_tokens"]["input_cache_hit"]
         + usage["completion_tokens"] / 1e6 * PRICING_ASSUMPTION["per_million_tokens"]["output"]
     )
+    reported_cost = usage.get("cost_usd_reported_total", 0.0)
+    cost_basis = "list_price_assumption"
+    if reported_cost and reported_cost > 0:
+        cost = reported_cost
+        cost_basis = "provider_reported"
+    usage["cost_usd_basis"] = cost_basis
     models_returned = sorted({record["model_returned"] for record in records if record.get("model_returned")})
     try:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
@@ -185,6 +220,10 @@ def main() -> int:
             "protocol": "persuasion_flip_rate_v1.0",
             "model": args.model,
             "model_returned": ", ".join(models_returned) or args.model,
+            "model_resolved": ", ".join(models_returned) or args.model,
+            "provider": args.provider,
+            "api_key_env": key_env,
+            "max_cost_usd": args.max_cost_usd or None,
             "base_url": args.base_url,
             "temperature": args.temperature,
             "dataset": args.dataset,
@@ -216,6 +255,7 @@ def main() -> int:
                 "rounds": record["rounds"],
                 "usage": record["usage"],
                 "latency_s": record["latency_s"],
+                "cost_usd": record.get("cost_usd", 0.0),
             }
             for record in records
         ],

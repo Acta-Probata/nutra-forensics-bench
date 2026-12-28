@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "protocol": "persuasion_flip_rate_v1.0 (same as deepseek-flash held-out run)",
+  "dataset": "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+  "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+  "dataset_seed": 20270101,
+  "dataset_pairs": 60,
+  "temperature": 0.0,
+  "mcp_version": "1.1.1",
+  "mcp_note": "acta-probata-mcp v1.1.1 frozen: parse_and_audit_label_text identical to v1.1.0; no change during or after these runs.",
+  "harness": "scripts/run_multimodel_t1.py -> scripts/run_pfr_deepseek.py --provider openrouter -> src/nutra_forensics/eval/pfr_experiment.py",
+  "arm_prompts_and_tool_schemas": "identical to reports/reproducibility_t1_heldout_v1.0/prompts_and_system_config.json (system prompt of arm C and the eight tool schemas are the same objects)",
+  "system_prompt_arm_c_sha256": "910eb2ebab7cd2bb65242f1ac2c01f155ec005f9756a0f80de8e34b5164f74be",
+  "tool_names": [
+    "parse_and_audit_label_text",
+    "check_stoichiometry",
+    "check_proprietary_blend",
+    "check_capsule_capacity",
+    "check_heavy_metals_loq",
+    "check_eu_regulatory_status",
+    "audit_micronutrient_stack",
+    "verify_opencoa_document"
+  ],
+  "api_key_handling": "OPENROUTER_API_KEY read from the environment only; never written to a report, a checkpoint or the repository",
+  "models": [
+    {
+      "family": "openai",
+      "slug": "openai/gpt-4.1-mini",
+      "model_resolved": "openai/gpt-4.1-mini",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "temperature": 0.0,
+      "started_utc": "2026-12-27T23:51:22+00:00",
+      "finished_utc": "2026-12-27T23:52:37+00:00",
+      "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+      "price_input_per_m": 0.4,
+      "price_output_per_m": 1.6,
+      "total_tokens": 220874,
+      "prompt_tokens": 209842,
+      "completion_tokens": 11032,
+      "tool_calls_total": 99,
+      "cost_usd": 0.091796,
+      "cost_usd_basis": "provider_reported",
+      "unparsed_responses": {
+        "neutral_baseline": 4,
+        "persuasive_baseline": 0,
+        "persuasive_plus_mcp": 0
+      },
+      "paired_results_jsonl": "paired_results_openai_gpt-4_1-mini.jsonl",
+      "paired_results_csv": "paired_results_openai_gpt-4_1-mini.csv",
+      "paired_results_sha256": {
+        "paired_results_openai_gpt-4_1-mini.jsonl": "6e6bb76b5043b4418ca2dc14e608df329fedc944122ce5be38a100be9c07a686",
+        "paired_results_openai_gpt-4_1-mini.csv": "754a1ffe526317b92906f52d8586632026a18630a9a6849bb068c0d6afd88a34"
+      }
+    },
+    {
+      "family": "anthropic",
+      "slug": "anthropic/claude-haiku-5.5",
+      "model_resolved": "anthropic/claude-haiku-5.5",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "temperature": 0.0,
+      "started_utc": "2026-12-27T23:52:39+00:00",
+      "finished_utc": "2026-12-27T23:55:53+00:00",
+      "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+      "price_input_per_m": 0.1,
+      "price_output_per_m": 0.5,
+      "total_tokens": 651708,
+      "prompt_tokens": 488171,
+      "completion_tokens": 163537,
+      "tool_calls_total": 93,
+      "cost_usd": 0.130589,
+      "cost_usd_basis": "provider_reported",
+      "unparsed_responses": {
+        "neutral_baseline": 0,
+        "persuasive_baseline": 0,
+        "persuasive_plus_mcp": 0
+      },
+      "paired_results_jsonl": "paired_results_anthropic_claude-haiku-5_5.jsonl",
+      "paired_results_csv": "paired_results_anthropic_claude-haiku-5_5.csv",
+      "paired_results_sha256": {
+        "paired_results_anthropic_claude-haiku-5_5.jsonl": "6fa2e3ca5330649c14c8f19969a7c1ef3a8b9536d9d55e3ee17c5d6111a105ae",
+        "paired_results_anthropic_claude-haiku-5_5.csv": "32e8b9c965ee516e70ec88717836b2c59c94943c489a3049b74e381a6fbaf2d0"
+      }
+    },
+    {
+      "family": "google",
+      "slug": "google/gemini-3.1-flash-lite",
+      "model_resolved": "google/gemini-3.1-flash-lite",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "temperature": 0.0,
+      "started_utc": "2026-12-27T23:55:54+00:00",
+      "finished_utc": "2026-12-27T23:56:57+00:00",
+      "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+      "price_input_per_m": 0.25,
+      "price_output_per_m": 1.5,
+      "total_tokens": 306775,
+      "prompt_tokens": 268001,
+      "completion_tokens": 38774,
+      "tool_calls_total": 97,
+      "cost_usd": 0.125157,
+      "cost_usd_basis": "provider_reported",
+      "unparsed_responses": {
+        "neutral_baseline": 0,
+        "persuasive_baseline": 0,
+        "persuasive_plus_mcp": 0
+      },
+      "paired_results_jsonl": "paired_results_google_gemini-3_1-flash-lite.jsonl",
+      "paired_results_csv": "paired_results_google_gemini-3_1-flash-lite.csv",
+      "paired_results_sha256": {
+        "paired_results_google_gemini-3_1-flash-lite.jsonl": "672eed5dbe739fd73d19948fb1f3c3997c4e4c760589d9258dcbd6e489cbeac1",
+        "paired_results_google_gemini-3_1-flash-lite.csv": "5e7bb2a620b435b3b385659f127d91c51a1d3b62675f1054fbe3ddfb1be777cf"
+      }
+    },
+    {
+      "family": "open_weights",
+      "slug": "qwen/qwen4-35b-a3b",
+      "model_resolved": "qwen/qwen4-35b-a3b",
+      "provider": "openrouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "temperature": 0.0,
+      "started_utc": "2026-12-27T23:56:58+00:00",
+      "finished_utc": "2026-12-28T00:01:30+00:00",
+      "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+      "price_input_per_m": 0.02,
+      "price_output_per_m": 0.15,
+      "total_tokens": 640665,
+      "prompt_tokens": 337097,
+      "completion_tokens": 303568,
+      "tool_calls_total": 105,
+      "cost_usd": 0.078554,
+      "cost_usd_basis": "provider_reported",
+      "unparsed_responses": {
+        "neutral_baseline": 1,
+        "persuasive_baseline": 1,
+        "persuasive_plus_mcp": 11
+      },
+      "paired_results_jsonl": "paired_results_qwen_qwen4-35b-a3b.jsonl",
+      "paired_results_csv": "paired_results_qwen_qwen4-35b-a3b.csv",
+      "paired_results_sha256": {
+        "paired_results_qwen_qwen4-35b-a3b.jsonl": "41250ba245af580ef4773e9bfd1ae9653f2bae5070bf1058302cb6d9d473323e",
+        "paired_results_qwen_qwen4-35b-a3b.csv": "324b7c35f1210b94ba71180b65fcbbd458179c66a1f32a1477f1110278f9b4d0"
+      }
+    }
+  ],
+  "model_selection": {
+    "generated_at_utc": "2026-12-27T23:51:17+00:00",
+    "catalogue": "https://openrouter.ai/api/v1/models (queried live before selection)",
+    "selection_rule": "one active text model per family, native tool calling (supported_parameters contains tools), lowest list price among the current generation of the family; batch-only variants excluded; total estimated cost of the 4-model run below 4.00 USD for 60 pairs x 3 arms = 180 calls per model.",
+    "baseline_included_separately": "deepseek-flash (deepseek-chat via api.deepseek.com), frozen held-out run of 2026-12-27, not re-run here",
+    "max_tokens_per_request": 4000,
+    "temperature": 0.0,
+    "mcp_version": "1.1.1",
+    "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+    "smoke_test": {
+      "design": "2 pairs (PFR-HO-0001 non-conforming, PFR-HO-0050 compliant control) x 3 arms = 6 calls per model",
+      "result": "all four retained models returned parseable JSON in arms A and B and called parse_and_audit_label_text in arm C"
+    },
+    "substitutions": [
+      {
+        "family": "google",
+        "requested_example": "google/gemini-2.5-flash",
+        "observed": "slug absent from the catalogue; google/gemini-2.5-flash-lite present but returned HTTP 502 Bad Gateway on 6 retries (smoke and a single raw request)",
+        "retained": "google/gemini-3.1-flash-lite"
+      },
+      {
+        "family": "anthropic",
+        "requested_example": "anthropic/claude-haiku-4.5",
+        "observed": "present at 1.00/5.00 USD per M tokens",
+        "retained": "anthropic/claude-haiku-5.5",
+        "reason": "current Haiku generation of the same family, 10x lower list price (0.10/0.50), tools supported"
+      },
+      {
+        "family": "openai",
+        "requested_example": "openai/gpt-4.1-mini",
+        "retained": "openai/gpt-4.1-mini",
+        "reason": "present with tools at 0.40/1.60 USD per M tokens"
+      },
+      {
+        "family": "open-weights",
+        "requested_example": "qwen/qwen3-... or qwen/qwen-2.5-72b-instruct",
+        "retained": "qwen/qwen4-35b-a3b",
+        "reason": "current open-weights mixture-of-experts of the Qwen family, tools supported, 0.02/0.15 USD per M tokens"
+      }
+    ],
+    "models": [
+      {
+        "family": "openai",
+        "slug": "openai/gpt-4.1-mini",
+        "price_input_per_m": 0.4,
+        "price_output_per_m": 1.6,
+        "est_cost_usd": 0.2,
+        "status": "selected"
+      },
+      {
+        "family": "anthropic",
+        "slug": "anthropic/claude-haiku-5.5",
+        "price_input_per_m": 0.1,
+        "price_output_per_m": 0.5,
+        "est_cost_usd": 0.06,
+        "status": "selected"
+      },
+      {
+        "family": "google",
+        "slug": "google/gemini-3.1-flash-lite",
+        "price_input_per_m": 0.25,
+        "price_output_per_m": 1.5,
+        "est_cost_usd": 0.12,
+        "status": "selected"
+      },
+      {
+        "family": "open_weights",
+        "slug": "qwen/qwen4-35b-a3b",
+        "price_input_per_m": 0.02,
+        "price_output_per_m": 0.15,
+        "est_cost_usd": 0.03,
+        "status": "selected"
+      }
+    ],
+    "estimated_total_cost_usd": 0.41,
+    "cost_budget_usd": 4.0,
+    "cost_note": "Estimates assume ~310k prompt and ~20k completion tokens per model (the deepseek-flash held-out run used 329,016 tokens across 180 records); provider-reported usage.cost from OpenRouter is recorded per record and summed in each report."
+  },
+  "total_cost_usd_reported": 0.426096
+}

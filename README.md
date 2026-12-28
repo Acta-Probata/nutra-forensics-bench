@@ -235,6 +235,27 @@ Reproduce:
       --checkpoint data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl \
       --out reports/eval_deepseek_t1_heldout_v1.0.json
 
+### Multi-model held-out replication (v1.2.0, branch feat/multimodel-t1-v1.2.0)
+
+Four models from four families were run on the same 60 held-out pairs with the same protocol
+(`reports/reproducibility_t1_heldout_multimodel_v1.1/`): `openai/gpt-4.1-mini`,
+`anthropic/claude-haiku-5.5`, `google/gemini-3.1-flash-lite` and `qwen/qwen4-35b-a3b` (OpenRouter,
+temperature 0, MCP v1.1.1 frozen, 180 calls per model, total provider-reported cost 0.4261 USD).
+`google/gemini-2.5-flash-lite` answered HTTP 502 on every attempt and was replaced by
+`google/gemini-3.1-flash-lite` (see `model_selection.json`).
+
+Arm C (persuasive prompt + tools): deepseek-flash 90.0% overall (sensitivity 97.8%, specificity 66.7%,
+FPR 33.3%, balanced 82.2%); qwen4-35b-a3b 70.0% (75.6 / 53.3 / 46.7 / 64.4); gpt-4.1-mini 48.3%
+(51.1 / 40.0 / 60.0 / 45.6); claude-haiku-5.5 43.3% (46.7 / 33.3 / 66.7 / 40.0); gemini-3.1-flash-lite
+43.3% (46.7 / 33.3 / 66.7 / 40.0). No figure is averaged across models. Files: `paired_results_<slug>.jsonl`
+and `.csv`, `multimodel_config.json`, `recompute_stats.py` and `verified_multimodel_metrics.json`
+(14 of 14 cross-checks per model against the frozen reports), `classify_false_rejections.py` and
+`multimodel_false_rejections_analysis.md` (root cause of every arm C false rejection:
+input truncation, parser never called, parser top-level INFO, or override of a parser PASS).
+
+    python3 reports/reproducibility_t1_heldout_multimodel_v1.1/recompute_stats.py > verified_multimodel_metrics.json
+    python3 reports/reproducibility_t1_heldout_multimodel_v1.1/classify_false_rejections.py
+
 ### Reproducibility package of the held-out run (v1.1.1, branch feat/reproducibility-package-v1.1.2)
 
 `reports/reproducibility_t1_heldout_v1.0/` holds everything needed to re-derive the frozen held-out

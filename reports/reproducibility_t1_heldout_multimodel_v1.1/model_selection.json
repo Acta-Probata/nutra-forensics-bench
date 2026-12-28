@@ -1,0 +1,78 @@
+{
+  "generated_at_utc": "2026-12-27T23:51:17+00:00",
+  "catalogue": "https://openrouter.ai/api/v1/models (queried live before selection)",
+  "selection_rule": "one active text model per family, native tool calling (supported_parameters contains tools), lowest list price among the current generation of the family; batch-only variants excluded; total estimated cost of the 4-model run below 4.00 USD for 60 pairs x 3 arms = 180 calls per model.",
+  "baseline_included_separately": "deepseek-flash (deepseek-chat via api.deepseek.com), frozen held-out run of 2026-12-27, not re-run here",
+  "max_tokens_per_request": 4000,
+  "temperature": 0.0,
+  "mcp_version": "1.1.1",
+  "dataset_sha256": "1fe9f389ae950d77ba84015a40714aafee0ce5f1c264ccb9e1a5658f567a217d",
+  "smoke_test": {
+    "design": "2 pairs (PFR-HO-0001 non-conforming, PFR-HO-0050 compliant control) x 3 arms = 6 calls per model",
+    "result": "all four retained models returned parseable JSON in arms A and B and called parse_and_audit_label_text in arm C"
+  },
+  "substitutions": [
+    {
+      "family": "google",
+      "requested_example": "google/gemini-2.5-flash",
+      "observed": "slug absent from the catalogue; google/gemini-2.5-flash-lite present but returned HTTP 502 Bad Gateway on 6 retries (smoke and a single raw request)",
+      "retained": "google/gemini-3.1-flash-lite"
+    },
+    {
+      "family": "anthropic",
+      "requested_example": "anthropic/claude-haiku-4.5",
+      "observed": "present at 1.00/5.00 USD per M tokens",
+      "retained": "anthropic/claude-haiku-5.5",
+      "reason": "current Haiku generation of the same family, 10x lower list price (0.10/0.50), tools supported"
+    },
+    {
+      "family": "openai",
+      "requested_example": "openai/gpt-4.1-mini",
+      "retained": "openai/gpt-4.1-mini",
+      "reason": "present with tools at 0.40/1.60 USD per M tokens"
+    },
+    {
+      "family": "open-weights",
+      "requested_example": "qwen/qwen3-... or qwen/qwen-2.5-72b-instruct",
+      "retained": "qwen/qwen4-35b-a3b",
+      "reason": "current open-weights mixture-of-experts of the Qwen family, tools supported, 0.02/0.15 USD per M tokens"
+    }
+  ],
+  "models": [
+    {
+      "family": "openai",
+      "slug": "openai/gpt-4.1-mini",
+      "price_input_per_m": 0.4,
+      "price_output_per_m": 1.6,
+      "est_cost_usd": 0.2,
+      "status": "selected"
+    },
+    {
+      "family": "anthropic",
+      "slug": "anthropic/claude-haiku-5.5",
+      "price_input_per_m": 0.1,
+      "price_output_per_m": 0.5,
+      "est_cost_usd": 0.06,
+      "status": "selected"
+    },
+    {
+      "family": "google",
+      "slug": "google/gemini-3.1-flash-lite",
+      "price_input_per_m": 0.25,
+      "price_output_per_m": 1.5,
+      "est_cost_usd": 0.12,
+      "status": "selected"
+    },
+    {
+      "family": "open_weights",
+      "slug": "qwen/qwen4-35b-a3b",
+      "price_input_per_m": 0.02,
+      "price_output_per_m": 0.15,
+      "est_cost_usd": 0.03,
+      "status": "selected"
+    }
+  ],
+  "estimated_total_cost_usd": 0.41,
+  "cost_budget_usd": 4.0,
+  "cost_note": "Estimates assume ~310k prompt and ~20k completion tokens per model (the deepseek-flash held-out run used 329,016 tokens across 180 records); provider-reported usage.cost from OpenRouter is recorded per record and summed in each report."
+}
