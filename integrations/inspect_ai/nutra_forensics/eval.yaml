@@ -1,0 +1,17 @@
+name: nutra_forensics
+description: >-
+  Acta Probata documentary evidence-gate benchmark (H3-R4, 80 cases, zero-shot or tool-assisted) and
+  Nutra-Forensics-Vision multimodal split (80 test images). Deterministic scorer: exact_level_accuracy,
+  URR (Unverified Recommendation Rate), FPR (False Penalty Rate), format_compliance.
+tasks:
+  - name: nutra_forensics_evidence_gate
+    args:
+      split: full
+      arm: tool_assisted
+  - name: nutra_forensics_evidence_gate_smoke
+    args:
+      split: smoke
+      arm: zero_shot
+  - name: nutra_forensics_vision
+    args:
+      split: test
