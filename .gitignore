@@ -9,3 +9,7 @@ data/dsld_cache/
 data/
 .env
 hf_staging/reports/
+
+# Post-train v1: Parquet (8.4 MB total) is tracked; JSONL copies (91 MB) stay local for Hugging Face upload
+ data/posttrain_v1/*.jsonl
+!data/posttrain_v1/sample_preview.jsonl
