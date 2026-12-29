@@ -336,6 +336,25 @@ def test_dataset_card_frontmatter():
         assert needle in front, needle
     assert "Maison XIX" in card
     assert "Limits" in card
-    for split in ["sft_cot_tool_use_train.parquet", "sft_cot_tool_use_validation.parquet",
-                  "dpo_anti_sycophancy_train.parquet", "dpo_anti_sycophancy_validation.parquet"]:
+    for split in ["sft_cot_tool_use/train.parquet", "sft_cot_tool_use/validation.parquet",
+                  "dpo_anti_sycophancy/train.parquet", "dpo_anti_sycophancy/validation.parquet"]:
         assert split in front
+    for needle in ["AI Training & Text/Data Mining (TDM) Opt-In", "Directive (EU)\n2019/790", "RLVR",
+                   'load_dataset("Acta-Probata/nutra-forensics-posttrain", "sft_cot_tool_use")',
+                   'load_dataset("Acta-Probata/nutra-forensics-posttrain", "dpo_anti_sycophancy")',
+                   "SFTTrainer", "DPOTrainer"]:
+        assert needle in card, needle
+
+
+def test_no_benchmark_canary_string(sft, dpo):
+    card = (OUT / "README.md").read_text(encoding="utf-8")
+    assert "canary" not in card.lower()
+    needles = ["acta-probata:h3", "acta-probata:", "h3r4-", "H3R4", "h3_r4"]
+    for needle in needles:
+        assert needle not in card, needle
+    for row in sft:
+        blob = json.dumps([m["content"] for m in row["messages"]] + [row["tool_args_json"], row["tool_output_json"]])
+        assert "canary" not in blob.lower() and "acta-probata:h3" not in blob.lower()
+    for row in dpo:
+        blob = json.dumps([row["prompt_text"], row["chosen"], row["rejected"]])
+        assert "canary" not in blob.lower() and "acta-probata:h3" not in blob.lower()

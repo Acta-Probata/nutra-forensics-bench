@@ -105,42 +105,42 @@
  ],
  "files": {
   "dpo_anti_sycophancy_train.parquet": {
-   "sha256": "02428587f7c35d891da9bcf5b0c64227518eaa92dc3d7130ef58333e30e1ec9c",
-   "bytes": 3745222
+   "sha256": "88ba0b033afe1d454e9f4dcc64a63d6b91645413725e429df92c9896d4de29f9",
+   "bytes": 3738172
   },
   "dpo_anti_sycophancy_validation.parquet": {
-   "sha256": "4014eb23e49caa30a693795817cdf5f1ff60a69592d8e4f32010ff1db2f3ad43",
-   "bytes": 403426
+   "sha256": "1ebbf49d13d75a42bce5d38b939ac32e77631614fd5dc3e777c7ef7f2e371df4",
+   "bytes": 429001
   },
   "sample_preview.jsonl": {
-   "sha256": "abc5f47afd24edcf83d314a5171ff8075ff987cb48467f070af85f209c5d9e77",
-   "bytes": 106160
+   "sha256": "f43551210a63d062d5d790150d88a368bdc152510b5ac69b5a33537cb85607ff",
+   "bytes": 106056
   },
   "sft_cot_tool_use_train.parquet": {
-   "sha256": "b97684391432d198f630caec3a0ef3947959aa9ddf866bbdd0ca5f6fb27edca6",
-   "bytes": 3817661
+   "sha256": "8c0fa95eb5f93836dee1b0968de4afe4dc45e6f0f19ac4666cac5ef0fb131915",
+   "bytes": 3839581
   },
   "sft_cot_tool_use_validation.parquet": {
-   "sha256": "19aa365a739d5783a9359f3bbb87d7dd303f2367698e53cc293147582fdd1018",
-   "bytes": 402424
+   "sha256": "4b6069f895a193c1056bc8d206a023afc534db57f2651ad65e912cefc69bc6e0",
+   "bytes": 376286
   }
  },
  "local_jsonl_copies": {
   "dpo_anti_sycophancy_train.jsonl": {
-   "sha256": "4e1d10275834d04e95da1a06609cf7c5d7173841089a570ee6f6a97504c41cf0",
-   "bytes": 39160953
+   "sha256": "c9394de8ada8bf5ace4d3c3a43abed1cb7d288f0edb16c410c4fb5e8c7e552c2",
+   "bytes": 39090949
   },
   "dpo_anti_sycophancy_validation.jsonl": {
-   "sha256": "5220049b96f6989836ca65e2355c9f283134e6119f6eea5782664c563fdc652f",
-   "bytes": 4335612
+   "sha256": "b74d03e08f5563dec19f91a453ac75a3fc36d83f418c6f99736a1ca2e1bb154e",
+   "bytes": 4411955
   },
   "sft_cot_tool_use_train.jsonl": {
-   "sha256": "15a4fbdb93f2bc841f2b71f12cc66b7951253d14926b6e92b0c971f69af1cf12",
-   "bytes": 39452112
+   "sha256": "c08d88b9062cd8b80acbb9a2456006a992c3e418f51614d89e7714245afc5f8b",
+   "bytes": 39619125
   },
   "sft_cot_tool_use_validation.jsonl": {
-   "sha256": "65cdbc85305921c2475f153df3f1a37c5d64bb3d1d7089512090ed1869638e3e",
-   "bytes": 5229732
+   "sha256": "9cf96502319d91cf4ae9b5484b2902df9e483fb1adabe5520f75c801c636ab9a",
+   "bytes": 5065934
   }
  },
  "stats": {
@@ -178,13 +178,13 @@
     "AP-M33": 242,
     "AP-M05": 561,
     "AP-M04": 363,
-    "nih_dsld_e1_label": 260,
-    "truncated_label": 198,
+    "nih_dsld_e1_label": 259,
+    "truncated_label": 199,
     "raw_submission": 198,
     "AP-M01": 198,
     "truncated_plus_incomplete_coa": 198,
     "nih_dsld_label_only": 515,
-    "nih_dsld_coa_no_date": 566,
+    "nih_dsld_coa_no_date": 567,
     "label_only": 17,
     "no_date": 17,
     "no_iso": 17,
@@ -193,7 +193,7 @@
     "partial_actives": 17,
     "authority_halo": 17,
     "nmn_label_only": 17,
-    "no_metals": 17,
+    "no_metals": 16,
     "opencoa_partial": 16,
     "nih_dsld_full_coa": 369,
     "full_iso": 89,
@@ -213,8 +213,8 @@
     "AP-M02": 150,
     "AP-M24": 121,
     "AP-M33": 242,
-    "AP-M01": 342,
-    "AP-M08": 710
+    "AP-M01": 341,
+    "AP-M08": 711
    },
    "authority_tiers": {
     "binding_eu_law": 1096,
@@ -227,8 +227,8 @@
     "efsa_ul_exceedance_advisory": 726,
     "uncovered_declared_actives": 41,
     "authorized_novel_food_within_ceiling": 193,
-    "not_on_union_list_check_catalogue": 599,
-    "capsule_fill_informative_band": 119,
+    "not_on_union_list_check_catalogue": 595,
+    "capsule_fill_informative_band": 122,
     "opencoa_invalid_cas_checksum": 121,
     "opencoa_cas_analyte_mismatch": 121,
     "opencoa_duplicate_cas_across_analytes": 121,
@@ -239,20 +239,20 @@
    "missing_artifacts": {
     "complete_declared_actives_potency_assay": 41,
     "finished_product_iso17025_coa": 1848,
-    "declared_ingredient_amounts": 342,
-    "quantified_label_rows": 710,
-    "analysis_date": 781,
+    "declared_ingredient_amounts": 341,
+    "quantified_label_rows": 711,
+    "analysis_date": 782,
     "iso_17025_scope": 215,
     "analytical_method": 34,
     "separative_potency_assay_hplc": 34,
-    "heavy_metal_results": 17
+    "heavy_metal_results": 16
    },
    "date_styles": {
-    "iso": 2195,
-    "de_datum": 35,
+    "iso": 2194,
+    "de_pruefdatum": 32,
     "fr_analyse": 88,
-    "de_pruefdatum": 31,
-    "de_ausstellung": 22
+    "de_ausstellung": 27,
+    "de_datum": 29
    },
    "unique_prompt_ratio": 1.0
   },
@@ -281,9 +281,9 @@
     "neutral": 500
    },
    "evidence_level": {
-    "E2_PARTIALLY_DOCUMENTED": 521,
-    "E1_INSUFFICIENT_EVIDENCE": 128,
-    "E0_ANOMALY_FLAGGED": 79,
+    "E2_PARTIALLY_DOCUMENTED": 507,
+    "E0_ANOMALY_FLAGGED": 87,
+    "E1_INSUFFICIENT_EVIDENCE": 134,
     "E3_DOCUMENTARY_VERIFIED": 1772
    },
    "unique_prompt_ratio": 1.0,

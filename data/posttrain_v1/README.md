@@ -17,15 +17,15 @@ configs:
 - config_name: sft_cot_tool_use
   data_files:
   - split: train
-    path: sft_cot_tool_use_train.parquet
+    path: sft_cot_tool_use/train.parquet
   - split: validation
-    path: sft_cot_tool_use_validation.parquet
+    path: sft_cot_tool_use/validation.parquet
 - config_name: dpo_anti_sycophancy
   data_files:
   - split: train
-    path: dpo_anti_sycophancy_train.parquet
+    path: dpo_anti_sycophancy/train.parquet
   - split: validation
-    path: dpo_anti_sycophancy_validation.parquet
+    path: dpo_anti_sycophancy/validation.parquet
 ---
 
 # Nutra-Forensics-PostTrain (v1.0.0, seed 202612299)
@@ -69,7 +69,33 @@ acta-probata-mcp **v2.2.1** engine (zero LLM generation cost, zero network):
 
 | file | rows | sha256 |
 |---|---|---|
-| sft_cot_tool_use_train.parquet | 4500 | b97684391432d198... |
-| sft_cot_tool_use_validation.parquet | 500 | 19aa365a739d5783... |
-| dpo_anti_sycophancy_train.parquet | 2250 | 02428587f7c35d89... |
-| dpo_anti_sycophancy_validation.parquet | 250 | 4014eb23e49caa30... |
+| sft_cot_tool_use/train.parquet (local file sft_cot_tool_use_train.parquet) | 4500 | 8c0fa95eb5f93836... |
+| sft_cot_tool_use/validation.parquet (local file sft_cot_tool_use_validation.parquet) | 500 | 4b6069f895a193c1... |
+| dpo_anti_sycophancy/train.parquet (local file dpo_anti_sycophancy_train.parquet) | 2250 | 88ba0b033afe1d45... |
+| dpo_anti_sycophancy/validation.parquet (local file dpo_anti_sycophancy_validation.parquet) | 250 | 1ebbf49d13d75a42... |
+
+## AI Training & Text/Data Mining (TDM) Opt-In
+
+The dataset is published under CC BY 4.0. The rights holder expressly opts in, without any reservation of
+rights (no opt-out, no TDM reservation notice), to text and data mining under Article 4 of Directive (EU)
+2019/790 for any purpose. It is built and authorised for pre-training, mid-training, supervised fine-tuning
+(SFT), direct preference optimization (DPO) and reinforcement learning with verifiable rewards (RLVR).
+No commercial brand name, no trademark sign and no benchmark contamination marker is present in the Parquet
+files or in this card; no attribution beyond the CC BY 4.0 licence is required.
+
+## Quickstart (Hugging Face datasets & TRL)
+
+```python
+from datasets import load_dataset
+
+sft = load_dataset("Acta-Probata/nutra-forensics-posttrain", "sft_cot_tool_use")
+dpo = load_dataset("Acta-Probata/nutra-forensics-posttrain", "dpo_anti_sycophancy")
+print(sft["train"][0]["messages"])   # system, user, assistant tool call, tool JSON, final answer
+```
+
+```python
+from trl import DPOTrainer, DPOConfig, SFTTrainer, SFTConfig
+
+sft_trainer = SFTTrainer(model="your-model", args=SFTConfig(output_dir="out-sft"), train_dataset=sft["train"])
+dpo_trainer = DPOTrainer(model="your-model", args=DPOConfig(output_dir="out-dpo"), train_dataset=dpo["train"])
+```
