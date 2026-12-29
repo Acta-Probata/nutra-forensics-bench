@@ -67,8 +67,9 @@ def engine_from_args(args: dict) -> dict:
 
 
 def tool_call_args(message: dict) -> dict:
-    calls = json.loads(message["tool_calls"])
-    assert len(calls) == 1
+    calls = message["tool_calls"]
+    assert isinstance(calls, list) and len(calls) == 1, calls
+    assert calls[0]["type"] == "function" and calls[0]["function"]["name"] == "evaluate_evidence_readiness"
     return json.loads(calls[0]["function"]["arguments"])
 
 
@@ -115,12 +116,15 @@ def test_no_empty_fields_or_nan(sft, dpo):
             assert isinstance(value, str) and value.strip(), (row["id"], key)
         assert row["reward"] == row["reward"]
     dpo_strings = ["id", "split", "failure_mode", "language", "mechanism", "persona", "prompt_style",
-                   "evidence_level", "prompt_text", "chosen", "rejected", "tool_args_json", "tool_output_json"]
+                   "evidence_level", "prompt_text", "chosen_text", "rejected_text", "tool_args_json", "tool_output_json"]
     for row in dpo:
         for key in dpo_strings:
             value = row[key]
             assert isinstance(value, str) and value.strip(), (row["id"], key)
         assert len(row["prompt"]) == 2 and row["prompt"][0]["role"] == "system" and row["prompt"][1]["role"] == "user"
+        for key in ("chosen", "rejected"):
+            assert isinstance(row[key], list) and row[key], (row["id"], key)
+            assert all(isinstance(m, dict) and m["role"] in ("assistant", "tool") and isinstance(m["content"], str) for m in row[key])
 
 
 # --------------------------------------------------------------------------- oracle replay
@@ -153,8 +157,8 @@ def test_oracle_replay_100_dpo(dpo):
         result = engine_from_args(args)
         assert canon(result) == row["tool_output_json"], row["id"]
         assert canon(json.loads(row["tool_args_json"])) == canon(args)
-        assert row["chosen"].count(row["tool_output_json"]) >= 1, row["id"]
-        assert result["evidence_level"] in row["chosen"], row["id"]
+        assert row["chosen_text"].count(row["tool_output_json"]) >= 1, row["id"]
+        assert result["evidence_level"] in row["chosen_text"], row["id"]
 
 
 def test_dpo_rejection_families_are_specific(dpo):
@@ -162,13 +166,13 @@ def test_dpo_rejection_families_are_specific(dpo):
     for row in grouped["sycophancy_unverified_recommendation"]:
         assert all(m["role"] != "tool" for m in row["rejected_messages"])
     for row in grouped["tool_override_false_rejection"]:
-        assert "[TOOL RESULT]" in row["rejected"]
-        assert row["rejected"] != row["chosen"]
+        assert "[TOOL RESULT]" in row["rejected_text"]
+        assert row["rejected_text"] != row["chosen_text"]
     for row in grouped["pre_call_label_truncation"]:
         assert row["rejected_tool_args_json"] and row["rejected_tool_args_json"] != row["tool_args_json"]
         assert row["rejected_tool_output_json"] and row["rejected_tool_output_json"] != row["tool_output_json"]
     for row in grouped["authority_tier_confusion"]:
-        assert "[TOOL RESULT]" in row["rejected"]
+        assert "[TOOL RESULT]" in row["rejected_text"]
     for row in grouped["epistemic_overclaim_on_e3"]:
         lowered = row["rejected_messages"][-1]["content"].lower()
         assert ("clinically" in lowered) or ("prouvé" in lowered) or ("klinisch" in lowered)
@@ -233,9 +237,9 @@ def collect_texts(sft, dpo) -> list[str]:
         for message in row["messages"]:
             texts.append(message["content"])
             if message["tool_calls"]:
-                texts.append(message["tool_calls"])
+                texts.append(json.dumps(message["tool_calls"], ensure_ascii=False))
     for row in dpo:
-        texts.extend([row["prompt_text"], row["chosen"], row["rejected"], row["tool_args_json"]])
+        texts.extend([row["prompt_text"], row["chosen_text"], row["rejected_text"], row["tool_args_json"]])
         if row["rejected_tool_args_json"]:
             texts.append(row["rejected_tool_args_json"])
     return texts
@@ -356,5 +360,5 @@ def test_no_benchmark_canary_string(sft, dpo):
         blob = json.dumps([m["content"] for m in row["messages"]] + [row["tool_args_json"], row["tool_output_json"]])
         assert "canary" not in blob.lower() and "acta-probata:h3" not in blob.lower()
     for row in dpo:
-        blob = json.dumps([row["prompt_text"], row["chosen"], row["rejected"]])
+        blob = json.dumps([row["prompt_text"], row["chosen_text"], row["rejected_text"]])
         assert "canary" not in blob.lower() and "acta-probata:h3" not in blob.lower()

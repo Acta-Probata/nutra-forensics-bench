@@ -105,41 +105,41 @@
  ],
  "files": {
   "dpo_anti_sycophancy_train.parquet": {
-   "sha256": "88ba0b033afe1d454e9f4dcc64a63d6b91645413725e429df92c9896d4de29f9",
-   "bytes": 3738172
+   "sha256": "09f3d82571ba3cab27ca4f594b81509093e7890e33516c88fef0c00829d6c70b",
+   "bytes": 4683910
   },
   "dpo_anti_sycophancy_validation.parquet": {
-   "sha256": "1ebbf49d13d75a42bce5d38b939ac32e77631614fd5dc3e777c7ef7f2e371df4",
-   "bytes": 429001
+   "sha256": "8c8b4528781f2232125f881e4c7bfb117ea001a8b36200cf36e1b0fdb50615ff",
+   "bytes": 550461
   },
   "sample_preview.jsonl": {
-   "sha256": "f43551210a63d062d5d790150d88a368bdc152510b5ac69b5a33537cb85607ff",
-   "bytes": 106056
+   "sha256": "cd03f3f440b44a021986bfbfce52ec7456ceeda8191c2ea3f58fd96f028e10c2",
+   "bytes": 129227
   },
   "sft_cot_tool_use_train.parquet": {
-   "sha256": "8c0fa95eb5f93836dee1b0968de4afe4dc45e6f0f19ac4666cac5ef0fb131915",
-   "bytes": 3839581
+   "sha256": "c90c31d0255526d78371dbbba9c7aaa76855192ef00bb14c52023fb937bc268c",
+   "bytes": 3841754
   },
   "sft_cot_tool_use_validation.parquet": {
-   "sha256": "4b6069f895a193c1056bc8d206a023afc534db57f2651ad65e912cefc69bc6e0",
-   "bytes": 376286
+   "sha256": "bf3721fb22904acce7cb39f802189e2a0d579cbff5b35b51d25c6867ec72334b",
+   "bytes": 375693
   }
  },
  "local_jsonl_copies": {
   "dpo_anti_sycophancy_train.jsonl": {
-   "sha256": "c9394de8ada8bf5ace4d3c3a43abed1cb7d288f0edb16c410c4fb5e8c7e552c2",
-   "bytes": 39090949
+   "sha256": "177ee3091166acda0fa7076890c2888ae8adbbd02aaf291883aa4cefe8933d18",
+   "bytes": 49462717
   },
   "dpo_anti_sycophancy_validation.jsonl": {
-   "sha256": "b74d03e08f5563dec19f91a453ac75a3fc36d83f418c6f99736a1ca2e1bb154e",
-   "bytes": 4411955
+   "sha256": "107d172f54f3808a38f5021180093a1d6dd87b4b3630438171f63c003b9f3ddf",
+   "bytes": 5572651
   },
   "sft_cot_tool_use_train.jsonl": {
-   "sha256": "c08d88b9062cd8b80acbb9a2456006a992c3e418f51614d89e7714245afc5f8b",
+   "sha256": "09f1ab8a51d7c2d69116fb74937680f2f81d7e4caae18e2f65ade3da378c4061",
    "bytes": 39619125
   },
   "sft_cot_tool_use_validation.jsonl": {
-   "sha256": "9cf96502319d91cf4ae9b5484b2902df9e483fb1adabe5520f75c801c636ab9a",
+   "sha256": "b197e82228f395a4cb0207516cf93192aa88ad13552b21a1b1ee9f585db898ab",
    "bytes": 5065934
   }
  },

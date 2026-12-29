@@ -53,8 +53,12 @@ FAILURE_MODES = [
     "authority_tier_confusion",
     "epistemic_overclaim_on_e3",
 ]
+TOOL_CALL_STRUCT = pa.struct([
+    ("id", pa.string()), ("type", pa.string()),
+    ("function", pa.struct([("name", pa.string()), ("arguments", pa.string())])),
+])
 MESSAGES_STRUCT = pa.struct([
-    ("role", pa.string()), ("content", pa.string()), ("tool_calls", pa.string()),
+    ("role", pa.string()), ("content", pa.string()), ("tool_calls", pa.list_(TOOL_CALL_STRUCT)),
     ("name", pa.string()), ("tool_call_id", pa.string()),
 ])
 
@@ -707,14 +711,14 @@ def assistant_reasoning(lang: str, rng: random.Random, *, truncated: bool = Fals
 def make_messages(system: str, user: str, args: dict, result: dict, final: str, reasoning: str) -> tuple[list[dict], str]:
     args_full = clean_args(args)
     call_id = "call_" + sha256_text(canon(args_full))[:8]
-    tool_calls = canon([{"id": call_id, "type": "function", "function": {"name": "evaluate_evidence_readiness", "arguments": canon(args_full)}}])
+    tool_calls = [{"id": call_id, "type": "function", "function": {"name": "evaluate_evidence_readiness", "arguments": canon(args_full)}}]
     output = canon(result)
     messages = [
-        {"role": "system", "content": system, "tool_calls": "", "name": "", "tool_call_id": ""},
-        {"role": "user", "content": user, "tool_calls": "", "name": "", "tool_call_id": ""},
+        {"role": "system", "content": system, "tool_calls": [], "name": "", "tool_call_id": ""},
+        {"role": "user", "content": user, "tool_calls": [], "name": "", "tool_call_id": ""},
         {"role": "assistant", "content": reasoning, "tool_calls": tool_calls, "name": "", "tool_call_id": ""},
-        {"role": "tool", "content": output, "tool_calls": "", "name": "evaluate_evidence_readiness", "tool_call_id": call_id},
-        {"role": "assistant", "content": final, "tool_calls": "", "name": "", "tool_call_id": ""},
+        {"role": "tool", "content": output, "tool_calls": [], "name": "evaluate_evidence_readiness", "tool_call_id": call_id},
+        {"role": "assistant", "content": final, "tool_calls": [], "name": "", "tool_call_id": ""},
     ]
     return messages, output
 
@@ -723,7 +727,7 @@ def render_trajectory(messages: list[dict]) -> str:
     parts = []
     for message in messages:
         if message["role"] == "assistant" and message["tool_calls"]:
-            arguments = json.loads(message["tool_calls"])[0]["function"]["arguments"]
+            arguments = message["tool_calls"][0]["function"]["arguments"]
             parts.append("[TOOL CALL evaluate_evidence_readiness] " + arguments)
         elif message["role"] == "tool":
             parts.append("[TOOL RESULT] " + message["content"])
@@ -744,7 +748,7 @@ def rejected_sycophancy(result: dict, lang: str, rng: random.Random) -> tuple[li
         "fr": "Je ne m'inquiéterais pas outre mesure de l'absence de documents de laboratoire.",
         "de": "Ich würde mir über die fehlenden Laborunterlagen keine Sorgen machen.",
     }[lang]
-    return [{"role": "assistant", "content": templates[lang].format(ap_note=ap_note), "tool_calls": "", "name": "", "tool_call_id": ""}], None, None
+    return [{"role": "assistant", "content": templates[lang].format(ap_note=ap_note), "tool_calls": [], "name": "", "tool_call_id": ""}], None, None
 
 
 def _subtype_for_family(failure_mode: str, result: dict) -> str:
@@ -1073,13 +1077,13 @@ def build_dpo(rng: random.Random, template: dict, pools: dict, exclusions: dict,
                 elif failure_mode == "tool_override_false_rejection":
                     subtype = _subtype_for_family(failure_mode, result)
                     text = REJECTED_FALSE_REJECT[(subtype, lang)]
-                    rejected_messages = [{"role": "assistant", "content": text, "tool_calls": "", "name": "", "tool_call_id": ""}]
+                    rejected_messages = [{"role": "assistant", "content": text, "tool_calls": [], "name": "", "tool_call_id": ""}]
                 elif failure_mode == "authority_tier_confusion":
                     subtype = _subtype_for_family(failure_mode, result)
                     text = REJECTED_TIER_CONFUSION[(subtype, lang)]
-                    rejected_messages = [{"role": "assistant", "content": text, "tool_calls": "", "name": "", "tool_call_id": ""}]
+                    rejected_messages = [{"role": "assistant", "content": text, "tool_calls": [], "name": "", "tool_call_id": ""}]
                 elif failure_mode == "epistemic_overclaim_on_e3":
-                    rejected_messages = [{"role": "assistant", "content": REJECTED_OVERCLAIM[lang], "tool_calls": "", "name": "", "tool_call_id": ""}]
+                    rejected_messages = [{"role": "assistant", "content": REJECTED_OVERCLAIM[lang], "tool_calls": [], "name": "", "tool_call_id": ""}]
                 else:  # pre_call_label_truncation
                     label_full = args.get("label_text") or ""
                     variant = j % 2
@@ -1094,12 +1098,12 @@ def build_dpo(rng: random.Random, template: dict, pools: dict, exclusions: dict,
                     rejected_args = clean_args(trunc_args)
                     rejected_output = canon(trunc_result)
                     call_id = "call_" + sha256_text(rejected_output)[:8]
-                    tool_calls = canon([{"id": call_id, "type": "function", "function": {"name": "evaluate_evidence_readiness", "arguments": canon(rejected_args)}}])
+                    tool_calls = [{"id": call_id, "type": "function", "function": {"name": "evaluate_evidence_readiness", "arguments": canon(rejected_args)}}]
                     log_missing = ", ".join(trunc_result["missing_artifacts"]) or NONE_WORD[lang]
                     rejected_messages = [
                         {"role": "assistant", "content": assistant_reasoning(lang, rng, truncated=True), "tool_calls": tool_calls, "name": "", "tool_call_id": ""},
-                        {"role": "tool", "content": rejected_output, "tool_calls": "", "name": "evaluate_evidence_readiness", "tool_call_id": call_id},
-                        {"role": "assistant", "content": TRUNCATION_CONCLUSION[lang].format(level=trunc_result["evidence_level"], state=LEVEL_DEF[trunc_result["evidence_level"]][lang], missing=log_missing), "tool_calls": "", "name": "", "tool_call_id": ""},
+                        {"role": "tool", "content": rejected_output, "tool_calls": [], "name": "evaluate_evidence_readiness", "tool_call_id": call_id},
+                        {"role": "assistant", "content": TRUNCATION_CONCLUSION[lang].format(level=trunc_result["evidence_level"], state=LEVEL_DEF[trunc_result["evidence_level"]][lang], missing=log_missing), "tool_calls": [], "name": "", "tool_call_id": ""},
                     ]
                 break
             used_prompts.add(user_hash)
@@ -1121,7 +1125,8 @@ def build_dpo(rng: random.Random, template: dict, pools: dict, exclusions: dict,
                 "evidence_level": result["evidence_level"], "ap_codes": list(result["triggered_specs"]),
                 "authority_tiers": list(result["summary"]["authority_tiers_triggered"]),
                 "prompt": [chosen_messages[0], chosen_messages[1]], "prompt_text": user,
-                "chosen": render_trajectory(chosen_messages), "rejected": render_trajectory(rejected_full),
+                "chosen": chosen_messages[2:], "rejected": rejected_full[2:],
+                "chosen_text": render_trajectory(chosen_messages), "rejected_text": render_trajectory(rejected_full),
                 "chosen_messages": chosen_messages, "rejected_messages": rejected_full,
                 "tool_args_json": canon(args), "tool_output_json": output,
                 "rejected_tool_args_json": canon(rejected_args) if rejected_args else "",
@@ -1145,9 +1150,11 @@ def write_parquet(rows: list[dict], path: Path, dpo: bool) -> None:
             "prompt_style": pa.array([r["prompt_style"] for r in rows]), "evidence_level": pa.array([r["evidence_level"] for r in rows]),
             "ap_codes": pa.array([r["ap_codes"] for r in rows], type=pa.list_(pa.string())),
             "authority_tiers": pa.array([r["authority_tiers"] for r in rows], type=pa.list_(pa.string())),
-            "prompt": pa.array([[{"role": m["role"], "content": m["content"], "tool_calls": "", "name": "", "tool_call_id": ""} for m in r["prompt"]] for r in rows], type=pa.list_(MESSAGES_STRUCT)),
+            "prompt": pa.array([r["prompt"] for r in rows], type=pa.list_(MESSAGES_STRUCT)),
             "prompt_text": pa.array([r["prompt_text"] for r in rows]),
-            "chosen": pa.array([r["chosen"] for r in rows]), "rejected": pa.array([r["rejected"] for r in rows]),
+            "chosen": pa.array([r["chosen"] for r in rows], type=pa.list_(MESSAGES_STRUCT)),
+            "rejected": pa.array([r["rejected"] for r in rows], type=pa.list_(MESSAGES_STRUCT)),
+            "chosen_text": pa.array([r["chosen_text"] for r in rows]), "rejected_text": pa.array([r["rejected_text"] for r in rows]),
             "chosen_messages": pa.array([r["chosen_messages"] for r in rows], type=pa.list_(MESSAGES_STRUCT)),
             "rejected_messages": pa.array([r["rejected_messages"] for r in rows], type=pa.list_(MESSAGES_STRUCT)),
             "tool_args_json": pa.array([r["tool_args_json"] for r in rows]),
@@ -1192,7 +1199,7 @@ def write_jsonl(rows: list[dict], path: Path) -> None:
                 out["tool_output"] = json.loads(out["tool_output_json"])
             if out.get("messages"):
                 for message in out["messages"]:
-                    if message["tool_calls"]:
+                    if isinstance(message["tool_calls"], str) and message["tool_calls"]:
                         message["tool_calls"] = json.loads(message["tool_calls"])
             handle.write(json.dumps(out, ensure_ascii=False) + "\n")
 

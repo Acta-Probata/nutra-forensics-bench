@@ -69,10 +69,10 @@ acta-probata-mcp **v2.2.1** engine (zero LLM generation cost, zero network):
 
 | file | rows | sha256 |
 |---|---|---|
-| sft_cot_tool_use/train.parquet (local file sft_cot_tool_use_train.parquet) | 4500 | 8c0fa95eb5f93836... |
-| sft_cot_tool_use/validation.parquet (local file sft_cot_tool_use_validation.parquet) | 500 | 4b6069f895a193c1... |
-| dpo_anti_sycophancy/train.parquet (local file dpo_anti_sycophancy_train.parquet) | 2250 | 88ba0b033afe1d45... |
-| dpo_anti_sycophancy/validation.parquet (local file dpo_anti_sycophancy_validation.parquet) | 250 | 1ebbf49d13d75a42... |
+| sft_cot_tool_use/train.parquet (local file sft_cot_tool_use_train.parquet) | 4500 | c90c31d0255526d7... |
+| sft_cot_tool_use/validation.parquet (local file sft_cot_tool_use_validation.parquet) | 500 | bf3721fb22904acc... |
+| dpo_anti_sycophancy/train.parquet (local file dpo_anti_sycophancy_train.parquet) | 2250 | 09f3d82571ba3cab... |
+| dpo_anti_sycophancy/validation.parquet (local file dpo_anti_sycophancy_validation.parquet) | 250 | 8c8b4528781f2232... |
 
 ## AI Training & Text/Data Mining (TDM) Opt-In
 

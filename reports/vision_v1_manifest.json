@@ -11,12 +11,12 @@
  "license": "cc-by-4.0",
  "files": {
   "train.parquet": {
-   "sha256": "a3716a52cb5c87f61e50ef182062873a435f57690a047c709223a92326758e4e",
-   "bytes": 27546634
+   "sha256": "3130ad3873da7467ee8293f566da968b7afe6829ec0ae68d97465c04515405fc",
+   "bytes": 27580910
   },
   "test.parquet": {
-   "sha256": "7e5594c083bfa0970a5986dbf289ba3bc1e4b9f3035d59795e953ddf20b8f31d",
-   "bytes": 6975004
+   "sha256": "aeb43484752330752f1fc9d203f5d218a4ed9b329af24c8a6cd4b190b50abfe5",
+   "bytes": 6984530
   },
   "samples/type1.png": {
    "sha256": "32200f3ffd37ad55385c621e677615439e60948da275fd8862ab2545e5e34f98",
@@ -139,5 +139,7 @@
    1250
   ],
   "total_image_mb": 34.48
- }
+ },
+ "image_feature": "datasets.Image(mode=RGB)",
+ "arrow_features_note": "image parquet metadata stores HF Image() feature; decoded as PIL.Image"
 }
