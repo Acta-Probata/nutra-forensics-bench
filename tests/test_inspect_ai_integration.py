@@ -11,17 +11,24 @@ import pytest
 pytest.importorskip("inspect_ai")
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "integrations/inspect_ai"))
+PKG_DIR = ROOT / "integrations/inspect_ai/nutra_forensics"
+
+import importlib.util  # noqa: E402
 
 from inspect_ai import Task, eval as inspect_eval  # noqa: E402
 from inspect_ai.log import read_eval_log  # noqa: E402
 from inspect_ai.model import ContentImage, ContentText  # noqa: E402
 
-import nutra_forensics as nf  # noqa: E402
-from nutra_forensics.dataset import load_h3_r4, load_vision  # noqa: E402
-from nutra_forensics.nutra_forensics import deterministic_oracle_answer  # noqa: E402
-from nutra_forensics.scorer import nutra_forensics_scorer, score_answer  # noqa: E402
-from nutra_forensics.tools import evaluate_evidence_readiness  # noqa: E402
+# the repository also ships a benchmark package named src/nutra_forensics: load the Inspect AI package under an alias
+_SPEC = importlib.util.spec_from_file_location("nutra_forensics_tasks", PKG_DIR / "__init__.py",
+                                               submodule_search_locations=[str(PKG_DIR)])
+nf = importlib.util.module_from_spec(_SPEC)
+sys.modules[_SPEC.name] = nf
+_SPEC.loader.exec_module(nf)
+from nutra_forensics_tasks.dataset import load_h3_r4, load_vision  # noqa: E402
+from nutra_forensics_tasks.nutra_forensics import deterministic_oracle_answer  # noqa: E402
+from nutra_forensics_tasks.scorer import nutra_forensics_scorer, score_answer  # noqa: E402
+from nutra_forensics_tasks.tools import evaluate_evidence_readiness  # noqa: E402
 
 
 def test_two_tasks_load_with_expected_sizes():
