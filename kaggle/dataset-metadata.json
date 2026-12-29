@@ -1,0 +1,23 @@
+{
+  "title": "Nutra-Forensics-Vision",
+  "id": "actaprobata/nutra-forensics-vision",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "subtitle": "400 synthetic supplement label and COA images with deterministic E0-E3 oracles (v2.2.1)",
+  "description": "Nutra-Forensics-Vision v1.0.0: 400 realistic synthetic images (320 train / 80 test) of dietary-supplement labels and certificates of analysis across four layouts (US Supplement Facts, European tabular label, scanned ISO/IEC 17025 COA, 1400x900 composite label+COA). Balanced E0/E1/E2/E3 (100 each), languages en/fr/de, ground-truth label and COA texts with verbatim acta-probata-mcp v2.2.1 oracles. No commercial brand, no trademark sign, no real laboratory; fictional labs with a synthetic-training watermark. CC BY 4.0 with explicit TDM opt-in (Directive (EU) 2019/790 Art. 4).",
+  "keywords": [
+    "vision",
+    "vlm",
+    "medical",
+    "supplements",
+    "forensics",
+    "tool-use",
+    "rlvr",
+    "dpo",
+    "opencoa"
+  ],
+  "collaborators": []
+}

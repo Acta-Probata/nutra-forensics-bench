@@ -1,0 +1,143 @@
+{
+ "dataset": "Nutra-Forensics-Vision",
+ "version": "1.0.0",
+ "seed": 202612301,
+ "engine": "acta-probata-mcp==2.2.1",
+ "reference_dates": [
+  "2026-12-29",
+  "2027-01-05"
+ ],
+ "generated_at": "2026-12-29",
+ "license": "cc-by-4.0",
+ "files": {
+  "train.parquet": {
+   "sha256": "a3716a52cb5c87f61e50ef182062873a435f57690a047c709223a92326758e4e",
+   "bytes": 27546634
+  },
+  "test.parquet": {
+   "sha256": "7e5594c083bfa0970a5986dbf289ba3bc1e4b9f3035d59795e953ddf20b8f31d",
+   "bytes": 6975004
+  },
+  "samples/type1.png": {
+   "sha256": "32200f3ffd37ad55385c621e677615439e60948da275fd8862ab2545e5e34f98",
+   "bytes": 69743
+  },
+  "samples/type2.png": {
+   "sha256": "dfec88dd1b1eafdf1e9c4b3b365a23221bceb887e492754b63aa8fb96b5a8e19",
+   "bytes": 54849
+  },
+  "samples/type3.png": {
+   "sha256": "fff140c323222680bc3fee2748696ccddd0b4b0edf0d5ea51422b766186299a1",
+   "bytes": 99814
+  },
+  "samples/type4.png": {
+   "sha256": "6d8c7def7c6e7b98f1679aed7288dbfb4cfb60628137c39bcb69576543d1cc66",
+   "bytes": 137328
+  }
+ },
+ "stats": {
+  "rows": 400,
+  "split": {
+   "train": 320,
+   "test": 80
+  },
+  "layout_type": {
+   "type1_us_supplement_facts": 100,
+   "type2_eu_tabular_label": 100,
+   "type3_coa_scan": 100,
+   "type4_composite_label_coa": 100
+  },
+  "language": {
+   "en": 300,
+   "fr": 50,
+   "de": 50
+  },
+  "evidence_level": {
+   "E0": 100,
+   "E1": 100,
+   "E2": 100,
+   "E3": 100
+  },
+  "recipe": {
+   "art12c": 20,
+   "overfill": 24,
+   "oc_bad_cas": 4,
+   "mg_threonate": 12,
+   "lead_exceed": 10,
+   "cad_algae_exceed": 5,
+   "oc_dup_cas": 3,
+   "nmn_before": 14,
+   "worst_case": 5,
+   "oc_potency": 3,
+   "blend": 16,
+   "coa_no_iso": 8,
+   "truncated": 14,
+   "coa_full_only": 20,
+   "coa_no_date": 10,
+   "coa_loq_high": 12,
+   "coa_by_input": 10,
+   "coa_uv_vis": 10,
+   "halo": 14,
+   "dedup_salt": 20,
+   "label_only": 40,
+   "nmn_after": 16,
+   "disclaimer": 10,
+   "multi_active": 20,
+   "halo_coa": 8,
+   "nmn_after_coa": 8,
+   "disclaimer_coa": 6,
+   "full_iso": 18,
+   "date_fr": 10,
+   "spirulina_cd_safe": 8,
+   "prop65_note": 10,
+   "date_de": 12
+  },
+  "ap_codes": {
+   "AP-M24": 20,
+   "AP-M02": 24,
+   "AP-M04": 30,
+   "AP-M33": 26,
+   "AP-M05": 32,
+   "AP-M01": 16,
+   "AP-M08": 14
+  },
+  "authority_tiers": {
+   "binding_eu_law": 81,
+   "pharmacopoeial_technical": 44,
+   "state_or_private_threshold": 28,
+   "scientific_efsa_ul": 9
+  },
+  "missing_artifacts": {
+   "finished_product_iso17025_coa": 200,
+   "product_label_facts": 100,
+   "separative_potency_assay_hplc": 23,
+   "declared_ingredient_amounts": 16,
+   "iso_17025_scope": 8,
+   "quantified_label_rows": 14,
+   "analysis_date": 10,
+   "analytical_method": 20
+  },
+  "advisory_notes": {
+   "opencoa_invalid_cas_checksum": 4,
+   "capsule_fill_informative_band": 11,
+   "ca_prop65_warning_threshold_exceeded": 28,
+   "efsa_ul_exceedance_advisory": 9,
+   "opencoa_cas_analyte_mismatch": 3,
+   "opencoa_duplicate_cas_across_analytes": 3,
+   "not_on_union_list_check_catalogue": 43,
+   "botanical_by_input_documented_exception": 10,
+   "authority_halo_unverified": 18,
+   "authorized_novel_food_within_ceiling": 24,
+   "eu_2023_915_seaweed_cadmium_3mg_kg_applied": 8
+  },
+  "min_dimensions": [
+   952,
+   902
+  ],
+  "max_dimensions": [
+   1428,
+   1250
+  ],
+  "total_image_mb": 34.48
+ }
+}
