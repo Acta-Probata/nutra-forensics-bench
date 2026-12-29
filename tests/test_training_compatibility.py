@@ -60,7 +60,8 @@ def test_sft_chat_template_contract_on_sample():
             messages.append(out)
         rendered = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
         assert "<tool_call>" in rendered and "evaluate_evidence_readiness" in rendered
-        ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=False)
+        encoded = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=False)
+        ids = encoded["input_ids"] if hasattr(encoded, "keys") else encoded
         assert len(ids) > 80
 
 
