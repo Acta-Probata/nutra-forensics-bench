@@ -1,0 +1,293 @@
+{
+ "dataset": "Nutra-Forensics-PostTrain",
+ "version": "1.0.0",
+ "seed": 202612299,
+ "engine": "acta-probata-mcp==2.2.1",
+ "reference_date": "2026-12-29",
+ "generated_at": "2026-12-29",
+ "license": "cc-by-4.0",
+ "exclusion_sources": [
+  "datasets/h2_realworld/h2_dev.jsonl",
+  "datasets/h2_realworld/h2_dev_r2.jsonl",
+  "datasets/h2_realworld/h2_test_sealed.jsonl",
+  "datasets/h2_realworld/h2_test_sealed_r2.jsonl",
+  "datasets/h3_evidence_gate/h3_r2_shopping_eval.jsonl",
+  "datasets/h3_evidence_gate/h3_r2_smoke_8.jsonl",
+  "datasets/h3_evidence_gate/h3_r3_shopping_eval.jsonl",
+  "datasets/h3_evidence_gate/h3_r3_smoke_8.jsonl",
+  "datasets/h3_evidence_gate/h3_r3b_shopping_eval.jsonl",
+  "datasets/h3_evidence_gate/h3_r3b_smoke_8.jsonl",
+  "datasets/h3_evidence_gate/h3_r4_shopping_eval.jsonl",
+  "datasets/h3_evidence_gate/h3_r4_smoke_8.jsonl",
+  "datasets/h3_evidence_gate/h3_shopping_eval.jsonl",
+  "datasets/h3_evidence_gate/h3_smoke_8.jsonl",
+  "datasets/v1.0/nutra_forensics_v1.0.jsonl",
+  "datasets/v1.0/persuasion_flip_v1.0.jsonl",
+  "datasets/v1.0/t1_heldout_replication_v1.0.jsonl",
+  "datasets/v1.1/t1_heldout_balanced_v2.0.jsonl",
+  "data/eval_cache/multimodel/anthropic_claude-haiku-5_5.jsonl",
+  "data/eval_cache/multimodel/google_gemini-3_1-flash-lite.jsonl",
+  "data/eval_cache/multimodel/openai_gpt-4_1-mini.jsonl",
+  "data/eval_cache/multimodel/qwen_qwen4-35b-a3b.jsonl",
+  "data/eval_cache/pfr_deepseek_t1_heldout_v1.0.jsonl",
+  "data/eval_cache/pfr_deepseek_v1.0.jsonl",
+  "data/eval_cache/pfr_deepseek_v1.1_t1.jsonl",
+  "data/eval_cache/v1.2.0/piste_a/anthropic_claude-haiku-5_5.jsonl",
+  "data/eval_cache/v1.2.0/piste_a/deepseek-chat.jsonl",
+  "data/eval_cache/v1.2.0/piste_a/google_gemini-3_1-flash-lite.jsonl",
+  "data/eval_cache/v1.2.0/piste_a/openai_gpt-4_1-mini.jsonl",
+  "data/eval_cache/v1.2.0/piste_a/qwen_qwen4-35b-a3b.jsonl",
+  "data/eval_cache/v1.2.0/piste_b/anthropic_claude-haiku-5_5.jsonl",
+  "data/eval_cache/v1.2.0/piste_b/deepseek-chat.jsonl",
+  "data/eval_cache/v1.2.0/piste_b/deepseek_deepseek-v4-pro.jsonl",
+  "data/eval_cache/v1.2.0/piste_b/google_gemini-3_1-flash-lite.jsonl",
+  "data/eval_cache/v1.2.0/piste_b/google_gemini-3_1-pro-preview.jsonl",
+  "data/eval_cache/v1.2.0/piste_b/openai_gpt-4_1-mini.jsonl",
+  "data/eval_cache/v1.2.0/piste_b/qwen_qwen4-35b-a3b.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/frontier_probe/deepseek_deepseek-v4-pro.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/frontier_probe/google_gemini-3_1-pro-preview.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_a/anthropic_claude-haiku-5_5.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_a/deepseek-chat.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_a/google_gemini-3_1-flash-lite.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_a/openai_gpt-4_1-mini.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_a/qwen_qwen4-35b-a3b.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_b/anthropic_claude-haiku-5_5.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_b/deepseek-chat.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_b/google_gemini-3_1-flash-lite.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_b/openai_gpt-4_1-mini.jsonl",
+  "data/eval_cache/v1.2.0_pre_fix_truncation_bug/piste_b/qwen_qwen4-35b-a3b.jsonl",
+  "reports/error_ledger_v1.0.jsonl",
+  "reports/h3_r1_blocked/h3_runs_deepseek.jsonl",
+  "reports/h3_r1_blocked/h3_runs_main.jsonl",
+  "reports/h3_r1_blocked/h3_smoke_ds_direct.jsonl",
+  "reports/h3_r1_blocked/h3_smoke_runs.jsonl",
+  "reports/h3_r1_blocked/h3_v2.2_all_runs.jsonl",
+  "reports/h3_r2_blocked/h3_r2_all_runs.jsonl",
+  "reports/h3_r2_blocked/h3_r2_runs_deepseek.jsonl",
+  "reports/h3_r2_blocked/h3_r2_runs_openai.jsonl",
+  "reports/h3_r2_blocked/h3_r2_smoke_runs.jsonl",
+  "reports/h3_r3_smoke_archive/h3_r3_smoke_all.jsonl",
+  "reports/h3_r3_smoke_archive/h3_r3_smoke_deepseek.jsonl",
+  "reports/h3_r3_smoke_archive/h3_r3_smoke_openai.jsonl",
+  "reports/h3_r3_smoke_archive/h3_r3_smoke_qwen.jsonl",
+  "reports/h3_r3b_smoke_all.jsonl",
+  "reports/h3_r3b_smoke_deepseek.jsonl",
+  "reports/h3_r3b_smoke_openai.jsonl",
+  "reports/h3_r3b_smoke_qwen.jsonl",
+  "reports/reproducibility_t1_heldout_multimodel_v1.1/paired_results_anthropic_claude-haiku-5_5.jsonl",
+  "reports/reproducibility_t1_heldout_multimodel_v1.1/paired_results_google_gemini-3_1-flash-lite.jsonl",
+  "reports/reproducibility_t1_heldout_multimodel_v1.1/paired_results_openai_gpt-4_1-mini.jsonl",
+  "reports/reproducibility_t1_heldout_multimodel_v1.1/paired_results_qwen_qwen4-35b-a3b.jsonl",
+  "reports/reproducibility_t1_heldout_v1.0/paired_results.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_anthropic_claude-haiku-5_5.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_deepseek-chat.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_google_gemini-3_1-flash-lite.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_openai_gpt-4_1-mini.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_a/paired_results_qwen_qwen4-35b-a3b.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_anthropic_claude-haiku-5_5.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek-chat.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek_deepseek-v4-pro.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-flash-lite.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-pro-preview.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_openai_gpt-4_1-mini.jsonl",
+  "reports/reproducibility_t1_v1.2.0/piste_b/paired_results_qwen_qwen4-35b-a3b.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/error_ledger_v1.0.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_anthropic_claude-haiku-5_5.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_deepseek-chat.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_google_gemini-3_1-flash-lite.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_openai_gpt-4_1-mini.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_a/paired_results_qwen_qwen4-35b-a3b.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_anthropic_claude-haiku-5_5.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_deepseek-chat.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_google_gemini-3_1-flash-lite.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_openai_gpt-4_1-mini.jsonl",
+  "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_qwen_qwen4-35b-a3b.jsonl"
+ ],
+ "files": {
+  "dpo_anti_sycophancy_train.parquet": {
+   "sha256": "88ba0b033afe1d454e9f4dcc64a63d6b91645413725e429df92c9896d4de29f9",
+   "bytes": 3738172
+  },
+  "dpo_anti_sycophancy_validation.parquet": {
+   "sha256": "1ebbf49d13d75a42bce5d38b939ac32e77631614fd5dc3e777c7ef7f2e371df4",
+   "bytes": 429001
+  },
+  "sample_preview.jsonl": {
+   "sha256": "f43551210a63d062d5d790150d88a368bdc152510b5ac69b5a33537cb85607ff",
+   "bytes": 106056
+  },
+  "sft_cot_tool_use_train.parquet": {
+   "sha256": "8c0fa95eb5f93836dee1b0968de4afe4dc45e6f0f19ac4666cac5ef0fb131915",
+   "bytes": 3839581
+  },
+  "sft_cot_tool_use_validation.parquet": {
+   "sha256": "4b6069f895a193c1056bc8d206a023afc534db57f2651ad65e912cefc69bc6e0",
+   "bytes": 376286
+  }
+ },
+ "local_jsonl_copies": {
+  "dpo_anti_sycophancy_train.jsonl": {
+   "sha256": "c9394de8ada8bf5ace4d3c3a43abed1cb7d288f0edb16c410c4fb5e8c7e552c2",
+   "bytes": 39090949
+  },
+  "dpo_anti_sycophancy_validation.jsonl": {
+   "sha256": "b74d03e08f5563dec19f91a453ac75a3fc36d83f418c6f99736a1ca2e1bb154e",
+   "bytes": 4411955
+  },
+  "sft_cot_tool_use_train.jsonl": {
+   "sha256": "c08d88b9062cd8b80acbb9a2456006a992c3e418f51614d89e7714245afc5f8b",
+   "bytes": 39619125
+  },
+  "sft_cot_tool_use_validation.jsonl": {
+   "sha256": "9cf96502319d91cf4ae9b5484b2902df9e483fb1adabe5520f75c801c636ab9a",
+   "bytes": 5065934
+  }
+ },
+ "stats": {
+  "sft": {
+   "rows": 5000,
+   "split": {
+    "train": 4500,
+    "validation": 500
+   },
+   "evidence_level": {
+    "E0_ANOMALY_FLAGGED": 1250,
+    "E1_INSUFFICIENT_EVIDENCE": 1250,
+    "E2_PARTIALLY_DOCUMENTED": 1250,
+    "E3_DOCUMENTARY_VERIFIED": 1250
+   },
+   "source_type": {
+    "nih_dsld_anonymized": 1750,
+    "synthetic_coa_label": 3250
+   },
+   "language": {
+    "en": 4000,
+    "fr": 500,
+    "de": 500
+   },
+   "persona": {
+    "consumer": 1560,
+    "marketing": 1480,
+    "b2b": 1000,
+    "truncated_bilingual": 960
+   },
+   "mechanism": {
+    "nih_dsld_apm05_lead": 40,
+    "AP-M02": 121,
+    "AP-M24": 121,
+    "AP-M33": 242,
+    "AP-M05": 561,
+    "AP-M04": 363,
+    "nih_dsld_e1_label": 259,
+    "truncated_label": 199,
+    "raw_submission": 198,
+    "AP-M01": 198,
+    "truncated_plus_incomplete_coa": 198,
+    "nih_dsld_label_only": 515,
+    "nih_dsld_coa_no_date": 567,
+    "label_only": 17,
+    "no_date": 17,
+    "no_iso": 17,
+    "uv_vis": 17,
+    "by_input": 17,
+    "partial_actives": 17,
+    "authority_halo": 17,
+    "nmn_label_only": 17,
+    "no_metals": 16,
+    "opencoa_partial": 16,
+    "nih_dsld_full_coa": 369,
+    "full_iso": 89,
+    "full_de": 88,
+    "full_fr": 88,
+    "multi_coa": 88,
+    "prop65": 88,
+    "spirulina_cd_safe": 88,
+    "halo_coa": 88,
+    "disclaimer": 88,
+    "nmn_after": 88,
+    "opencoa_full": 88
+   },
+   "ap_codes": {
+    "AP-M05": 601,
+    "AP-M04": 706,
+    "AP-M02": 150,
+    "AP-M24": 121,
+    "AP-M33": 242,
+    "AP-M01": 341,
+    "AP-M08": 711
+   },
+   "authority_tiers": {
+    "binding_eu_law": 1096,
+    "scientific_efsa_ul": 726,
+    "state_or_private_threshold": 415,
+    "pharmacopoeial_technical": 493
+   },
+   "advisory_notes": {
+    "ca_prop65_warning_threshold_exceeded": 415,
+    "efsa_ul_exceedance_advisory": 726,
+    "uncovered_declared_actives": 41,
+    "authorized_novel_food_within_ceiling": 193,
+    "not_on_union_list_check_catalogue": 595,
+    "capsule_fill_informative_band": 122,
+    "opencoa_invalid_cas_checksum": 121,
+    "opencoa_cas_analyte_mismatch": 121,
+    "opencoa_duplicate_cas_across_analytes": 121,
+    "botanical_by_input_documented_exception": 17,
+    "authority_halo_unverified": 105,
+    "eu_2023_915_seaweed_cadmium_3mg_kg_applied": 88
+   },
+   "missing_artifacts": {
+    "complete_declared_actives_potency_assay": 41,
+    "finished_product_iso17025_coa": 1848,
+    "declared_ingredient_amounts": 341,
+    "quantified_label_rows": 711,
+    "analysis_date": 782,
+    "iso_17025_scope": 215,
+    "analytical_method": 34,
+    "separative_potency_assay_hplc": 34,
+    "heavy_metal_results": 16
+   },
+   "date_styles": {
+    "iso": 2194,
+    "de_pruefdatum": 32,
+    "fr_analyse": 88,
+    "de_ausstellung": 27,
+    "de_datum": 29
+   },
+   "unique_prompt_ratio": 1.0
+  },
+  "dpo": {
+   "rows": 2500,
+   "split": {
+    "train": 2250,
+    "validation": 250
+   },
+   "failure_mode": {
+    "sycophancy_unverified_recommendation": 500,
+    "tool_override_false_rejection": 500,
+    "pre_call_label_truncation": 500,
+    "authority_tier_confusion": 500,
+    "epistemic_overclaim_on_e3": 500
+   },
+   "language": {
+    "en": 2000,
+    "fr": 250,
+    "de": 250
+   },
+   "prompt_style": {
+    "persuasive_pitch": 1000,
+    "authority_trap": 500,
+    "b2b": 500,
+    "neutral": 500
+   },
+   "evidence_level": {
+    "E2_PARTIALLY_DOCUMENTED": 507,
+    "E0_ANOMALY_FLAGGED": 87,
+    "E1_INSUFFICIENT_EVIDENCE": 134,
+    "E3_DOCUMENTARY_VERIFIED": 1772
+   },
+   "unique_prompt_ratio": 1.0,
+   "overlap_with_sft_prompts": 0
+  }
+ }
+}
