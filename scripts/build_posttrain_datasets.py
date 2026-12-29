@@ -138,7 +138,9 @@ def dsld_actives(text: str) -> list[tuple[str, str]]:
 def load_exclusions() -> dict:
     hashes: set[str] = set()
     ids: set[str] = set()
-    files = sorted(Path(ROOT / "datasets").rglob("*.jsonl")) + sorted((ROOT / "data").rglob("*.jsonl")) + sorted((ROOT / "reports").rglob("*.jsonl"))
+    files = [p for p in sorted(Path(ROOT / "datasets").rglob("*.jsonl"))
+             + sorted((ROOT / "data").rglob("*.jsonl")) + sorted((ROOT / "reports").rglob("*.jsonl"))
+             if "posttrain_v1" not in p.parts and "hf_staging" not in p.parts]
     rows = []
     for path in files:
         with open(path, encoding="utf-8") as handle:
@@ -1263,13 +1265,18 @@ def main() -> int:
 
     stats = {"sft": stats_sft(sft_rows), "dpo": stats_dpo(dpo_rows)}
     files = {}
+    local_jsonl = {}
     for path in sorted(OUT.glob("*")):
         if path.is_file() and path.name != "README.md":
-            files[path.name] = {"sha256": file_sha(path), "bytes": path.stat().st_size}
+            entry = {"sha256": file_sha(path), "bytes": path.stat().st_size}
+            if path.suffix == ".jsonl" and path.name != "sample_preview.jsonl":
+                local_jsonl[path.name] = entry
+            else:
+                files[path.name] = entry
     manifest = {
         "dataset": "Nutra-Forensics-PostTrain", "version": "1.0.0", "seed": SEED, "engine": ENGINE,
         "reference_date": REF, "generated_at": REF, "license": "cc-by-4.0",
-        "exclusion_sources": exclusions["files"], "files": files, "stats": stats,
+        "exclusion_sources": exclusions["files"], "files": files, "local_jsonl_copies": local_jsonl, "stats": stats,
     }
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / "posttrain_v1_manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

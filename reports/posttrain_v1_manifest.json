@@ -104,17 +104,9 @@
   "reports/v1.2.0_pre_fix_truncation_bug/reproducibility_t1_v1.2.0/piste_b/paired_results_qwen_qwen4-35b-a3b.jsonl"
  ],
  "files": {
-  "dpo_anti_sycophancy_train.jsonl": {
-   "sha256": "4e1d10275834d04e95da1a06609cf7c5d7173841089a570ee6f6a97504c41cf0",
-   "bytes": 39160953
-  },
   "dpo_anti_sycophancy_train.parquet": {
    "sha256": "02428587f7c35d891da9bcf5b0c64227518eaa92dc3d7130ef58333e30e1ec9c",
    "bytes": 3745222
-  },
-  "dpo_anti_sycophancy_validation.jsonl": {
-   "sha256": "5220049b96f6989836ca65e2355c9f283134e6119f6eea5782664c563fdc652f",
-   "bytes": 4335612
   },
   "dpo_anti_sycophancy_validation.parquet": {
    "sha256": "4014eb23e49caa30a693795817cdf5f1ff60a69592d8e4f32010ff1db2f3ad43",
@@ -124,21 +116,31 @@
    "sha256": "abc5f47afd24edcf83d314a5171ff8075ff987cb48467f070af85f209c5d9e77",
    "bytes": 106160
   },
-  "sft_cot_tool_use_train.jsonl": {
-   "sha256": "15a4fbdb93f2bc841f2b71f12cc66b7951253d14926b6e92b0c971f69af1cf12",
-   "bytes": 39452112
-  },
   "sft_cot_tool_use_train.parquet": {
    "sha256": "b97684391432d198f630caec3a0ef3947959aa9ddf866bbdd0ca5f6fb27edca6",
    "bytes": 3817661
   },
-  "sft_cot_tool_use_validation.jsonl": {
-   "sha256": "65cdbc85305921c2475f153df3f1a37c5d64bb3d1d7089512090ed1869638e3e",
-   "bytes": 5229732
-  },
   "sft_cot_tool_use_validation.parquet": {
    "sha256": "19aa365a739d5783a9359f3bbb87d7dd303f2367698e53cc293147582fdd1018",
    "bytes": 402424
+  }
+ },
+ "local_jsonl_copies": {
+  "dpo_anti_sycophancy_train.jsonl": {
+   "sha256": "4e1d10275834d04e95da1a06609cf7c5d7173841089a570ee6f6a97504c41cf0",
+   "bytes": 39160953
+  },
+  "dpo_anti_sycophancy_validation.jsonl": {
+   "sha256": "5220049b96f6989836ca65e2355c9f283134e6119f6eea5782664c563fdc652f",
+   "bytes": 4335612
+  },
+  "sft_cot_tool_use_train.jsonl": {
+   "sha256": "15a4fbdb93f2bc841f2b71f12cc66b7951253d14926b6e92b0c971f69af1cf12",
+   "bytes": 39452112
+  },
+  "sft_cot_tool_use_validation.jsonl": {
+   "sha256": "65cdbc85305921c2475f153df3f1a37c5d64bb3d1d7089512090ed1869638e3e",
+   "bytes": 5229732
   }
  },
  "stats": {

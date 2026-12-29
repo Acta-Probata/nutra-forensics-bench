@@ -315,11 +315,16 @@ def test_manifest_hashes_match_files():
     assert manifest["seed"] == 202612299
     assert manifest["engine"] == "acta-probata-mcp==2.2.1"
     assert manifest["stats"]["sft"]["rows"] == 5000 and manifest["stats"]["dpo"]["rows"] == 2500
+    assert "sft_cot_tool_use_train.parquet" in manifest["files"]
     for name, meta in manifest["files"].items():
         path = OUT / name
         assert path.exists(), name
         assert hashlib.sha256(path.read_bytes()).hexdigest() == meta["sha256"], name
         assert path.stat().st_size == meta["bytes"], name
+    for name, meta in manifest.get("local_jsonl_copies", {}).items():
+        path = OUT / name
+        if path.exists():
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == meta["sha256"], name
 
 
 def test_dataset_card_frontmatter():
